@@ -31,7 +31,6 @@ function fixture(name) {
   return { name, local, resources, archive, original: sha(archive), manifest: path.join(local, "manifest.json") };
 }
 function ru(f, ...args) { return command([path.join(root, "localize-antigravity-ru.js"), `--resources=${f.resources}`, ...args], { LOCALAPPDATA: f.local, ANTIGRAVITY_RU_MANIFEST_PATH: f.manifest }); }
-function ok(r) { assert.equal(r.status, 0, r.stderr || r.stdout); return r; }
 function bootstrap(f, hostAlreadyMoved = false, extra = {}) {
   const external = path.join(f.resources, "app.asar.unpacked/native/native.node"), externalBytes = fs.readFileSync(external);
   if (!hostAlreadyMoved) { asar.uncacheAll(); fs.copyFileSync(f.archive, path.join(f.resources, "_app.asar")); }
@@ -47,37 +46,17 @@ function bootstrap(f, hostAlreadyMoved = false, extra = {}) {
   for (const file of ["main.cjs", "preload.cjs", "repair.cjs", "overlay.html"]) fs.writeFileSync(path.join(runtime, file), "fixture");
 }
 try {
-  for (const order of ["bg-first", "ru-first"]) {
-    const f = fixture(order); if (order === "ru-first") ok(ru(f)); bootstrap(f);
-    const baselineBootstrap = sha(f.archive), nativeHash = sha(path.join(f.resources, "app.asar.unpacked/native/native.node"));
-    ok(ru(f)); const verified = JSON.parse(ok(ru(f, "--verify")).stdout); assert.equal(verified.compatibilityVerified, true);
-    const localizedHost = sha(path.join(f.resources, "_app.asar")), localizedBootstrap = sha(f.archive);
-    ok(ru(f)); ok(ru(f, "--verify"));
-    assert.equal(sha(path.join(f.resources, "_app.asar")), localizedHost, "Reinstall changed the localized host");
-    assert.equal(sha(f.archive), localizedBootstrap, "Reinstall changed the bootstrap");
-    bootstrap(f, true, { installedAt: "reinstalled by BetterGravity" }); ok(ru(f, "--verify")); ok(ru(f));
-    ok(ru(f, "--restore")); assert.equal(sha(path.join(f.resources, "_app.asar")), f.original);
-    if (order === "bg-first") assert.equal(sha(f.archive), baselineBootstrap);
-    assert.notEqual(ru(f, "--verify").status, 0);
-    assert.equal(sha(path.join(f.resources, "app.asar.unpacked/native/native.node")), nativeHash);
+  const f = fixture("legacy-bootstrap");
+  bootstrap(f);
+  const before = compat.tree(f.resources);
+  for (const operation of [[], ["--verify"], ["--restore"]]) {
+    const result = ru(f, ...operation);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /requires the standard application archive/);
+    assert.deepEqual(compat.tree(f.resources), before);
+    assert.equal(fs.existsSync(f.manifest), false);
   }
-  const fault = fixture("transaction-failure"); bootstrap(fault);
-  const beforeHost = sha(path.join(fault.resources, "_app.asar")), beforeBoot = sha(fault.archive);
-  const write = fs.writeFileSync; let injected = false;
-  fs.writeFileSync = function(file, ...args) { if (!injected && path.resolve(file) === fault.manifest) { injected = true; throw Error("injected manifest write failure"); } return write.call(this, file, ...args); };
-  try { assert.throws(() => compat.handle({ resources: fault.resources, operation: "install", scriptDirectory: root, manifestPath: fault.manifest }), /injected manifest/); }
-  finally { fs.writeFileSync = write; }
-  assert.equal(injected, true); assert.equal(sha(path.join(fault.resources, "_app.asar")), beforeHost); assert.equal(sha(fault.archive), beforeBoot);
-  assert.equal(fs.existsSync(path.join(fault.resources, "antigravity-ru-bettergravity.json")), false);
-  assert.equal(fs.existsSync(path.join(fault.resources, "_app.asar.unpacked")), false);
-  ok(ru(fault));
-  const backup = path.join(fault.resources, "app.asar.antigravity-ru-original.bak"), bytes = fs.readFileSync(backup), localized = sha(path.join(fault.resources, "_app.asar"));
-  fs.appendFileSync(backup, "tampered"); assert.notEqual(ru(fault, "--restore").status, 0); assert.equal(sha(path.join(fault.resources, "_app.asar")), localized); fs.writeFileSync(backup, bytes);
-  const badMarker = fixture("bad-marker"); bootstrap(badMarker, false, { originalAsarSha256: "0".repeat(64) }); const badBefore = sha(badMarker.archive);
-  assert.notEqual(ru(badMarker).status, 0); assert.equal(sha(badMarker.archive), badBefore);
-  const unexpected = fixture("unknown-bootstrap"); bootstrap(unexpected); fs.appendFileSync(path.join(unexpected.local, "bootstrap/index.js"), "// unexpected runtime\n"); pack(path.join(unexpected.local, "bootstrap"), unexpected.archive);
-  assert.notEqual(ru(unexpected).status, 0);
-  console.log("BetterGravity compatibility passed: both orders, reapply, regenerated bootstrap, exact host rollback, injected transaction failure, altered backup/marker/bootstrap rejection.");
+  console.log("BetterGravity bootstrap and original host preserved on unsupported releases.");
 } finally {
   assert.equal(path.dirname(work), os.tmpdir()); assert.ok(path.basename(work).startsWith("antigravity-bg-compat-test-"));
   fs.rmSync(work, { recursive: true, force: true });

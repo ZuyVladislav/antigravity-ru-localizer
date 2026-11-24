@@ -1,0 +1,404 @@
+{
+  "literals": {
+    ", choose": ", выберите",
+    ", click": ", нажмите",
+    ", then": ", затем",
+    ", then turn it on.": ", затем включите.",
+    ". If it isn't in the list, drag it in from the small window next to System Settings.": ". Если его нет в списке, перетащите его из небольшого окна рядом с системными настройками (System Settings).",
+    ". Try again.": ". Повторите попытку.",
+    "14 days": "14 дней",
+    "21 days": "21 день",
+    "7 days": "7 дней",
+    "Access restricted": "Доступ ограничен",
+    "Add a note or condition...": "Добавьте примечание или условие...",
+    "Add anyway": "Все равно добавить",
+    "Add bundle": "Добавить набор",
+    "Add note": "Добавить примечание",
+    "Already on? Select": "Уже включено? Выберите",
+    "Always open": "Всегда открывать",
+    "An agent is using the built-in browser. Clearing its data signs the agent out of sites and may interrupt its task.": "Агент использует встроенный браузер. При очистке данных он выйдет из аккаунтов на сайтах, и его задача может прерваться.",
+    "Answered": "Ответ получен",
+    "Antigravity (AGY) Style": "Стиль Antigravity (AGY)",
+    "Any time": "За все время",
+    "Ask to retry": "Попросить повторить попытку",
+    "Bot": "Бот",
+    "Browsing Data": "Данные браузера",
+    "Carries out the plan: searches, edits, builds, and tests. Pick a faster, cheaper model.": "Выполняет план, ищет информацию, вносит правки, собирает и тестирует проект. Выберите более быструю и экономную модель.",
+    "Category": "Категория",
+    "Check that the microphone is unmuted and the right input device is selected.": "Проверьте, включен ли микрофон и правильно ли выбрано устройство ввода.",
+    "Checking access...": "Проверка доступа…",
+    "Choose what to clear from the built-in browser. It can't be undone.": "Выберите, какие данные встроенного браузера удалить. Отменить это действие нельзя.",
+    "Choose which key sends a message in the chat composer.": "Выберите, какая клавиша отправляет сообщение в чате.",
+    "Clear Browsing Data?": "Очистить данные браузера?",
+    "Clear category": "Очистить категорию",
+    "Clear history, cookies and site data from the built-in browser, or manage cookies for each site.": "Очистите историю, файлы куки и данные сайтов во встроенном браузере или настройте файлы куки для отдельных сайтов.",
+    "Code": "Код",
+    "Command prompt": "Командная строка",
+    "Computer": "Компьютер",
+    "Controls how much time and quota the model spends reasoning before responding. Higher effort improves accuracy on hard problems, at the cost of slower responses and higher quota use.": "Определяет, сколько времени и квоты модель тратит на рассуждение перед ответом. Более глубокие рассуждения повышают точность на сложных задачах, но замедляют ответ и расходуют больше квоты.",
+    "Cookies and other site data": "Файлы куки и другие данные сайтов",
+    "Cookies by Site": "Файлы куки по сайтам",
+    "Cookies the built-in browser stores for each site. Deleting a site's cookies usually signs you out of it. Other site data (local storage, IndexedDB, cache) is cleared only by Browsing Data → Clear.": "Файлы куки, которые встроенный браузер хранит для каждого сайта. При их удалении обычно происходит выход из аккаунта на сайте. Другие данные сайтов (локальное хранилище, IndexedDB и кеш) удаляются только через «Данные браузера → Очистить».",
+    "Cookies, site storage and cache. Signs you out of all sites in the built-in browser and reloads its open tabs.": "Файлы куки, хранилище сайтов и кеш. Очистка приведет к выходу со всех сайтов во встроенном браузере и перезагрузит его открытые вкладки.",
+    "Couldn't clear browsing data. Try again.": "Не удалось очистить данные браузера. Повторите попытку.",
+    "Couldn't delete cookies for": "Не удалось удалить файлы куки для сайта",
+    "Couldn't load cookies.": "Не удалось загрузить файлы куки.",
+    "Customize Shortcuts": "Настроить сочетания клавиш",
+    "Customize Sidebar": "Настроить боковую панель",
+    "Declared by": "Объявлено в",
+    "Deny with note": "Отклонить с примечанием",
+    "Describe your changes": "Опишите изменения",
+    "Disabling or removing this bundle doesn't affect it.": "Отключение или удаление этого набора на него не влияет.",
+    "ELMO Composite": "Комбинированный голос ELMO",
+    "Edits the conversation title": "Меняет название диалога",
+    "Enable Browser Agent": "Включить браузерного агента",
+    "Executor Model": "Модель исполнителя",
+    "Expired · Action not taken": "Срок истек · Действие не выполнено",
+    "Eye": "Глаз",
+    "Filter and Sort": "Фильтрация и сортировка",
+    "Filter plugins": "Фильтр плагинов",
+    "Filters": "Фильтры",
+    "Flask": "Колба",
+    "Gauge": "Шкала",
+    "Honors standard VS Code shortcuts without collisions (e.g. Ctrl+L Focus Input, Ctrl+Shift+L New Conversation, Ctrl+Shift+A Picker, Ctrl+Shift+, Settings).": "Использует стандартные сочетания VS Code без конфликтов. Примеры: Ctrl+L (поле ввода), Ctrl+Shift+L (новый диалог), Ctrl+Shift+A (меню выбора), Ctrl+Shift+, (настройки).",
+    "Honors standard VS Code shortcuts without collisions (e.g. ⌘L Focus Input, ⌘⇧L New Conversation, ⌘⇧A Picker, ⌘⇧, Settings).": "Использует стандартные сочетания VS Code без конфликтов. Примеры: ⌘L (поле ввода), ⌘⇧L (новый диалог), ⌘⇧A (меню выбора), ⌘⇧, (настройки).",
+    "Hub": "Центр",
+    "Idle Conversations": "Неактивные диалоги",
+    "In System Settings, click": "В системных настройках (System Settings) нажмите",
+    "In System Settings, turn on": "В системных настройках (System Settings) включите",
+    "In chat": "В чате",
+    "Initialized with": "Инициализировано с",
+    "Input Box": "Поле ввода",
+    "Insert into main conversation": "Вставить в основной диалог",
+    "Inspect live bindings or record custom key chords filtered to": "Посмотрите действующие сочетания или запишите свои, отфильтрованные по",
+    "Installed separately": "Установлено отдельно",
+    "Instead of queueing, try asking the agent to do something after the current task.": "Попросите агента выполнить действие после завершения текущей задачи.",
+    "Interrupt Agent": "Прервать работу агента",
+    "Keybinding Scheme": "Схема сочетаний клавиш",
+    "Last Activity": "Последняя активность",
+    "Let the agent open URLs, read web pages, and interact with browser content. This gives the agent access to important (and often critical) knowledge and methods of validation, but any browser integration does increase exposure to external malicious parties for security exploits.": "Разрешите агенту открывать ссылки, читать веб-страницы и взаимодействовать с содержимым браузера. Это дает агенту важные, а часто и необходимые сведения и способы проверки. Любая интеграция с браузером повышает риск атак со стороны злоумышленников.",
+    "Loading cookies…": "Загрузка файлов куки…",
+    "Loading preview…": "Загрузка предпросмотра…",
+    "Manage your keybinding scheme and customize shortcuts in VS Code.": "Управляйте схемой сочетаний клавиш и настраивайте их в VS Code.",
+    "Managed by application menu": "Настраивается в меню приложения",
+    "Manual Order": "Порядок вручную",
+    "Messages now send immediately. Configure in": "Теперь сообщения отправляются сразу. Изменить это можно в разделе",
+    "Microphone problem": "Проблема с микрофоном",
+    "Microphone silent": "Нет звука с микрофона",
+    "Move Down": "Переместить вниз",
+    "Move Up": "Переместить вверх",
+    "Needs Input": "Ждет ответа",
+    "No bundles available.": "Нет доступных наборов.",
+    "No longer available": "Больше недоступно",
+    "No sign-in required. This app is ready to use.": "Вход в аккаунт не требуется. Приложение готово к работе.",
+    "No sites have cookies in the built-in browser.": "Во встроенном браузере нет файлов куки сайтов.",
+    "No sites match \"": "Нет сайтов по запросу “",
+    "Only applies when grouped by status": "Действует только при группировке по статусу",
+    "Open System Settings ↗": "Открыть системные настройки (System Settings) ↗",
+    "Open browser screenshot": "Открыть снимок браузера",
+    "Open in settings": "Открыть в настройках",
+    "Orchestrator": "Оркестратор",
+    "Orchestrator Model": "Модель оркестратора",
+    "Orchestrator Settings": "Настройки оркестратора",
+    "Other answer": "Другой ответ",
+    "Permission approval scope": "Область действия разрешения",
+    "Pinned": "Закреплено",
+    "Plans the work, makes design decisions, and reviews the result. Pick a top-tier model. You can also pick one per conversation from the Orchestrator row in the model menu.": "Планирует работу, принимает проектные решения и проверяет результат. Выберите одну из самых мощных моделей. Для отдельного диалога ее можно выбрать в строке «Оркестратор» в меню моделей.",
+    "Plugins Options": "Параметры плагинов",
+    "Press Cmd+Enter to send, Enter for a new line.": "Нажмите Cmd+Enter для отправки или Enter для новой строки.",
+    "Press Ctrl+Enter to send, Enter for a new line.": "Нажмите Ctrl+Enter для отправки или Enter для новой строки.",
+    "Press Enter to send, Shift+Enter for a new line.": "Нажмите Enter для отправки или Shift+Enter для новой строки.",
+    "Radar": "Радар",
+    "Removed from the marketplace. Stays installed until you uninstall it.": "Удалено из каталога. Останется установленным, пока вы сами его не удалите.",
+    "Reopen ↗": "Снова открыть ↗",
+    "Replaced by newer request": "Заменено более новым запросом",
+    "Reply": "Ответить",
+    "Repo": "Репозиторий",
+    "Response actions": "Действия с ответом",
+    "Review bundle before adding": "Проверить набор перед добавлением",
+    "Review contents": "Проверить содержимое",
+    "Robot": "Робот",
+    "Run Jetski Live on the ELMO composite voice actor.": "Запускает Jetski Live с комбинированным голосом ELMO.",
+    "Runtime permission": "Разрешение на выполнение",
+    "Screen locked: agents can't use this Mac until you unlock it": "Экран заблокирован. Агенты смогут работать на этом Mac после разблокировки.",
+    "Search sites...": "Поиск по сайтам…",
+    "Select Sidebar Item 1": "Выбрать элемент 1 на боковой панели",
+    "Select Sidebar Item 2": "Выбрать элемент 2 на боковой панели",
+    "Select Sidebar Item 3": "Выбрать элемент 3 на боковой панели",
+    "Select Sidebar Item 4": "Выбрать элемент 4 на боковой панели",
+    "Select Sidebar Item 5": "Выбрать элемент 5 на боковой панели",
+    "Select Sidebar Item 6": "Выбрать элемент 6 на боковой панели",
+    "Select Sidebar Item 7": "Выбрать элемент 7 на боковой панели",
+    "Select Sidebar Item 8": "Выбрать элемент 8 на боковой панели",
+    "Select Sidebar Item 9": "Выбрать элемент 9 на боковой панели",
+    "Select one or more options": "Выберите один или несколько вариантов",
+    "Set up my environment": "Настроить среду",
+    "Setup Script": "Скрипт настройки",
+    "Setup script": "Сценарий настройки",
+    "Shield": "Щит",
+    "Show 10": "Показать 10",
+    "Show 5": "Показать 5",
+    "Show Automation Conversations": "Показывать диалоги автоматизаций",
+    "Show Plugin Conversations": "Показывать диалоги плагинов",
+    "Show or Hide Plugins": "Показать или скрыть плагины",
+    "Side Question Selection": "Выделение для уточняющего вопроса",
+    "Signing out…": "Выход из аккаунта…",
+    "Sites with cookies": "Сайты с файлами куки",
+    "Sliders": "Ползунки",
+    "Sparkles": "Искры",
+    "Speech recognition service is failing, and the current model doesn't support direct audio file input.": "Сервис распознавания речи работает со сбоями, а выбранная модель не поддерживает прямую загрузку аудиофайлов.",
+    "Speedometer": "Спидометр",
+    "Start Plugin": "Запустить плагин",
+    "System default app": "Приложение по умолчанию в системе",
+    "Telemetry is turned off for your account.": "Для вашего аккаунта сбор телеметрии отключен.",
+    "Tell the agent what to do instead...": "Укажите агенту, что делать взамен...",
+    "Terminal window": "Окно терминала",
+    "Terminal: Select All": "Выделить все в терминале",
+    "Text Selection": "Выделение текста",
+    "The main conversation's input isn't available right now.": "Поле ввода в основном диалоге сейчас недоступно.",
+    "Thinking effort": "Глубина рассуждений",
+    "This plugin is currently stopped. Events and stdout streams will appear here once started.": "Плагин остановлен. После его запуска здесь появятся события и потоки стандартного вывода.",
+    "This setting is turned off for your account.": "Эта настройка отключена для вашего аккаунта.",
+    "This side question isn't available in this conversation.": "Этот уточняющий вопрос недоступен в данном диалоге.",
+    "Toggle Virtual Machine": "Переключить виртуальную машину",
+    "Transcribing audio…": "Распознавание аудио…",
+    "Tree": "Дерево",
+    "Unarchive the main conversation to insert": "Верните основной диалог из архива, чтобы вставить",
+    "Unread": "Непрочитанные",
+    "Unsent draft": "Неотправленный черновик",
+    "Uses standalone Antigravity chords (e.g. Ctrl+I Focus Input, Ctrl+Shift+O New Conversation, Ctrl+K Picker in chat, Ctrl+, Settings, Ctrl+[/] History). Replaces Go to Symbol (Ctrl+Shift+O) and Trigger Suggest (Ctrl+I), and rebinds VS Code Settings to Ctrl+Alt+,.": "Использует сочетания Antigravity. Примеры: Ctrl+I (поле ввода), Ctrl+Shift+O (новый диалог), Ctrl+K (меню выбора в чате), Ctrl+, (настройки), Ctrl+[/] (история). Заменяет команды «Перейти к символу» (Ctrl+Shift+O) и «Показать подсказки» (Ctrl+I). Настройки VS Code открываются по Ctrl+Alt+,.",
+    "Uses standalone Antigravity chords (e.g. ⌘I Focus Input, ⌘⇧O New Conversation, ⌘K Picker in chat, ⌘, Settings, ⌘[/] History). Replaces Go to Symbol (⌘⇧O) and Trigger Suggest (⌘I), and rebinds VS Code Settings to ⌘⌥,.": "Использует сочетания Antigravity. Примеры: ⌘I (поле ввода), ⌘⇧O (новый диалог), ⌘K (меню выбора в чате), ⌘, (настройки), ⌘[/] (история). Заменяет команды «Перейти к символу» (⌘⇧O) и «Показать подсказки» (⌘I). Настройки VS Code открываются по ⌘⌥,.",
+    "VS Code Default": "По умолчанию в VS Code",
+    "VS Code Keyboard Shortcuts": "Сочетания клавиш VS Code",
+    "View archived in the sidebar (![tune](icon://tune) Customize Sidebar).": "Архив можно открыть через ![tune](icon://tune) «Настроить боковую панель».",
+    "Visited URLs and autocomplete suggestions.": "Посещенные адреса и подсказки автодополнения.",
+    "Voice dictation unavailable": "Голосовой ввод недоступен",
+    "Web (desktop, remote agents)": "Веб (компьютер, удаленные агенты)",
+    "Web (desktop, remote agents, PWA)": "Веб (компьютер, удаленные агенты, PWA)",
+    "Web (mobile, remote agents)": "Веб (мобильные устройства, удаленные агенты)",
+    "Web (mobile, remote agents, PWA)": "Веб (мобильные устройства, удаленные агенты, PWA)",
+    "Weekdays": "По будням",
+    "Wrench": "Гаечный ключ",
+    "Writing the coordinator row failed.": "Не удалось записать строку координатора.",
+    "and add it again.": "и добавьте снова.",
+    "commands.": "команды.",
+    "drag it back in from the small window.": "перетащите обратно из небольшого окна.",
+    "links without asking": "ссылки без запроса"
+  },
+  "templates": [
+    {
+      "source": "These plugins in ${value} may have looser code review. Review their contents before adding the bundle.",
+      "translation": "Проверка кода этих плагинов в ${0} может быть менее строгой. Проверьте их содержимое перед добавлением набора."
+    },
+    {
+      "source": "This plugin in ${value} may have looser code review. Review its contents before adding the bundle.",
+      "translation": "Проверка кода этого плагина в ${0} может быть менее строгой. Проверьте его содержимое перед добавлением набора."
+    },
+    {
+      "source": "Honors standard VS Code shortcuts without collisions (e.g. ${value}).",
+      "translation": "Использует стандартные сочетания VS Code без конфликтов (например, ${0})."
+    },
+    {
+      "source": "Agent settings and permissions for conversations outside of ${value}.",
+      "translation": "Настройки и разрешения агента для диалогов вне ${0}."
+    },
+    {
+      "source": "You're signing in on ${value}. Your sign-in stays on that machine.",
+      "translation": "Вы входите на устройстве ${0}. Данные входа остаются на этом устройстве."
+    },
+    {
+      "source": "Opens the New Conversation screen for this ${value}",
+      "translation": "Открывает создание нового диалога для ${0}"
+    },
+    {
+      "source": "Project ${value} has ${value} unparseable resource URI(s): ${value}",
+      "translation": "Проект ${0} содержит ${1} некорректных URI ресурсов: ${2}"
+    },
+    {
+      "source": "Missing Worker RPC batch result for ${value} (id=${value})",
+      "translation": "Нет результата пакетного вызова RPC для ${0} (идентификатор ${1})"
+    },
+    {
+      "source": "Uses standalone Antigravity chords (e.g. ${value}",
+      "translation": "Использует собственные сочетания Antigravity (например, ${0}"
+    },
+    {
+      "source": "Manage ${value}, agent settings, and permissions.",
+      "translation": "Управление ${0}, настройками и разрешениями агента."
+    },
+    {
+      "source": "Cannot add folder with unparseable URI: ${value}",
+      "translation": "Не удалось добавить папку: не удалось разобрать адрес ${0}"
+    },
+    {
+      "source": "The preview did not respond on port ${value}.",
+      "translation": "Предпросмотр не ответил на порту ${0}."
+    },
+    {
+      "source": "Relaunch ${value} to finish Screen Recording.",
+      "translation": "Перезапустите ${0}, чтобы завершить настройку записи экрана (Screen Recording)."
+    },
+    {
+      "source": "Retrying transcription (attempt ${value})…",
+      "translation": "Повтор распознавания (попытка ${0})…"
+    },
+    {
+      "source": "Side question (conversation ${value}): ${value}",
+      "translation": "Уточняющий вопрос (диалог ${0}): ${1}"
+    },
+    {
+      "source": "Error refreshing MCP servers: ${value}",
+      "translation": "Ошибка обновления списка серверов MCP: ${0}"
+    },
+    {
+      "source": "Failed to save configuration: ${value}",
+      "translation": "Не удалось сохранить настройки: ${0}"
+    },
+    {
+      "source": "Couldn't save base branch: ${value}",
+      "translation": "Не удалось сохранить базовую ветку: ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Review ${value} before installing",
+      "translation": "Проверьте ${0} перед установкой"
+    },
+    {
+      "source": "Failed to remove agent: ${value}",
+      "translation": "Не удалось удалить агента: ${0}"
+    },
+    {
+      "source": "Branch ${value} no longer exists",
+      "translation": "Ветка ${0} больше не существует"
+    },
+    {
+      "source": "Select model, current: ${value}",
+      "translation": "Выбор модели, текущая: ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Couldn't disconnect ${value}: ${value}",
+      "translation": "Не удалось отключить ${0}: ${1}"
+    },
+    {
+      "source": "Failed to load page ${value}: ${value}",
+      "translation": "Не удалось загрузить страницу ${0}: ${1}"
+    },
+    {
+      "source": "Couldn't connect to ${value}. ${value}",
+      "translation": "Не удалось подключиться к ${0}. ${1}"
+    },
+    {
+      "source": "Plan, ${value} of ${value} steps done",
+      "translation": "В плане выполнено ${0} из ${1} шагов"
+    },
+    {
+      "source": "Manage ${value} and settings.",
+      "translation": "Управление ${0} и настройками."
+    },
+    {
+      "source": "Couldn't switch to ${value}: ${value}",
+      "translation": "Не удалось переключиться на ${0}: ${1}"
+    },
+    {
+      "source": "Delete cookies for ${value}",
+      "translation": "Удалить файлы куки для сайта ${0}"
+    },
+    {
+      "source": "Failed to create ${value}: ${value}",
+      "translation": "Не удалось создать ${0}: ${1}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "More options for ${value}",
+      "translation": "Дополнительные действия для ${0}"
+    },
+    {
+      "source": "Agent finished: ${value}",
+      "translation": "Агент завершил работу: ${0}"
+    },
+    {
+      "source": "Toggle Word Wrap${value}",
+      "translation": "Переключить перенос строк${0}"
+    },
+    {
+      "source": "Work locally on ${value}",
+      "translation": "Работать локально: ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "${value} (experimental)",
+      "translation": "${0} (экспериментальная функция)"
+    },
+    {
+      "source": "Open image ${value} of ${value}",
+      "translation": "Открыть изображение ${0} из ${1}"
+    },
+    {
+      "source": "${value}, showing ${value} of ${value}",
+      "translation": "${0}, показано ${1} из ${2}"
+    },
+    {
+      "source": "Showing ${value} again",
+      "translation": "Снова отображается: ${0}"
+    },
+    {
+      "source": "Wants to run: ${value}",
+      "translation": "Запрашивает запуск: ${0}"
+    },
+    {
+      "source": "Worktree from ${value}",
+      "translation": "Рабочая копия из ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Searching as ${value}",
+      "translation": "Поиск от имени ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Thought for ${value}s",
+      "translation": "Время рассуждений: ${0} с"
+    },
+    {
+      "source": "Pin Entire ${value}",
+      "translation": "Закрепить всю группу ${0}"
+    },
+    {
+      "source": "Add bundle ${value}",
+      "translation": "Добавить набор ${0}"
+    },
+    {
+      "source": "Open ${value} link?",
+      "translation": "Открыть ссылку ${0}?"
+    },
+    {
+      "source": "Worked for ${value}",
+      "translation": "Время работы ${0}"
+    },
+    {
+      "source": "Show ${value} More",
+      "translation": "Показать еще ${0}"
+    },
+    {
+      "source": "Line ${value} → ${value}",
+      "translation": "Строка ${0} → ${1}"
+    },
+    {
+      "source": "Image ${value}",
+      "translation": "Изображение ${0}"
+    },
+    {
+      "source": "${value} days",
+      "translation": "${0} дн."
+    },
+    {
+      "source": "Show ${value}",
+      "translation": "Показать ${0}"
+    },
+    {
+      "source": "Hid ${value}",
+      "translation": "Скрыто: ${0}"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 "use strict";
 
-// Local, static Russian UI localization for Google Antigravity 2.33.0.
+// Local, static Russian UI localization for Google Antigravity 2.34.0.
 // It never sends application content to a translator or any remote service.
 // The sole external tool is the open-source @electron/asar package used to
 // unpack and repack Electron's local app.asar archive.
@@ -16,7 +16,7 @@ const translateUiCount = require("./scripts/ui-counts.js");
 const createUiTemplateTranslator = require("./scripts/interpolated-copy.js");
 const UI_TEMPLATE_COPY = require("./dicts/ui-template-copy-2.32.1.json");
 const translateUiTemplate = createUiTemplateTranslator(UI_TEMPLATE_COPY);
-const REVIEWED_UI_COPY = require("./dicts/ui-copy-2.33.0.json");
+const REVIEWED_UI_COPY = require("./dicts/ui-copy-2.34.0.json");
 const { createReviewedTemplateTranslator, translatePlanChipLabel } = require("./scripts/reviewed-ui.js");
 const reviewedUiLiterals = new Map(Object.entries(REVIEWED_UI_COPY.literals).map(([source, translation]) => [normalizeUiCopy(source), translation]));
 const translateReviewedTemplate = createReviewedTemplateTranslator(REVIEWED_UI_COPY.templates, createUiTemplateTranslator);
@@ -24,7 +24,7 @@ const { sources: UI_FRAGMENT_SOURCES, translateUiFragment } = require("./scripts
 
 const SCRIPT_DIR = __dirname;
 const ASAR_VERSION = "4.3.2";
-const SUPPORTED_APP_VERSION = "2.33.0";
+const SUPPORTED_APP_VERSION = "2.34.0";
 const START = "/* ANTIGRAVITY_RU_LOCALIZER_START */";
 const END = "/* ANTIGRAVITY_RU_LOCALIZER_END */";
 const MENU_START = "/* ANTIGRAVITY_RU_MENU_START */";
@@ -1064,11 +1064,14 @@ function makePreloadScript(dictionary) {
     if (catalogTranslation) return catalogTranslation;
     const dynamicTranslation = translateDynamicUiText(String(value || "").trim()) || translateDynamicUiText(normalized);
     if (dynamicTranslation) return dynamicTranslation;
-    const reviewedTemplate = translateReviewedTemplate(String(value || "").trim(), notificationUi || attributeUi);
-    if (reviewedTemplate) return reviewedTemplate;
+    const raw = String(value || "").trim();
+    const scoped = notificationUi || attributeUi;
     const permissionTranslation = translatePermissionText(normalized);
     if (permissionTranslation) return permissionTranslation;
-    return (notificationUi && notificationFragments.get(normalized)) || exact.get(normalized) || lower.get(normalized.toLowerCase()) || translateCatalogDescription(normalized) || translateScopedUiText(String(value || "").trim(), notificationUi || attributeUi, false) || translateUiTemplate(String(value || "").trim()) || translateScopedUiText(String(value || "").trim(), notificationUi || attributeUi) || null;
+    return (notificationUi && notificationFragments.get(normalized))
+      || exact.get(normalized) || lower.get(normalized.toLowerCase())
+      || translateScopedUiText(raw, scoped, false) || translateUiTemplate(raw)
+      || translateReviewedTemplate(raw, scoped) || translateScopedUiText(raw, scoped) || null;
   };
   const isBlocked = (node, allowFormFieldAttributes = false) => {
     const notificationUi = isNotificationUi(node);
@@ -2002,11 +2005,11 @@ function selfTest() {
     if (!injected.includes(expected)) fail(`Permission-dialog translation is missing: ${expected}`);
   }
   const menuFixture = "const menu = { items: [] };\nelectron_1.Menu.setApplicationMenu(menu);";
-  const menuVersionFixture = { items: [{ label: "Antigravity", submenu: { items: [{ label: "Version 2.33.0" }, { label: "&Version 2.33.0" }, { label: "Version PRIVATE_project" }] } }] };
+  const menuVersionFixture = { items: [{ label: "Antigravity", submenu: { items: [{ label: "Version 2.34.0" }, { label: "&Version 2.34.0" }, { label: "Version PRIVATE_project" }] } }] };
   let menuApplied = false;
   new vm.Script(patchMenu("const menu = globalThis.fixture;\nelectron_1.Menu.setApplicationMenu(menu);")).runInNewContext({ fixture: menuVersionFixture, electron_1: { Menu: { setApplicationMenu(menu) { if (menu !== menuVersionFixture) throw new Error("Unexpected native menu"); menuApplied = true; } } } });
   const versionLabels = menuVersionFixture.items[0].submenu.items.map(item => item.label);
-  if (!menuApplied || versionLabels[0] !== "Версия 2.33.0" || versionLabels[1] !== "Версия 2.33.0 (&V)" || versionLabels[2] !== "Version PRIVATE_project") fail("Native version menu localization failed or changed an unknown label.");
+  if (!menuApplied || versionLabels[0] !== "Версия 2.34.0" || versionLabels[1] !== "Версия 2.34.0 (&V)" || versionLabels[2] !== "Version PRIVATE_project") fail("Native version menu localization failed or changed an unknown label.");
   const twicePatchedMenu = patchMenu(patchMenu(menuFixture));
   if (twicePatchedMenu !== patchMenu(menuFixture)) fail("Menu patch changed on repeated application.");
   if ((twicePatchedMenu.match(/ANTIGRAVITY_RU_MENU_START/g) || []).length !== 1) {
@@ -2069,10 +2072,10 @@ function explainAuditedUiCopy(value) {
     ["reviewed-literal", reviewedUiLiterals.get(normalized)],
     ["catalog", translateCatalogDescription(normalized)],
     ["dynamic", translateDynamicUiText(raw)],
-    ["reviewed-template", translateReviewedTemplate(raw, true)],
     ["dictionary", auditedUiDictionary.get(normalized) || auditedUiLowercase.get(normalized.toLowerCase())],
     ["scoped", translateScopedUiText(raw, true, false)],
     ["template", translateUiTemplate(raw)],
+    ["reviewed-template", translateReviewedTemplate(raw, true)],
     ["generic-prefix", translateScopedUiText(raw)],
   ]) if (translation) return { kind, translation };
   return { kind: "missing", translation: null };
@@ -2087,13 +2090,13 @@ if (require.main === module) try {
   else if (process.argv.includes("--dependency-check") || process.argv.includes("--npx-self-test")) dependencyCheck();
   else {
     const operation = process.argv.includes("--verify") ? "verify" : process.argv.includes("--inspect") ? "inspect" : process.argv.includes("--restore") ? "restore" : "install";
-    const handled = process.platform === "win32" && require("./compat/bettergravity.js").handle({ resources: resolveResources(), operation, scriptDirectory: SCRIPT_DIR, manifestPath: resolveManifestPath() });
-    if (!handled) {
-      if (operation === "verify") verifyInstallation();
-      else if (operation === "inspect") inspect();
-      else if (operation === "restore") restore();
-      else install();
+    if (process.platform === "win32" && require("./compat/bettergravity.js").readBootstrap(resolveResources())) {
+      fail("Antigravity " + SUPPORTED_APP_VERSION + " requires the standard application archive. The BetterGravity host was left intact.");
     }
+    if (operation === "verify") verifyInstallation();
+    else if (operation === "inspect") inspect();
+    else if (operation === "restore") restore();
+    else install();
   }
 } catch (error) {
   console.error(`Localization was not installed: ${error.message}`);
