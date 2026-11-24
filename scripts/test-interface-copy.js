@@ -34,7 +34,7 @@ assert.equal(templateTranslator("An unknown new system notice"), null);
 assert.equal(templateTranslator("Your Plan: value\nPRIVATE_INPUT"), null);
 
 const golden = [
-  ["Version 2.34.0", "Версия 2.34.0"],
+  ["Version 2.35.0", "Версия 2.35.0"],
   ["Fast", "Быстрая"],
   ["Carbon that may offload routine steps to Hydrogen. Same Carbon-level quality, fewer tokens used.", "Carbon может передавать обычные шаги модели Hydrogen. Качество остается на уровне Carbon, а расход токенов снижается."],
   ["Argon that may offload routine steps to Hydrogen. Same Argon-level quality, fewer tokens used.", "Argon может передавать обычные шаги модели Hydrogen. Качество остается на уровне Argon, а расход токенов снижается."],
@@ -115,11 +115,11 @@ for (const [source, expected] of [
   ["Microphone access for Demo was denied. Quit and reopen the app to be asked again.", "Доступ к микрофону для Demo запрещен. Закройте и снова откройте приложение, чтобы повторно запросить разрешение."],
 ]) assert.equal(translate(source), expected);
 
-const reviewedCopy = require("../dicts/ui-copy-2.34.0.json");
+const reviewedCopy = require("../dicts/ui-copy-2.35.0.json");
 const { createReviewedTemplateTranslator } = require("./reviewed-ui.js");
 const reviewedTemplate = createReviewedTemplateTranslator(reviewedCopy.templates, createTemplates);
-assert.equal(Object.keys(reviewedCopy.literals).length, 184);
-assert.equal(reviewedCopy.templates.length, 52);
+assert.equal(Object.keys(reviewedCopy.literals).length, 263);
+assert.equal(reviewedCopy.templates.length, 80);
 for (const [source, expected] of Object.entries(reviewedCopy.literals)) assert.equal(translate(source), expected, source);
 for (const frame of reviewedCopy.templates) {
   const values = Array.from(frame.source.matchAll(/\x24\{value\}/g), (_, index) => "C:/Example/O'Neil " + index + " $&.txt");
