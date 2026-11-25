@@ -1,0 +1,631 @@
+{
+  "appVersion": "2.35.1",
+  "sourceBundleSha256": "f039eca519f153aeac9a0f1d10abc7afd8ff4b8009ef78d684669a3c7955f54d",
+  "literals": [
+    {
+      "sha256": "15d1ef98e5f07d6b3a6daa18fb251b602017b5618961148ce0f61e3ba6e63d3b",
+      "category": "preserved",
+      "reason": "Таблица стилей"
+    },
+    {
+      "sha256": "995cf20a9c45daaf0a2cc31e85c290032ced97aadbac6c9d625595f5ce0ed427",
+      "category": "preserved",
+      "reason": "Значение свойства HTML и CSS в разметке"
+    },
+    {
+      "sha256": "ec6d1399b7bba546ca26759b998ca4e31228b56f3a022af0294ffedc47dbc7b0",
+      "category": "preserved",
+      "reason": "Технический префикс команд antigravity."
+    },
+    {
+      "sha256": "8a8bf59dcb42c37e2be1296d0ad33476893e157a8f9655831c6aeb6875674b8f",
+      "category": "preserved",
+      "reason": "Имя класса оформления"
+    },
+    {
+      "sha256": "4eb6c64565c71e67a13ed8eb420fcbf7c9bf9ddf95da5385e1ca1ac9eb7b6523",
+      "category": "preserved",
+      "reason": "Имя класса оформления"
+    },
+    {
+      "sha256": "51cf67d0185bdc83b844f01cf602a7400f0e1c22e6e4da908b417f68e559f9ac",
+      "category": "preserved",
+      "reason": "Имена классов оформления"
+    },
+    {
+      "sha256": "3ddae5b2270c450497ed3cfb995cb74669784dbef71cfff3f9ec60109c208d96",
+      "category": "preserved",
+      "reason": "Имена классов оформления"
+    },
+    {
+      "sha256": "703f4fe5737666a5b1dff1aa583093362b6b2d7842606b7f468d778ad98d21d9",
+      "category": "preserved",
+      "reason": "Имена классов оформления"
+    },
+    {
+      "sha256": "13b3fff5f17e831039c4a4064bd71480a087e23744b6ba1d5cf284c618b57a90",
+      "category": "preserved",
+      "reason": "Имена классов оформления"
+    },
+    {
+      "sha256": "42fcbae24558b4aab2277c6819099143e25883ce1abd24014fe14e0e1279d474",
+      "category": "preserved",
+      "reason": "Имена классов оформления"
+    },
+    {
+      "sha256": "bc0b102041ec76018f9625ead1e2cfdd439a8e89aaaa12a3899b9b4029b2bf68",
+      "category": "preserved",
+      "reason": "Имя класса оформления"
+    },
+    {
+      "sha256": "cd48a51c1127d0ee48cc9621680640d3a134f9fdba7e5c94e25cb2f19d402b91",
+      "category": "preserved",
+      "reason": "Таблица стилей для письма справа налево"
+    },
+    {
+      "sha256": "ce770667e5f9b0d8f55367bb79419689d90c48451bb33f079f3a9a72ae132de8",
+      "category": "preserved",
+      "reason": "Название поставщика официального входа"
+    },
+    {
+      "sha256": "af437cf8caed3e5176af028c40a62af1291c7969025a1c14b064c6730e162c1d",
+      "category": "preserved",
+      "reason": "Название продукта VS Code"
+    },
+    {
+      "sha256": "1bd7b7b628c8d3fe8b5fe6ee42a016860d64b8c33d37e39e6e0b01a4c0e8cef2",
+      "category": "preserved",
+      "reason": "Аббревиатура названия подсистемы Windows"
+    },
+    {
+      "sha256": "9fe84af93ed94f89af2c95b9f53571e14b6dc14891db90a87379b88d10cc36d9",
+      "category": "preserved",
+      "reason": "Объявления пользовательских свойств CSS в теге стиля"
+    }
+  ],
+  "templates": [
+    {
+      "sha256": "1c4f2b06371f5e8b42d4f0a25ced2e895b3256d4711275e1ec42fcd4f7878d90",
+      "category": "ui",
+      "sample": "Missing Worker RPC batch result for sample-1 (id=sample-2)",
+      "expected": "Нет результата пакетного вызова RPC для sample-1 (идентификатор sample-2)"
+    },
+    {
+      "sha256": "d0b178d7fbf1a413af15cffc0ef1f7ff93e883b3fc76c61cdcbade987172a071",
+      "category": "ui",
+      "sample": "The preview did not respond on port sample-1.",
+      "expected": "Предпросмотр не ответил на порту sample-1."
+    },
+    {
+      "sha256": "95600f2b25a66524946f902d1ccb7f063516492eb45692cbd7c2740efd903ae2",
+      "category": "ui",
+      "sample": "Your plan: sample-1",
+      "expected": "Ваш тариф: sample-1"
+    },
+    {
+      "sha256": "0605a3c2f6fb2cd21c1d96ec764fbe1e50f9f0719d7fc1b88688f8a2e51cab39",
+      "category": "ui",
+      "sample": "Delete cookies for sample-1",
+      "expected": "Удалить файлы куки для сайта sample-1"
+    },
+    {
+      "sha256": "664ab830605229e7efdc091cd482545b6e56f9f06f64f415f39942cf4c843850",
+      "category": "ui",
+      "sample": "Available AI credits: sample-1",
+      "expected": "Доступные кредиты ИИ: sample-1"
+    },
+    {
+      "sha256": "57910ed2cfa80939480f82ecf1a500e6ded83bef996f9310466872208efbb59b",
+      "category": "ui",
+      "sample": "Move sample-1",
+      "expected": "Переместить sample-1"
+    },
+    {
+      "sha256": "e59fd3d5a77bad54684651a4c20d8781ab4894c2e21b5abcccb8c24f0b3a90a3",
+      "category": "ui",
+      "sample": "No matching languages for \"sample-1\"",
+      "expected": "Языки по запросу «sample-1» не найдены"
+    },
+    {
+      "sha256": "d61f195436a5b558167b5035a1965a07c821d1067d83f529c4e5010c0e09bf92",
+      "category": "ui",
+      "sample": "Revoke: sample-1",
+      "expected": "Отозвать: sample-1"
+    },
+    {
+      "sha256": "186f1f8e1cb9447077ae82ca6cc2d5e00d47bb92c6707b5354c205cf69493602",
+      "category": "ui",
+      "sample": "Revoke all: sample-1",
+      "expected": "Отозвать все: sample-1"
+    },
+    {
+      "sha256": "d3d59e9bf7790b87067c3bd0eae9373b8827597c7f4406d39526542f75238ce1",
+      "category": "ui",
+      "sample": "All sample-1 will be revoked. The plugin will ask before doing this again.",
+      "expected": "Все sample-1 будут отозваны. Плагин запросит подтверждение, прежде чем сделать это снова."
+    },
+    {
+      "sha256": "bc0cbc14803a3cc736bbfc17a9e85405df61f1b59d36b3aa5ab4fdaa81fc0596",
+      "category": "ui",
+      "sample": "sample-1 (experimental)",
+      "expected": "sample-1 (экспериментальная функция)"
+    },
+    {
+      "sha256": "8c01ced20a602a1c4b9467d0123dba32956641876332f7f3074a32c9dab7479b",
+      "category": "ui",
+      "sample": "Couldn't disconnect sample-1: sample-2",
+      "expected": "Не удалось отключить sample-1: sample-2"
+    },
+    {
+      "sha256": "39dc6ee385d4e58fc36af241b20f114fdc4ae311b17388f202e643d9bb319db7",
+      "category": "ui",
+      "sample": "You're signing in on sample-1. Your sign-in stays on that machine.",
+      "expected": "Вы входите на устройстве sample-1. Данные входа остаются на этом устройстве."
+    },
+    {
+      "sha256": "845ec2e41be237f57ff545e725c82e73fc7ee523b67ab5912c66d01441347f84",
+      "category": "ui",
+      "sample": "Show sample-1 More",
+      "expected": "Показать еще sample-1"
+    },
+    {
+      "sha256": "b07dfc1f285b8024809a73a4a0709d930d3c6b47d37d8aced7c54f2316a0eaa3",
+      "category": "ui",
+      "sample": "Image sample-1",
+      "expected": "Изображение sample-1"
+    },
+    {
+      "sha256": "5f4f0138d1c4b32f2032e4ba41ac2053c29868135c925c5e781dba5333a42d12",
+      "category": "ui",
+      "sample": "Line sample-1 → sample-2",
+      "expected": "Строка sample-1 → sample-2"
+    },
+    {
+      "sha256": "a8615ce8cae4baa9cfae13eba660ba60bb790b53a3cc48c16761934ae3aaaca0",
+      "category": "ui",
+      "sample": "Waiting for approval to sample-1",
+      "expected": "Ожидается подтверждение: sample-1"
+    },
+    {
+      "sha256": "682f8583974de82e2d1bfe2fa0052dc39289b2b8f0e3756734a01f9c623a59ad",
+      "category": "preserved",
+      "reason": "Фигурные скобки вокруг вставленного значения в отладочном выводе"
+    },
+    {
+      "sha256": "6a4e64dec708c1b35029282f27ae15e639fbddc871bbf3532d8dc9cfa1c24684",
+      "category": "ui",
+      "sample": "Relaunch sample-1 to finish Screen Recording.",
+      "expected": "Перезапустите sample-1, чтобы завершить настройку записи экрана (Screen Recording)."
+    },
+    {
+      "sha256": "761f3acc97ea1b38b10712a049d7ba4e91029842c76b0602573bbb7ed11960e3",
+      "category": "ui",
+      "sample": "Plan, sample-1 of sample-2 steps done",
+      "expected": "В плане выполнено sample-1 из sample-2 шагов"
+    },
+    {
+      "sha256": "8ef3abc21ac2de20bbe39db55dd927ba28451882435f3e9ea3456e1c6682dff8",
+      "category": "plan-chip-label",
+      "sample": "Sample plan. Hide plan",
+      "expected": "Sample plan. Скрыть план"
+    },
+    {
+      "sha256": "e33bf2f5a6bb934d30f44d01cf302f3fbd8042c6cdd6595684bc7a503c5b5ba2",
+      "category": "ui",
+      "sample": "Dismiss: sample-1",
+      "expected": "Закрыть: sample-1"
+    },
+    {
+      "sha256": "0c48588e73cc18996174bdd38b1eff633093b5d1a6428f144a0d2e15a5d1e7d2",
+      "category": "ui",
+      "sample": "Review sample-1 before installing",
+      "expected": "Проверьте sample-1 перед установкой"
+    },
+    {
+      "sha256": "55727defcf571309de2d8760b2a3dfc6be9cbd8ae787439b894adf008109491d",
+      "category": "ui",
+      "sample": "Applied sample-1",
+      "expected": "Применено: sample-1"
+    },
+    {
+      "sha256": "32b199ea4c84fae2b7541cc41161d137d197712ba0a50243a783eb4f3ace8360",
+      "category": "ui",
+      "sample": "Apply sample-1",
+      "expected": "Применить sample-1"
+    },
+    {
+      "sha256": "d16690cc96e7abb7616615175698dbbf7a98761673d402295024b46dab29dae0",
+      "category": "preserved",
+      "reason": "Динамические значения таблицы стилей"
+    },
+    {
+      "sha256": "70e4cb089ed517b905d7d315cc0db632d9d9fe657eb506d57056d38fc7dff6c7",
+      "category": "ui",
+      "sample": "New sample-1...",
+      "expected": "Создать sample-1..."
+    },
+    {
+      "sha256": "a1c8babdbca56ec4ebc57ac5dbe63c4e145f2a2a84beafc1506158fdb847f782",
+      "category": "ui",
+      "sample": "Move to sample-1",
+      "expected": "Переместить в «sample-1»"
+    },
+    {
+      "sha256": "bc400f7764565ef7536b79ac3ac136102a64cd9af89c09e0cc53c6502454e18b",
+      "category": "ui",
+      "sample": "Pin Entire sample-1",
+      "expected": "Закрепить всю группу sample-1"
+    },
+    {
+      "sha256": "46505177a182fdb45cc56373a2522e0e1fb91e56d51a86b42080d5db71b9ee7d",
+      "category": "preserved",
+      "reason": "Разделитель двух значений без переводимого текста"
+    },
+    {
+      "sha256": "b21643d00c5f0d2464cdee5eff016fe73ef5fc77f9983c1867750fb2a435a34f",
+      "category": "ui",
+      "sample": "No sample-1 found",
+      "expected": "Не найдено: sample-1"
+    },
+    {
+      "sha256": "675a03d65403082eaf3990d6e5fd9205ab6314f1acd1e069f58f2384cf65c139",
+      "category": "ui",
+      "sample": "Model: sample-1, sample-2",
+      "expected": "Модель: sample-1, sample-2"
+    },
+    {
+      "sha256": "21154d424f92a94228952701ac17e838427ef5e50fda2e55b017aaeedbac6568",
+      "category": "ui",
+      "sample": "Select model, current: sample-1",
+      "expected": "Выбор модели, текущая: sample-1"
+    },
+    {
+      "sha256": "5fbb98b484b96247f2c3a1a24282b0cf6a5447891a2a3dbd0042c47d37338b48",
+      "category": "ui",
+      "sample": "Retrying transcription (attempt sample-1)…",
+      "expected": "Повтор распознавания (попытка sample-1)…"
+    },
+    {
+      "sha256": "109a176f70eadf700e939320668a04553165556cb47a02275f58f048436036d2",
+      "category": "ui",
+      "sample": "Add bundle sample-1",
+      "expected": "Добавить набор sample-1"
+    },
+    {
+      "sha256": "66c40eaacfc5693bb584d26ea7e322ad186bcea69b8c1d70406f08b9a7d54144",
+      "category": "ui",
+      "sample": "This plugin in sample-1 may have looser code review. Review its contents before adding the bundle.",
+      "expected": "Проверка кода этого плагина в sample-1 может быть менее строгой. Проверьте его содержимое перед добавлением набора."
+    },
+    {
+      "sha256": "6fbb1bb1abdb5e31627a8d4e42e62f00795be2e6739c9d45fc1669a34028ffe4",
+      "category": "ui",
+      "sample": "These plugins in sample-1 may have looser code review. Review their contents before adding the bundle.",
+      "expected": "Проверка кода этих плагинов в sample-1 может быть менее строгой. Проверьте их содержимое перед добавлением набора."
+    },
+    {
+      "sha256": "2caaa4ee0ca5be8498785fda94f6980ff8f31b3d298c352ec6eba1b347852150",
+      "category": "ui",
+      "sample": "Opens the New Conversation screen for this sample-1",
+      "expected": "Открывает создание нового диалога для sample-1"
+    },
+    {
+      "sha256": "790180bc51bd8b862a4b6fa89020d69b294bfa4212e6007c0a804262a9cc5a2e",
+      "category": "ui",
+      "sample": "sample-1, showing sample-2 of sample-3",
+      "expected": "sample-1, показано sample-2 из sample-3"
+    },
+    {
+      "sha256": "96a29d2a4c8b663c36429f90202fca6a18067e8fb23038331d20de23b595a1ab",
+      "category": "ui",
+      "sample": "More options for sample-1",
+      "expected": "Дополнительные действия для sample-1"
+    },
+    {
+      "sha256": "7870af918a550fd78ca2874297f45c0f083e971b4e7813b7f17329ffdaf00dd6",
+      "category": "ui",
+      "sample": "Show sample-1",
+      "expected": "Показать sample-1"
+    },
+    {
+      "sha256": "14f25033b0283ec0f9a744d792b1494ea25fd3a922209dbc83df1f562af44413",
+      "category": "ui",
+      "sample": "sample-1 days",
+      "expected": "sample-1 дн."
+    },
+    {
+      "sha256": "7b9b94df8d3f161e9ed5b7fc11b4dc06dbc5f5bd65ddaef442847c03633314e8",
+      "category": "ui",
+      "sample": "Remove from sample-1",
+      "expected": "Убрать из «sample-1»"
+    },
+    {
+      "sha256": "60363315d05957ac5b572d68af930329d7eceebc4c65e32d106f81a49e2cd8d7",
+      "category": "ui",
+      "sample": "Remove this conversation from its sample-1?",
+      "expected": "Убрать этот диалог из «sample-1»?"
+    },
+    {
+      "sha256": "68b69a73c44ee7fc050ca5343e766dd4c84a32d53b5b04b51f07759b37c39bf5",
+      "category": "ui",
+      "sample": "Move this conversation to \"sample-1\"?",
+      "expected": "Переместить этот диалог в «sample-1»?"
+    },
+    {
+      "sha256": "ad393e4bdf3187096109d8f4a5574a390e31d6de4fa645ee037f963a429be307",
+      "category": "ui",
+      "sample": "Quoted \"@self\" on \"sample-1\" compares against the literal string \"@self\"; use unquoted self (e.g. sample-2 == self or self in sample-3), is_self(sample-4), or matches_principal(sample-5, \"@self\")",
+      "expected": "В условии для «sample-1» запись «@self» в кавычках сравнивает поле с текстом «@self». Укажите self без кавычек, например sample-2 == self или self in sample-3, либо is_self(sample-4) или matches_principal(sample-5, \"@self\")."
+    },
+    {
+      "sha256": "3f6f1487364ab38559d1d9244b6d1a6e28e83a89abed80c928ebe11c22921fb2",
+      "category": "ui",
+      "sample": "\"sample-1\" does not support standalone self matching; constrain sample-2",
+      "expected": "Для «sample-1» условие self само по себе недоступно. Добавьте ограничение на sample-2."
+    },
+    {
+      "sha256": "6b9467089a65d5bfc644e154377b778ac848b6f083d1c2d598e2e81201bc9c2f",
+      "category": "ui",
+      "sample": "Negated condition on \"sample-1\" (\"!=\" or \"!\") cannot be indexed up front; add a positive \"&&\" anchor on sample-2",
+      "expected": "Для отрицания в «sample-1» (\"!=\" или \"!\") нельзя заранее выбрать ключ индекса. Добавьте к sample-2 положительное условие через \"&&\"."
+    },
+    {
+      "sha256": "90ee1e067cf109fe846ece2720f38344afaba3f1fd905c0030292ea5120048d4",
+      "category": "ui",
+      "sample": "Range or zero comparison on \"sample-1\" cannot extract an exact index key; use \"==\" or \"in [...]\" with a positive value, or add a positive \"&&\" anchor on sample-2",
+      "expected": "Сравнение с диапазоном или нулем для «sample-1» не дает точного ключа индекса. Сравните с положительным значением через \"==\" или \"in [...]\" либо добавьте положительное условие через \"&&\" для sample-2."
+    },
+    {
+      "sha256": "f84ccd3df076a63e88b97e6b33c79bdd1a14c83d6800d616e9014e755d4af1d1",
+      "category": "ui",
+      "sample": "is_watching_user(sample-1) cannot be indexed up front because watching_user is bound at runtime; sample-2specify an explicit user or mdb/ group on sample-3",
+      "expected": "Условие is_watching_user(sample-1) нельзя индексировать заранее, поскольку watching_user определяется при выполнении. sample-2Укажите конкретного пользователя или группу mdb/ в sample-3."
+    },
+    {
+      "sha256": "2bb9fa7e5644d59def917a6992c7f78e3f065f6a2617a236396f69a93d1134c9",
+      "category": "ui",
+      "sample": "Substring or regex match on \"sample-1\" cannot be indexed up front; use exact \"==\", \"in [...]\", or prefix matching, or add a positive \"&&\" anchor on sample-2",
+      "expected": "Поиск подстроки или регулярного выражения в «sample-1» нельзя индексировать заранее. Задайте точное совпадение через \"==\" или \"in [...]\", поиск по началу строки либо положительное условие через \"&&\" для sample-2."
+    },
+    {
+      "sha256": "b12d1fe362788ab17cad025fc43ac7ac13327ecfa3d46ffc96260cf3ad35740b",
+      "category": "ui",
+      "sample": "Expression only constrains non-indexed fields; click a Target chip below or add a positive \"&&\" match on sample-1",
+      "expected": "Условие охватывает только поля без индекса. Выберите цель ниже или добавьте положительное условие через \"&&\" для sample-1."
+    },
+    {
+      "sha256": "51f03cfdc476763026e02ea4cb4f311d88a10e98591b877d1f012276497fe961",
+      "category": "ui",
+      "sample": "sample-1 requires sample-2.",
+      "expected": "Для sample-1 требуется sample-2."
+    },
+    {
+      "sha256": "f3dd46cb8d6ff206f4232add06c0487c8f4b624cc216c74dcd63e449e7a57952",
+      "category": "ui",
+      "sample": "sample-1 (incompatible with current filter)",
+      "expected": "sample-1 (несовместимо с текущим фильтром)"
+    },
+    {
+      "sha256": "558850cb2011e153351ac278882f7e774b3832371653edbfdd28e1b25d3e996b",
+      "category": "ui",
+      "sample": "sample-1 (excluded by current filter)",
+      "expected": "sample-1 (исключено текущим фильтром)"
+    },
+    {
+      "sha256": "2ed326cf0d23eb765a6ca8a78eece81e22a53f1107f0ce90804f7743e7893f93",
+      "category": "preserved",
+      "reason": "Короткий неоднозначный фрагмент склейки текста без самостоятельного смысла"
+    },
+    {
+      "sha256": "fce5b8a826b577a8882bca70aa73fe5e38195252e08d74f7e22cfca59f0fa658",
+      "category": "ui",
+      "sample": "Failed to load page sample-1: sample-2",
+      "expected": "Не удалось загрузить страницу sample-1: sample-2"
+    }
+  ],
+  "legacyLiteralExclusions": [
+    {
+      "source": "Cmd+Enter",
+      "reason": "Название сочетания клавиш на macOS"
+    },
+    {
+      "source": "Ctrl+Enter",
+      "reason": "Название сочетания клавиш на Windows"
+    },
+    {
+      "source": "text-blue-500",
+      "reason": "Имя класса оформления"
+    },
+    {
+      "source": "text-purple-500",
+      "reason": "Имя класса оформления"
+    },
+    {
+      "source": "text-teal-700 dark:text-teal-500",
+      "reason": "Имена классов оформления"
+    },
+    {
+      "source": "text-green-600 dark:text-green-500",
+      "reason": "Имена классов оформления"
+    },
+    {
+      "source": "text-amber-700 dark:text-amber-500",
+      "reason": "Имена классов оформления"
+    },
+    {
+      "source": "text-orange-600 dark:text-orange-500",
+      "reason": "Имена классов оформления"
+    },
+    {
+      "source": "text-red-600 dark:text-red-500",
+      "reason": "Имена классов оформления"
+    },
+    {
+      "source": "text-indigo-500",
+      "reason": "Имя класса оформления"
+    },
+    {
+      "source": "Google",
+      "reason": "Название поставщика официального входа"
+    },
+    {
+      "source": "WebkitAppRegion",
+      "reason": "Имя свойства JavaScript для области перетаскивания окон"
+    }
+  ],
+  "legacyTemplateSha256": [
+    "01bed9a6b767eaf8a5d30c84864423fe5e7e7c9e86eab2077f08d0ea5d781bfd",
+    "025977f041c17a81e1b993224f718125329b005be9fe7405742904c311506a0d",
+    "02a42071a30240d1c1a870b7b4f61a62b5f1e2696cca102a14881bcdaabde15c",
+    "0312730645a62c420e4df752bda0f7d55c061de65786168a5cccb6026f6ae7db",
+    "03979e6987a8569b0689713dc681908f97b2ea7a028da1fe56fc2e4f04c3d0f2",
+    "04aa25810a228ad0d54aa7e9c869893586dd7ea44665a641be85a41407965031",
+    "05d7c15d8f555efece0eb5af62c39a4334553ba4f6ab46a29328efa1de31bb36",
+    "0753cc6ef81c65e2a072f5a6bf1a9d46f4944169bfd49c6e003062a3827edc14",
+    "088cccc3387b8ad6b50598144a4a02d2e05d392ad8fe4d05cfa0a1e3af040cbf",
+    "0c158483a61c393e981d38373a2db20345c7ba91e14d600b53586d5d9c52aadc",
+    "0f2e1aef1690cebe2448020303c7914115b07f76c3f1d5e005f721e86ad2a0ba",
+    "0f8e6550b10ab7475a90f73dd5dc47665edaea05a25175d9c9299cdde4c0ccb7",
+    "1129024173e790b2edb18f45fd383f25451a10ad85e8be6331b2785a91015f42",
+    "1131b4db7c990660578d9414904b2da3862d8c2efa89d5a33dc1b0df4810d430",
+    "13e71544c62f741eb8e2d016eadb01abb04e88853bfb0dd6aa2334c5fd873c74",
+    "142352278c7f87919de33e7fd4d1975fcb6760fb5c1c36ac5ea6a7494663f4ce",
+    "14823f9ca091350708d239c31e0614d4eb6a57a680718dd9a185f9dfd019610d",
+    "14a1997763cfa930c22e060cd7f647b6c19d81a67e9e941c38b12e6b91bd6f60",
+    "14a1b792772980571696d3475008497d43793b82993a7304f2cce0ba0ec869d1",
+    "151d7239db640588d42784f2ac26ad39bbecec7646be312ad0cfd21a781b4c4e",
+    "15ab2e96f901a1db4c0e167883e71e795f345c9edc84a58fb7c57ee2e83eefbe",
+    "1817e9be133dd65c480a508aaf2d6e35d292f8f887111af93e8582ec57879834",
+    "189d194aecf4f65200fcd62b06c1c3855e1ecd7f3655acec291a182c256aed8a",
+    "1cbeebe10615ddc8f651e89f9316880bcb4a8a7d338ce975d6bbec732a97f684",
+    "1d4c4ced3659e7e6bf8a9696cad2061a1c8d1934f2ceee0ae02cb87f260265fe",
+    "1da75c06c2c274656e6c4b649c03354f12eeef445ee7f49d1be1a15e60b0e3ca",
+    "1e03af787ebc2fdbde35ee30d5d59a260000141bebf31e67d9bed274ccea3022",
+    "2161b8a0506e29d55667e152173fac3961abbbed81e80bbff35b3380571ff685",
+    "268dd967ad7339bfcffdce8cb0c977f76e09cdd0453a7cbce5ef157b55015363",
+    "26e2af7876b83d59b0c05f001d291f14bf6fc33e4cf3c149a5dabd59c25aff8b",
+    "28bd9120b9be1c75260751c02fdbbc589368e8693ceb2726761d60f021aee6cc",
+    "294da7b04b6de55b08f803a4eb266aab4931c3bfac32bd0c53f31576ba368308",
+    "2a024cc28bdd2f47909bddf44896ae87a8c0da68fd2472f3b59aeb921655e110",
+    "2a1178d34094db209d0d0270b2283933165d4aec0eaaad1920c0f7f8f7f646d2",
+    "2b454580823ea3fe7b9f2a3119bd52da906cbbc5bc2e8aa0e233224ec96275ea",
+    "2b6bcb991d8528ee08e6c685f40bdf07be52fb4b8e4b434b6ac2a9e542baa2f9",
+    "2d81c8f24d4f1c5c7044fc66f387c225521d14d1a7347ef578376c4ca7cf3ce7",
+    "2fed1e067bac52ac11256761682bd56946c739aaeef467ef39c3de8edddb2452",
+    "3309ec8e16f886fb5962406b019fb854a527daaa7e391d7e8aff2181a11cf3d6",
+    "3436500f36118ffb2e76dba10af5d6e38f88377413486b0ae335ed7c4846ff95",
+    "3475acdf58616d9b6958296c9bce99d1eaee52ebf177e65d3ba6006cedc72da9",
+    "3604f4c4bf6bbfa3e7fc0ddbbaaf3ef15783d562a7426764c5497493c53b2347",
+    "3695fd54b89390ad4e5a721818e8e6ecd94c4467e7a5ef5b5391c6bf3781e6c7",
+    "36ea4dd3082d8671b688cb4ccb8b0c959bee2bf6d88e749e99be49a039f283c4",
+    "36edce61c3471f7ce705fa48599a2ccd17a66b9ee8e39dfc055597ff8ac9c409",
+    "3b5a81c094e056a76c50dae5522ae17a58ed9fd1b3fd17b33939f121c7c0faac",
+    "3e437e1e803d434e467a6fc18d90cd4ef3839c95cf3e158ba2addf85527f6373",
+    "43828dddc144a3ee0676e7922b705b1b088df2b3cdf63bf29d0516fb0fdd2f86",
+    "454453724368b21f828c5bbc65867d6e5c87231ef72ab8c8076e6161d56e4c22",
+    "46390d039635d5b03f0d805f06d3555fa23e3df7de5c82b5213e584ebacee71d",
+    "4838afbb4f68e9d5b6b0045ac1a6bac7256d8518e9cfbe2bee38215b2d45952e",
+    "49ac8d9b84749f42279d42cb7a67e6e91f334aada9840b522f8fa8f2ae856b23",
+    "4a00940d7766cebb3f4ae5bd68e76d6241790baf8b04472c5180e85fe357b7e8",
+    "4beb4f3bc9f7f2b3206f943a873741625623cf4e74b674d6c4760bb24ef22d00",
+    "4eda7d5c5d7b100f28736530e03c985c1b223d6cdfb9d863ca439d8e5cc37052",
+    "50432570191c310d530bae148a38c107cee5b85c3efb0258394c9e1962175029",
+    "528607be91b5514506cfddd666ea2efe4802fb43adbfc8e6770665e0f7797e0a",
+    "5638e96fa748301fc00cba97b78b707ffa8b85003c368c4647da255d30d76694",
+    "564f851ad25f056ea3e469980027976d55c5bc0105fc6868cb8bb25e916f5a1d",
+    "5b28b032d42af088d13d49eae80dbe102d268ada07523ea0667ed058faa715bd",
+    "5b8a3b09cc25560fc6c9e38b19dd869c8b077694f5d75b7913d72db231da116a",
+    "5cabb311d9cc59a6ccbd0ea1cd3dd313d3fbffa3469434ea731a20800d6dc2eb",
+    "5f19547a58f5a3fe45c1663b78cb0fcaee9dbd58ddf14998d66c6ea8be0516a9",
+    "5f1b61ac4d5e10e7d36e3c84f5d3a70b0fc290cbecbe987980472a06088e684b",
+    "5f854f54849ed88bc95bc1b30a29f71c49e07075cc192234a8a475146f2d7de7",
+    "5fe8015f87b71e97db32937c467f439ef44a9c390a30c7d53c972957328e3a1a",
+    "661756207bb0ff644fa8bb62ad38963150646c83be8fe7e75ed56360efdbeaee",
+    "6882be0aa7969976922969a57963df321b67b883119e628cb329529ddecc3b39",
+    "699e2ac335500d05d7fa51aff77da889075950cf9d0d63032b3df30237646fa4",
+    "71e9dd786cc840f190cced0c4f5fafe290b77eb87e279b70fc86ee4244d3289d",
+    "730458f87d3344206c190942ab22103a301136b07168cee9aac8cc6bf0a5d4ed",
+    "7350af23f086e015189363c82f907d86ca7ab51204ad4a1305525102a637ce46",
+    "7553d5929991b0652346c38c1bcff0b477a055af6c32ef6e8045cdf27cc648d2",
+    "7640cab291f3407fc9f97283765a2c73e868c36443c7b4aafc0bb7ba889a7d7d",
+    "77a3f1470b23d1679f0e36a5355dcfc395b065b1c66f1fc62c6f53cde7b71485",
+    "78668ad99d6f4e94d4b5db0b607c3ccaaef73203e45d7749f6fc242059d213d7",
+    "79701084ebafdca4e66cceb3c2070ae08b81168f54b2f8717a7e54d1023b3f2e",
+    "7a112246f3784e4d98132d7f9d3e94d65b03395196dd328135667e05dd886610",
+    "7a523b7bad06a190af4ed38c4d9ba581d8c53444e4cc144b5b072e3339affa9d",
+    "7b13f577e2c51681e3e9285c170c41212b35ad213f0fcaa87302901bc3555489",
+    "7c9b71a72e2c54568fefe644a31ffe2fcedaf71ac6d2867fdcb9c51bb90d7b7c",
+    "7e2064fde7af7339cda6dbb2a545b306f4e91b0f4905d82b489f7fb469a56309",
+    "7e9befca31b98da90457f76cf6cf92d2f6e2c1eebaee8d81451e1b40b524c072",
+    "8045fc674fe8a1bdee4cd894b49c2c5c4299f1640af45a1c52ee7568fca1ddf5",
+    "80fa9bb604b1f5d797b11f7386a117f6b87348f99be13c543ef0346fedde7dd8",
+    "820e0be359180c9f274ccab447c417de30376f1f8a577d8e018dd81b4a76d63c",
+    "8314b2458f6d83b8cd569eb2bd828c909dfc4c378a71b14a5d2cc04be9881b1a",
+    "843aeba712f7693105ee46b2525468577f93f8bac72e21be64f4b63eeadf2ecb",
+    "8742b03114c2a8e39ed29ecd8573f0ad974a62483d35e5dea06a6e86f19f8b12",
+    "87a706b4bae6337fe5a12f4ecb0a925285faa5ba643fc802e37913335a50c41f",
+    "88db9b20afa19ce718bed054513c4dce1bd4a7a95c7ac3d0a862d2e2deeb00e3",
+    "897c39abc45c38388d69bade8337798eff5e8834ef1119b7b3b8922a14421f42",
+    "899a3f2900c02a65918dad037025d92acb04862e381f370460021d763697b419",
+    "948930915db6ae78fdec3cb1f13d3bbc57e5c8968ea9feed378d3ab46025068a",
+    "9797faced68b16ce35ba4c48c829342b70d1d65470852d8aaf3b323f8cbc1011",
+    "980171a142ed127c8b798c43753c0ae2cf934c315ed830f0d3bdfcaf2e78ac8e",
+    "9c3f9d5e96f440ae651b79bae30c566e8237cdc9740c0420fa629c92e1c28042",
+    "9efffb548472b2f74ae2c2176b48ddbd59a669dcb28382f115174a379d2293bc",
+    "9f8c6c8729a4470ecb91fd25ec3c25bff588f3cacf00135414ff73abd0b7eb50",
+    "a18a821c85f9ba2feed03f99f3d32bda9b248be471f91d4f159cbf4c8b4a2c30",
+    "a4dcbf9620d2f571343bb498586d9e608e67acd5da6288f67f9f1189d9e2f417",
+    "a5711fa26752c1ce8c11c5e9a3de8d6580ad26bbcb98bda0de1cd642faacc50b",
+    "a601650070c0520f73f6ed4c2d18140cf434155e5442f8a7ec2bde085d13d65e",
+    "a778ac1b49acb82a54e849fd9615569a15f64c5a2311be40fa72f342af47cb2a",
+    "a8d6371ae0d890b382660f87d12490dd4756f846524bcf545c2ee5d57a37444f",
+    "aa371a53f62b72de580e6823dbae84f62d376de90ca54c02e614440e481c5dac",
+    "ab8041c18e0a275fe5b11f34047c260c9e304ce855d3186f306935f37b182017",
+    "aefe2f76164bf70a548728d7a1fff53a0a38102623d13f5b2fd72b92d0d6ff05",
+    "b16e48b89a5d72ae023ef1f60a82d9273545c286316c564d2d9363e548d849d0",
+    "b1eed7f63fe33ba893f77b733fac658dd914ca4dcd23cdf6ddedb19bc070c67e",
+    "b3f8c1bf261b0bb4adb774537635a6cbcf4010901c64641ea8eafd2392272879",
+    "b4c2815942c50997c746ce0b586cd556fc583ac3ff2288074790798ec2ddabee",
+    "bac6a914551fb96a91edd7671eea208229e730273163135e7df761c66bb9d5d6",
+    "bae7b5d2a43a7736d82b253c8a9ba5300516a5b806008e54d73f243f0da46cc7",
+    "c0b0e65c8aa6f79934b49a70f6664963dd0aca4e8b2d82a4e88d47309b55531d",
+    "c2f0285e4f92d44e3ea18ad78c8b8b620c85aa1be51eda9b024c4232847fa04c",
+    "c48a5b4a3a90274dc9e86a9d18fe7815e90ae416b721bf6c5527e441504a005e",
+    "c6d75d7d396a8d31fef8bc2029e6e9560bfdb0dccf3509d817b40b7fd7eeb77b",
+    "cb822dc1ee2d3d5d255bed7ec61ad14c423f87767931b0bae339cf7a83de9277",
+    "cc6a9bc1b754d51d276b4181ff796904e10980cf962c9f8d2ff473d55d20a353",
+    "cec644c8a2b268c467063f0b28a33f92f79ee0be73714a647dbdb42fe1169a53",
+    "cee7bf51780b520183c3eb89ceff51b29ef7634c0438dfe0edaf151c66c75160",
+    "cf1f519a17d1d29e1e3b66ad267d48e167227119b431694c0bd8c34eec27e6ca",
+    "d00ef1430b83626dd8cf076117518cc911c44df925417e72e6dae9b0dc029c7f",
+    "d070f1aa702ebcc272ff26e12c9dc312c8fce5d20b16fa280049956e3624d358",
+    "d0afcd906f3b5cf549df0c50f45b0f2f19c14fcb0840d60a08b228efbb880b00",
+    "d150f8596d19ec84e47b655644437a401e2cecf8c4ec3cc740ec6e4a07354eed",
+    "d279236b6de94f2f4515a7e64ae32c67d2c90dd426019bc12d1cf4b5101466cf",
+    "d28a611575fc2e80981d6fa0aad376a0626ee61cc620324fd4eed7d3c7f7e15a",
+    "d49ec7c81f085cc78a00f8b98dd73dae42e2379e91d62960e7c6c5f192be1d9a",
+    "d561727699e7a49f62ad2eb010acee7125013936f330a965f63448eb3d1689e3",
+    "d63f313726975d2cd5d275a41a37dcd37ed1a8b19dbbc3074eed3d8ec674b889",
+    "d6faa47780db7f005e65a047cb8c547114272ffb2e462c8f84249b86dbb50870",
+    "dd2169b506c76c599a5fadf45386785f89b69cd46cf77d861d221c4caec9e0b7",
+    "dd3112e58fafa5ca4c5403ce906cd7f17ac6a5e2a946ed9f63ab02e63d9869d9",
+    "dee8e4493a82bbbfa55304df52646bc2dc545ca7daf60dd0de408adba7ec498a",
+    "e3d0dd9a138bd15433ee7a3f73cbaf771e6b64c987f8a14a3f8c97c65932e6f3",
+    "e65ee14ed5eaad270e410790e34d387d5040d623f7875a35aeaf0c437ebf9bbe",
+    "e7f7a238786bc6b0802eacc830d896c3d3c5d4fdd807c10bcdd430ff26c8cd7e",
+    "e97de45ec377186790ada13522a17fa23641337668923353342a539e19e53de2",
+    "ead6518a40051731eb50f0edf98aa552ffaa203b49bf13cea29d82fa94315132",
+    "ed774def14c4771addd677f21b4820f864f8498d7f8e8cbed01d06d480717614",
+    "edf1d572eccb63e67488e43acedffd28b62b17174d5311583accf2dc928e2ec6",
+    "ef2e3dabd044e87b7646e541e5f45e8eaa5182a36ce3a072a5b3e3ab92c2eec9",
+    "f08619fc771f236de2b968c411737b51d913ef82b66fdafca8be0d7dbb809f29",
+    "f188b8c48d4116daeeb716664c1be3f3d83ebd2fda75f6cafdc3ce39398b375d",
+    "f23a2a4027bf3f65132b9745e1591aeb4ec668d6874e21217c3bbace66f94138",
+    "f336f80462bca0c03758f09153fd53a002e64356baa1f20ff3e1daa58fa041fb",
+    "f6391e1fc17b2396342213c8f0505d70437129431d0ac5284fb3240bd7f5ac89",
+    "f93b506f96aa3174797b5ceb8317917c19cd90ae835b75ca963d7c96f1761e44",
+    "fc755256c22b85a1553506a94371d865692809325e55c1f1511ad9996ad2d913",
+    "fd20c6ff842a5ae5e815ed71aee0b22c692b0a4a27865820c6c23cc56fba2ffd",
+    "fd97a2e0ed2e3cab2dfd2a943552c7996b54ca3249e1a05c093109fd16f6d7fd"
+  ]
+}
