@@ -1,5 +1,7 @@
 # Локальный русификатор Antigravity 2.35.2
 
+[![Проверки на Windows, macOS и Linux](https://github.com/ZuyVladislav/antigravity-ru-localizer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ZuyVladislav/antigravity-ru-localizer/actions/workflows/ci.yml?query=branch%3Amain)
+
 Неофициальный локальный патч интерфейса. Он не является выпуском Google.
 
 Отдельный плагин подсказок по Tab находится в [папке tab](tab/README.md). Он устанавливается независимо от русификатора через BetterGravity.
