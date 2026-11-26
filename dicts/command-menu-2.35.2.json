@@ -1,0 +1,404 @@
+{
+  "builtins": {
+    "browser": {
+      "prefix": "invoke a browser agent for web",
+      "label": "Браузер",
+      "description": "Открывает браузер и выполняет задачи на сайтах."
+    },
+    "plan": {
+      "prefix": "plan carefully before executing a",
+      "label": "План",
+      "description": "Сначала составляет план выполнения задачи."
+    },
+    "grill-me": {
+      "prefix": "interview me to align on a",
+      "label": "Уточнить задачу",
+      "description": "Задает вопросы, чтобы вместе согласовать план."
+    },
+    "teamwork": {
+      "prefix": "invoke a team of agents to autonomously",
+      "label": "Команда агентов",
+      "description": "Подключает команду агентов для самостоятельной работы над большим проектом."
+    },
+    "learn": {
+      "prefix": "reflect on recent successes or corrections",
+      "label": "Сохранить опыт",
+      "description": "Разбирает недавние успехи и исправления и сохраняет полезные навыки или правила."
+    },
+    "boost": {
+      "prefix": "invoke the boost multi-agent orchestrator",
+      "label": "Усиленный режим",
+      "description": "Подключает Boost для совместной работы нескольких агентов над сложной задачей."
+    }
+  },
+  "plugins": [
+    {
+      "providers": [
+        "Chrome DevTools",
+        "chrome-devtools-plugin"
+      ],
+      "skills": {
+        "a11y-debugging": [
+          "Проверка доступности",
+          "Проверяет доступность страниц в Chrome DevTools, включая навигацию с клавиатуры и подписи элементов."
+        ],
+        "chrome-devtools": [
+          "Инструменты разработчика Chrome",
+          "Помогает отлаживать веб-страницы и автоматизировать проверки в браузере."
+        ],
+        "cookie-debugging": [
+          "Проверка cookie",
+          "Помогает находить ошибки с cookie, сеансами и входом на сайтах через Chrome DevTools."
+        ],
+        "debug-optimize-lcp": [
+          "Скорость отрисовки страницы",
+          "Находит причины медленного отображения крупнейшего элемента страницы и помогает улучшить LCP."
+        ],
+        "memory-leak-debugging": [
+          "Утечки памяти",
+          "Ищет причины роста использования памяти в JavaScript и Node.js."
+        ],
+        "troubleshooting": [
+          "Подключение Chrome DevTools",
+          "Ищет причины проблем с подключением и выбором вкладок для отладки."
+        ]
+      }
+    },
+    {
+      "providers": [
+        "Cloudflare",
+        "cloudflare"
+      ],
+      "skills": {
+        "agents-sdk": [
+          "Агенты Cloudflare",
+          "Помогает разрабатывать, отлаживать и проверять приложения на Cloudflare Agents SDK с пакетом agents."
+        ],
+        "basin": [
+          "Аналитика Cloudflare Basin",
+          "Настраивает и проверяет потоки данных, каталог и SQL-запросы в Basin."
+        ],
+        "cf-cli": [
+          "Командная строка Cloudflare",
+          "Подбирает и запускает команды cf для Cloudflare API и Workers."
+        ],
+        "cloudflare": [
+          "Сервисы Cloudflare",
+          "Подбирает сервисы для приложений, хранения данных, сети и безопасности."
+        ],
+        "cloudflare-app-bootstrap": [
+          "Первый запуск Workers",
+          "Подключает ресурсы и начальные данные проекта и проверяет первый локальный запрос."
+        ],
+        "cloudflare-email-service": [
+          "Почта Cloudflare",
+          "Настраивает отправку, маршрутизацию и доставку электронной почты."
+        ],
+        "cloudflare-one": [
+          "Настройка Cloudflare One",
+          "Помогает проектировать и проверять сети Zero Trust и SASE."
+        ],
+        "cloudflare-one-migrations": [
+          "Переход на Cloudflare One",
+          "Сопоставляет политики и планирует перенос с других VPN, SWG и SASE."
+        ],
+        "durable-objects": [
+          "Объекты Cloudflare Durable Objects",
+          "Разрабатывает и проверяет код для хранения состояния и согласования операций."
+        ],
+        "frameworks-on-cloudflare": [
+          "Веб-фреймворки на Workers",
+          "Помогает собирать, переносить и размещать проекты на Cloudflare Workers."
+        ],
+        "gateway-workers": [
+          "Обработчики Cloudflare Gateway",
+          "Разрабатывает Workers, вызываемые правилами обработки HTTP в Gateway."
+        ],
+        "k2": [
+          "Потоки Cloudflare K2",
+          "Настраивает потоки событий и разбирает ошибки записи и чтения."
+        ],
+        "nextjs-on-cloudflare": [
+          "Next.js на Cloudflare",
+          "Собирает, переносит и размещает приложения Next.js на Workers."
+        ],
+        "sandbox-migrate-to-next": [
+          "Переход на Sandbox Next",
+          "Переносит приложения Cloudflare Sandbox на предварительную версию SDK."
+        ],
+        "sandbox-next": [
+          "Предварительная версия Sandbox",
+          "Помогает разрабатывать приложения для версии Cloudflare Sandbox Next."
+        ],
+        "sandbox-stable": [
+          "Стабильная версия Sandbox",
+          "Помогает работать со стабильной версией Cloudflare Sandbox."
+        ],
+        "turnstile-spin": [
+          "Проверка Cloudflare Turnstile",
+          "Подключает или исправляет проверку от ботов в браузере и на сервере."
+        ],
+        "web-perf": [
+          "Скорость сайта",
+          "Проверяет загрузку страниц, отклик интерфейса и показатели Core Web Vitals."
+        ],
+        "workers-best-practices": [
+          "Рекомендации для Workers",
+          "Проверяет код и настройки Workers для рабочего окружения."
+        ],
+        "workers-development": [
+          "Локальная разработка Workers",
+          "Запускает и отлаживает Workers на компьютере разработчика."
+        ],
+        "workers-profiling": [
+          "Производительность Workers",
+          "Изучает использование процессора и памяти в развернутых Workers."
+        ],
+        "wrangler": [
+          "Команды Wrangler",
+          "Помогает запускать и разбирать команды Wrangler для проектов Cloudflare."
+        ]
+      }
+    },
+    {
+      "providers": [
+        "Context7",
+        "context7"
+      ],
+      "skills": {
+        "context7-mcp": [
+          "Документация библиотек",
+          "Находит документацию, описания API и примеры кода через Context7."
+        ]
+      }
+    },
+    {
+      "providers": [
+        "Figma",
+        "figma"
+      ],
+      "skills": {
+        "figma-3d-transforms": [
+          "Объемные эффекты в Figma",
+          "Настраивает глубину, перспективу, наклон и изометрию."
+        ],
+        "figma-code-connect": [
+          "Связь компонентов Figma с кодом",
+          "Создает и поддерживает шаблоны Code Connect."
+        ],
+        "figma-code-workflows": [
+          "Обмен кодом с Figma",
+          "Переносит проект, HTML или репозиторий GitHub в Figma и обновляет его."
+        ],
+        "figma-create-new-file": [
+          "Новый файл Figma",
+          "Создает файл дизайна, доску FigJam или презентацию Figma Slides."
+        ],
+        "figma-design-to-code": [
+          "Код по макету Figma",
+          "Переносит дизайн из Figma в код интерфейса."
+        ],
+        "figma-generate-design": [
+          "Дизайн из интерфейса",
+          "Переносит интерфейс работающего приложения в редактируемый макет Figma."
+        ],
+        "figma-generate-diagram": [
+          "Диаграммы FigJam",
+          "Строит схемы и диаграммы в FigJam."
+        ],
+        "figma-generate-library": [
+          "Библиотека компонентов Figma",
+          "Создает и развивает библиотеку элементов дизайн-системы."
+        ],
+        "figma-generative-plugins": [
+          "Генеративные плагины Figma",
+          "Создает и подключает плагины для генерации контента в Figma."
+        ],
+        "figma-implement-motion": [
+          "Анимация по макету",
+          "Переносит движения и переходы из дизайна в приложение."
+        ],
+        "figma-shaders": [
+          "Шейдеры Figma",
+          "Создает и настраивает визуальные эффекты с помощью шейдеров."
+        ],
+        "figma-spec": [
+          "Спецификации в Figma",
+          "Помогает создавать, читать и редактировать спецификации дизайна."
+        ],
+        "figma-swiftui": [
+          "Figma и SwiftUI",
+          "Связывает макеты с интерфейсами приложений на SwiftUI."
+        ],
+        "figma-use": [
+          "Редактор Figma",
+          "Редактирует слои, компоненты и макеты средствами Figma."
+        ],
+        "figma-use-figjam": [
+          "Доски FigJam",
+          "Работает с объектами и схемами на доске FigJam."
+        ],
+        "figma-use-motion": [
+          "Движение в Figma",
+          "Создает и редактирует анимацию средствами Figma."
+        ],
+        "figma-use-slides": [
+          "Презентации Figma Slides",
+          "Создает и редактирует слайды."
+        ],
+        "figma-weave-workflows": [
+          "Процессы Figma Weave",
+          "Создает и редактирует последовательности действий в Weave."
+        ]
+      }
+    },
+    {
+      "providers": [
+        "Dart and Flutter",
+        "flutter"
+      ],
+      "skills": {
+        "dart-add-unit-test": [
+          "Модульные тесты Dart",
+          "Добавляет модульные тесты для кода Dart."
+        ],
+        "dart-build-cli-app": [
+          "Консольное приложение Dart",
+          "Помогает создать приложение командной строки на Dart."
+        ],
+        "dart-collect-coverage": [
+          "Покрытие тестами Dart",
+          "Собирает данные о покрытии кода тестами."
+        ],
+        "dart-fix-runtime-errors": [
+          "Ошибки выполнения Dart",
+          "Ищет и исправляет ошибки, возникающие при выполнении приложения."
+        ],
+        "dart-generate-test-mocks": [
+          "Тестовые объекты Dart",
+          "Создает подмены зависимостей для модульных тестов."
+        ],
+        "dart-migrate-to-checks-package": [
+          "Перенос тестов на checks",
+          "Переводит проверки в тестах Dart на пакет checks."
+        ],
+        "dart-resolve-package-conflicts": [
+          "Конфликты пакетов Dart",
+          "Помогает устранить несовместимость версий зависимостей."
+        ],
+        "dart-run-static-analysis": [
+          "Статический анализ Dart",
+          "Запускает анализатор и разбирает найденные проблемы."
+        ],
+        "dart-setup-ffi-assets": [
+          "Нативные библиотеки Dart",
+          "Настраивает сборку и подключение библиотек через FFI."
+        ],
+        "dart-use-doc-examples": [
+          "Примеры в документации Dart",
+          "Помогает оформлять примеры кода в документации."
+        ],
+        "dart-use-ffigen": [
+          "Привязки Dart к C",
+          "Создает привязки к нативным библиотекам с помощью ffigen."
+        ],
+        "dart-use-path-package": [
+          "Файловые пути в Dart",
+          "Помогает работать с путями с помощью пакета path."
+        ],
+        "dart-use-pattern-matching": [
+          "Сопоставление с образцом в Dart",
+          "Применяет шаблоны Dart для разбора и проверки значений."
+        ],
+        "dart-use-primary-constructors": [
+          "Основные конструкторы Dart",
+          "Помогает использовать основные конструкторы в классах."
+        ],
+        "dart-write-documentation": [
+          "Документация к Dart",
+          "Помогает писать справочные комментарии к коду."
+        ],
+        "flutter-add-integration-test": [
+          "Интеграционные тесты Flutter",
+          "Проверяет совместную работу частей приложения."
+        ],
+        "flutter-add-widget-preview": [
+          "Предпросмотр виджетов Flutter",
+          "Добавляет предварительный просмотр виджетов."
+        ],
+        "flutter-add-widget-test": [
+          "Тесты виджетов Flutter",
+          "Проверяет поведение и отображение отдельных виджетов."
+        ],
+        "flutter-apply-architecture-best-practices": [
+          "Архитектура Flutter",
+          "Помогает организовать слои и зависимости в проекте."
+        ],
+        "flutter-build-responsive-layout": [
+          "Адаптивный интерфейс Flutter",
+          "Настраивает размещение элементов для разных экранов."
+        ],
+        "flutter-fix-layout-issues": [
+          "Ошибки верстки Flutter",
+          "Исправляет переполнение, ограничения размеров и проблемы размещения."
+        ],
+        "flutter-implement-json-serialization": [
+          "Обмен данными JSON во Flutter",
+          "Настраивает преобразование моделей данных в JSON и обратно."
+        ],
+        "flutter-setup-declarative-routing": [
+          "Навигация Flutter",
+          "Настраивает переходы и адреса экранов с помощью декларативной маршрутизации."
+        ],
+        "flutter-setup-localization": [
+          "Перевод приложения Flutter",
+          "Настраивает языки приложения и ресурсы переводов."
+        ],
+        "flutter-use-http-package": [
+          "HTTP-запросы во Flutter",
+          "Помогает получать и отправлять данные через пакет http."
+        ]
+      }
+    },
+    {
+      "providers": [
+        "Sentry",
+        "sentry"
+      ],
+      "skills": {
+        "sentry-create-alert": [
+          "Оповещения Sentry",
+          "Настраивает правила уведомлений о проблемах."
+        ],
+        "sentry-debug-issue": [
+          "Диагностика ошибок Sentry",
+          "Изучает контекст ошибки, стек вызовов и журнал событий."
+        ],
+        "sentry-fix-stack-traces": [
+          "Стеки вызовов Sentry",
+          "Настраивает карты исходников и отладочные символы, чтобы было легче разбирать ошибки."
+        ],
+        "sentry-get-started": [
+          "Начало работы с Sentry",
+          "Помогает настроить Sentry для нового или существующего проекта."
+        ],
+        "sentry-instrument": [
+          "Мониторинг приложения в Sentry",
+          "Подключает SDK и настраивает сбор сигналов приложения."
+        ],
+        "sentry-otel-exporter-setup": [
+          "OpenTelemetry для Sentry",
+          "Настраивает передачу телеметрии в Sentry."
+        ],
+        "sentry-setup-releases": [
+          "Выпуски в Sentry",
+          "Связывает ошибки с версиями и окружениями приложения."
+        ],
+        "sentry-snapshots-cocoa": [
+          "Снимки состояния в Cocoa",
+          "Настраивает снимки состояния в приложениях на платформах Apple."
+        ]
+      }
+    }
+  ]
+}

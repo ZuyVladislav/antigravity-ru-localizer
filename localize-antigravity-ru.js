@@ -13,6 +13,8 @@ const path = require("path");
 const vm = require("vm");
 const translateSettingsExtra = require("./scripts/settings-copy.js");
 const translateUiCount = require("./scripts/ui-counts.js");
+const { createCommandMenuLookup, createCommandMenuView } = require("./scripts/command-menu.js");
+const COMMAND_MENU = require("./dicts/command-menu-2.35.2.json");
 const createUiTemplateTranslator = require("./scripts/interpolated-copy.js");
 const UI_TEMPLATE_COPY = require("./dicts/ui-template-copy-2.32.1.json");
 const translateUiTemplate = createUiTemplateTranslator(UI_TEMPLATE_COPY);
@@ -977,6 +979,11 @@ function makePreloadScript(dictionary) {
   // Only exact fixed-interface labels are translated. User prompts, model
   // responses, source code, terminals, editors, and browser content are kept.
   const dictionary = ${dictionaryJson};
+  const localCommandMenu = typeof location !== "undefined" && typeof window !== "undefined" &&
+    location.protocol === "https:" && location.hostname === "127.0.0.1" && location.port &&
+    window.top === window && (typeof isRemoteWindow === "undefined" || !isRemoteWindow);
+  const refreshCommandMenu = localCommandMenu
+    ? (${createCommandMenuView.toString()})((${createCommandMenuLookup.toString()})(${JSON.stringify(COMMAND_MENU)})) : null;
   const normalize = ${normalizeUiCopy.toString()};
   const exact = new Map(Object.entries(dictionary).map(([key, value]) => [normalize(key), value]));
   const lower = new Map(Object.entries(dictionary).map(([key, value]) => [normalize(key).toLowerCase(), value]));
@@ -1082,6 +1089,12 @@ function makePreloadScript(dictionary) {
       const isTargetFormField = allowFormFieldAttributes && current === target && /^(INPUT|TEXTAREA)$/.test(current.tagName);
       if (blockedTags.has(current.tagName) && !isTargetFormField) return true;
       if (current.getAttribute("translate") === "no") return true;
+      if (refreshCommandMenu && current.getAttribute("role") === "option" &&
+          current.closest('[data-mention-menu][role="listbox"]')) {
+        // Navigation categories still use the standard UI dictionary.
+        const category = current.querySelector("[data-testid='menu-category-row']");
+        if (!category || category.querySelector("[data-ag-public-command-ru]")) return true;
+      }
       if (blockedSelectors.some((selector) => {
         if (isTargetFormField && (selector === "input" || selector === "textarea")) return false;
         return current.matches(selector);
@@ -1235,12 +1248,20 @@ function makePreloadScript(dictionary) {
   };
   const handleMutations = (mutations) => {
     for (const mutation of mutations) {
+      if (refreshCommandMenu && mutation.type === "characterData") refreshCommandMenu(mutation.target);
+      if (refreshCommandMenu && mutation.attributeName === "aria-label" &&
+          mutation.target.matches('[role="option"]')) refreshCommandMenu(mutation.target);
       if (mutation.type === "childList") {
+        if (refreshCommandMenu) {
+          if (mutation.target.closest?.('[data-mention-menu][role="listbox"]')) refreshCommandMenu(mutation.target);
+          else for (const added of mutation.addedNodes) refreshCommandMenu(added);
+        }
         for (const added of mutation.addedNodes) schedule(added);
       } else schedule(mutation.target);
     }
   };
   const observe = () => {
+    if (refreshCommandMenu) refreshCommandMenu(document.documentElement);
     new MutationObserver(handleMutations).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["title", "aria-label", "alt", "placeholder", "aria-placeholder", "data-placeholder", "data-slot-in", "data-slot-out"] });
     schedule(document.documentElement);
   };
