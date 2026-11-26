@@ -26,7 +26,10 @@ jobs:
       - run: python scripts/test-publish-release.py
       - if: runner.os != 'Windows'
         run: npm run platform-smoke-test
+      - if: runner.os == 'Windows'
+        shell: powershell
+        run: .\install.ps1 -Help
       - if: runner.os == 'Linux'
-        run: bash scripts/install-linux.sh --help
+        run: bash scripts/install-linux.sh --help && bash -n install.sh && bash install.sh --help
       - if: runner.os == 'macOS'
-        run: bash scripts/install-macos.command --help
+        run: bash scripts/install-macos.command --help && bash -n install.sh && bash install.sh --help
