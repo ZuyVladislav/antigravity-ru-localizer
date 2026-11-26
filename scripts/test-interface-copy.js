@@ -34,7 +34,7 @@ assert.equal(templateTranslator("An unknown new system notice"), null);
 assert.equal(templateTranslator("Your Plan: value\nPRIVATE_INPUT"), null);
 
 const golden = [
-  ["Version 2.35.1", "Версия 2.35.1"],
+  ["Version 2.35.2", "Версия 2.35.2"],
   ["Queued Messages", "Сообщения в очереди"],
   ["Sends after agent finishes working", "Отправится после завершения работы агента"],
   ["Fast", "Быстрая"],
@@ -117,7 +117,7 @@ for (const [source, expected] of [
   ["Microphone access for Demo was denied. Quit and reopen the app to be asked again.", "Доступ к микрофону для Demo запрещен. Закройте и снова откройте приложение, чтобы повторно запросить разрешение."],
 ]) assert.equal(translate(source), expected);
 
-const reviewedCopy = require("../dicts/ui-copy-2.35.1.json");
+const reviewedCopy = require("../dicts/ui-copy-2.35.2.json");
 const { createReviewedTemplateTranslator } = require("./reviewed-ui.js");
 const reviewedTemplate = createReviewedTemplateTranslator(reviewedCopy.templates, createTemplates);
 assert.equal(Object.keys(reviewedCopy.literals).length, 263);
