@@ -53,6 +53,10 @@ const counters = [
   ["1 second", "1 секунда"], ["2 seconds", "2 секунды"], ["11 seconds", "11 секунд"],
   ["21 comments", "21 комментарий"], ["4 questions", "4 вопроса"], ["5 accounts", "5 аккаунтов"],
   ["2 / 12 rows", "Строки: 2 из 12"], ["Step 2 of 5", "Шаг 2 из 5"],
+  ["1 Comment", "1 комментарий"], ["15 Comments", "15 комментариев"],
+  ["2 Files With Changes", "Файлов с изменениями: 2"],
+  ["2 Help · 3 Side Questions", "Подсказок: 2 · Дополнительных вопросов: 3"],
+  ["View 2 help items and 1 side question", "Показать подсказки (2) и дополнительные вопросы (1)"],
   ["Reset 3 overrides", "Сбросить переопределения (3)"], ["Show 2 breakdowns", "Показать детализацию (2)"],
   ["Push 2 commits to origin/main", "Отправить коммиты (2) в origin/main"],
   ["Submit (Ctrl+Enter)", "Отправить (Ctrl+Enter)"],
@@ -118,10 +122,13 @@ for (const [source, expected] of [
 ]) assert.equal(translate(source), expected);
 
 const reviewedCopy = require("../dicts/ui-copy-2.35.2.json");
-const { createReviewedTemplateTranslator } = require("./reviewed-ui.js");
+const {
+  createReviewedTemplateTranslator, translateModelSelectorLabel, translateModelEffort,
+  translateRelativeTimestamp, translateGreeting,
+} = require("./reviewed-ui.js");
 const reviewedTemplate = createReviewedTemplateTranslator(reviewedCopy.templates, createTemplates);
-assert.equal(Object.keys(reviewedCopy.literals).length, 263);
-assert.equal(reviewedCopy.templates.length, 80);
+assert.equal(Object.keys(reviewedCopy.literals).length, 394);
+assert.equal(reviewedCopy.templates.length, 139);
 for (const [source, expected] of Object.entries(reviewedCopy.literals)) assert.equal(translate(source), expected, source);
 for (const frame of reviewedCopy.templates) {
   const values = Array.from(frame.source.matchAll(/\x24\{value\}/g), (_, index) => "C:/Example/O'Neil " + index + " $&.txt");
@@ -134,3 +141,16 @@ assert.equal(reviewedTemplate("Couldn't switch to A: B: C"), null);
 assert.equal(reviewedTemplate("Searching as Example"), null);
 assert.equal(reviewedTemplate("Searching as Example", true), "Поиск от имени Example");
 assert.equal(translate("Worked for 2m"), "Время работы: 2мин.");
+
+const model = "Gemini 4 Neon Extra High · 1M";
+const note = "Applies to /btw and messages sent after this turn";
+assert.equal(translateModelSelectorLabel("Select model, current: " + model + ". " + note, model, translate),
+  "Выбрать модель. Текущая модель: " + model + ". Модель применяется к /btw и следующим сообщениям");
+assert.equal(translateModelSelectorLabel("Select model, current: " + model + ". Custom description", model, translate), null);
+assert.equal(translateModelEffort("Extra High · 1M"), "Очень высокий · 1M");
+assert.equal(translateModelEffort("Gemini 4 Neon Extra High"), null);
+assert.equal(translateRelativeTimestamp("4m ago", true), "4 мин. назад");
+assert.equal(translateRelativeTimestamp("just now", true), "только что");
+assert.equal(translateRelativeTimestamp("4m ago", false), null);
+assert.equal(translateGreeting("Welcome back, Tanga. Where should we pick up?"), "С возвращением, Tanga! С чего продолжим?");
+assert.equal(translateGreeting("Welcome back. Where should we pick up?"), "С возвращением! С чего продолжим?");

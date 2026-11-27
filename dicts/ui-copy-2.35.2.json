@@ -262,7 +262,138 @@
     "drag it back in from the small window.": "перетащите обратно из небольшого окна.",
     "e.g., chromium/chromium/src": "Например, chromium/chromium/src",
     "from a plugin": "из плагина",
-    "links without asking": "ссылки без запроса"
+    "links without asking": "ссылки без запроса",
+    "Code snippet": "Фрагмент кода",
+    "Privacy Settings": "Настройки конфиденциальности",
+    "System Settings": "Системные настройки",
+    "Failed to load media": "Не удалось загрузить медиафайл",
+    "Sections": "Разделы",
+    "Conversation details unavailable": "Сведения о диалоге недоступны",
+    "Change details unavailable": "Сведения об изменении недоступны",
+    "Pending · WIP or no reviewers assigned": "На рассмотрении · работа в процессе или проверяющие еще не назначены",
+    "In review · waiting on reviewers": "На проверке · ожидается ответ проверяющих",
+    "Approved · Code-Review +2": "Одобрено · Code-Review +2",
+    "PR details unavailable": "Сведения о запросе на слияние недоступны",
+    "this site": "этот сайт",
+    "You are logged in using Application Default Credentials (ADC). To log out, undo any changes to ~/.gemini/config/config.json (or unset AGY_ADC_AUTH if launched from terminal) and restart the application.": "Вход выполнен с учетными данными Application Default Credentials (ADC). Чтобы выйти, отмените изменения в ~/.gemini/config/config.json или сбросьте AGY_ADC_AUTH, если запускали приложение из терминала, и перезапустите приложение.",
+    "You are logged in using environment credentials and cannot sign out from the application.": "Вход выполнен с учетными данными из переменных окружения. Выйти через приложение нельзя.",
+    "Please provide a more detailed description (at least 10 characters).": "Опишите проблему подробнее. Нужно хотя бы 10 символов.",
+    "Please provide more detailed steps to reproduce (at least 5 characters).": "Укажите подробнее, как воспроизвести проблему. Нужно хотя бы 5 символов.",
+    "Choose the models Orchestrator uses. A larger, smarter orchestrator model with a faster, cheaper executor gives high quality for fewer tokens.": "Выберите модели для Оркестратора. Более мощный планировщик и более быстрый исполнитель позволяют сохранить качество и потратить меньше токенов.",
+    "Choose between non-colliding VS Code defaults or standalone Antigravity chords.": "Выберите сочетания VS Code без конфликтов или отдельные сочетания Antigravity.",
+    "All active Antigravity shortcuts and user keybinding overrides are managed directly by VS Code.": "Все активные сочетания Antigravity, включая пользовательские, настраиваются в VS Code.",
+    "Demoted": "Сокращено",
+    "Customization token budget exceeded. Large customizations are excluded from context.": "Превышен лимит токенов для настроек. Крупные настройки исключены из контекста.",
+    "Rules and customization token budgets exceeded. Large rules are demoted to path pointers and large customizations are excluded from context.": "Превышены лимиты для правил и настроек. Полный текст крупных правил заменен путями к файлам, а крупные настройки исключены из контекста.",
+    "Rules token budget exceeded. Large rules are demoted to path pointers.": "Превышен лимит токенов для правил. Полный текст крупных правил заменен путями к файлам.",
+    "Any resource": "Любой ресурс",
+    "Always allowed": "Разрешено всегда",
+    "in these conversations": "в этих диалогах",
+    "Add Resource": "Добавить ресурс",
+    "Copy version details": "Копировать сведения о версии",
+    "A host can't contain spaces.": "Адрес хоста не может содержать пробелы.",
+    "Maximize Width": "Развернуть по ширине",
+    "Minimize Width": "Восстановить ширину",
+    "Notification": "Уведомление",
+    "Unarchive": "Вернуть из архива",
+    "Requested changes": "Запрошены изменения",
+    "Collapse command": "Свернуть команду",
+    "Only the conversation will be rewound; your files will be left as-is.": "Вернется предыдущая версия диалога. Файлы останутся в текущем состоянии.",
+    "Undo restores your entire workspace to its state at this point.": "Отмена восстановит состояние всего рабочего пространства на этот момент.",
+    "The files below were changed by the agent and will be reverted, but other files may also be affected if your workspace changed for other reasons (e.g. a sync) in the meantime.": "Изменения агента в перечисленных файлах отменятся. Если состояние рабочего пространства менялось, например при синхронизации, отмена может затронуть и другие файлы.",
+    "The agent made no code changes, but other files may still be affected if your workspace changed for other reasons (e.g. a sync) in the meantime.": "Агент не менял код. Отмена может затронуть другие файлы, если состояние рабочего пространства менялось, например при синхронизации.",
+    "Click to load": "Нажмите для загрузки",
+    "A copy of the workspace snapshot recorded at this step.": "Копия снимка рабочего пространства, сохраненного на этом шаге.",
+    "Waiting for subagent": "Ожидание субагента",
+    "Configuration parameters are required before this server can be started": "Чтобы запустить этот сервер, укажите параметры конфигурации",
+    "Connected account": "Подключенный аккаунт",
+    "UI Plugin (SidePanel)": "Плагин интерфейса (боковая панель)",
+    "Switch to default text direction": "Вернуть исходное направление текста",
+    "Switch to RTL text direction": "Переключить направление текста справа налево",
+    "Telemetry is off for all conversations.": "Телеметрия отключена для всех диалогов.",
+    "Telemetry is off for this conversation.": "Телеметрия отключена для этого диалога.",
+    "Telemetry is turned off in settings": "Телеметрия выключена в настройках",
+    "Telemetry will be enabled for this conversation; click to disable.": "Телеметрия для этого диалога включена. Нажмите, чтобы отключить.",
+    "Telemetry will be disabled for this conversation; click to enable.": "Телеметрия для этого диалога выключена. Нажмите, чтобы включить.",
+    "Canceling": "Отмена",
+    "Conversation resolved": "Диалог отмечен как решенный",
+    "Not PII/NTK": "Без PII и NTK",
+    "Do not use for PII/NTK data.": "Не используйте для персональных данных (PII) и данных с доступом по необходимости (NTK).",
+    "Search Remote…": "Поиск удаленных ресурсов…",
+    "Search Workspaces…": "Поиск рабочих пространств…",
+    "Search Projects…": "Поиск проектов…",
+    "Inspecting documentation, config, or issues...": "Проверка документации, конфигурации или задач…",
+    "Directories": "Каталоги",
+    "A customization failed to load": "Не удалось загрузить настройку",
+    "Only this conversation uses this preset.": "Этот набор используется только в текущем диалоге.",
+    "This Conversation": "Текущий диалог",
+    "Your Remote setting": "Настройка для удаленных диалогов",
+    "Your This Computer setting": "Настройка для этого компьютера",
+    "Repo default": "По умолчанию в репозитории",
+    "No commits yet": "Коммитов пока нет",
+    "Create a Fig shared workspace": "Создать общее рабочее пространство Fig",
+    "Create a JJ worktree": "Создать рабочую копию JJ",
+    "Offloads routine steps to a faster executor. Same quality, fewer tokens used.": "Передает рутинные шаги быстрому исполнителю. Качество сохраняется, расход токенов снижается.",
+    "The Orchestrator's own planner": "Собственный планировщик Оркестратора",
+    "No mic audio detected": "Нет звука с микрофона",
+    "Start Live Chat": "Начать голосовой чат",
+    "Start Voice mode": "Включить голосовой режим",
+    "Removing the message from the queue…": "Сообщение удаляется из очереди…",
+    "Verify": "Подтвердить",
+    "No MCP servers available.": "Нет доступных MCP-серверов.",
+    "Most popular matches first": "Сначала популярные совпадения",
+    "Most popular first": "Сначала популярные",
+    "Accumulated State": "Накопленное состояние",
+    "No links": "Нет ссылок",
+    "Searching older messages…": "Поиск предыдущих сообщений…",
+    "Loading older messages…": "Загрузка предыдущих сообщений…",
+    "Couldn't load older messages — retry": "Не удалось загрузить предыдущие сообщения. Повторить",
+    "Couldn't load older messages · Retry": "Не удалось загрузить предыдущие сообщения · Повторить",
+    "This subagent was killed and can no longer be messaged.": "Этот субагент завершен и больше не принимает сообщения.",
+    "Messaging subagents isn't supported in remote conversations yet.": "В удаленных диалогах пока нельзя отправлять сообщения субагентам.",
+    "Select Resource(s)": "Выбрать ресурсы",
+    "Coordinator": "Координатор",
+    "the subagent conversation": "диалог субагента",
+    "the main conversation": "основной диалог",
+    "Continue as a New Conversation": "Продолжить в новом диалоге",
+    "Cannot continue as a new conversation during Battle Mode — end the battle first": "Чтобы продолжить в новом диалоге, сначала завершите режим состязания",
+    "Cannot continue a subagent's side question as a new conversation": "Боковой вопрос субагента нельзя продолжить в новом диалоге",
+    "Cannot continue as a new conversation while side question is running": "Дождитесь ответа на боковой вопрос, чтобы продолжить в новом диалоге",
+    "Unmute mic": "Включить микрофон",
+    "Mute mic": "Выключить микрофон",
+    "Back to chat": "Вернуться в чат",
+    "Event type": "Тип события",
+    "Choose…": "Выбрать…",
+    "Back to all agents": "Вернуться ко всем агентам",
+    "Focus this tile": "Развернуть эту панель",
+    "Connecting to the live preview…": "Подключение к предпросмотру…",
+    "· waiting for the pointer": "· ожидание указателя",
+    "Hidden by the preview policy.": "Скрыто политикой предпросмотра.",
+    "Switch To": "Переключиться на",
+    "Resolve conflicts first": "Сначала разрешите конфликты",
+    "No changes to amend": "Нет изменений для правки коммита",
+    "No commit to amend": "Нет коммита для правки",
+    "Applies to /btw and messages sent after this turn": "Модель применяется к /btw и следующим сообщениям",
+    "Applies to messages sent after this turn": "Модель применяется к следующим сообщениям",
+    "Leaving Soon": "Скоро станет недоступна",
+    "For most deep reasoning and complex problems": "Для самых сложных задач, требующих глубоких рассуждений",
+    "For most deep reasoning and complex problems.": "Для самых сложных задач, требующих глубоких рассуждений.",
+    "Load older messages": "Загрузить предыдущие сообщения",
+    "No more older messages": "Более ранних сообщений нет",
+    "Couldn't load older messages, retry": "Не удалось загрузить предыдущие сообщения. Повторить",
+    "Couldn't load older messages. Try again.": "Не удалось загрузить предыдущие сообщения. Повторите попытку.",
+    "Loading newer messages": "Загрузка более новых сообщений",
+    "Loading messages": "Загрузка сообщений",
+    "Waiting for your input": "Ожидает вашего ответа",
+    "Not configured": "Не настроено",
+    "Enlarged media": "Увеличенный просмотр медиа",
+    "Selected element preview": "Предпросмотр выбранного элемента",
+    "Artifact image": "Изображение артефакта",
+    "image for comment": "изображение к комментарию",
+    "image for artifact level comment": "изображение к комментарию об артефакте",
+    "Selected region": "Выделенная область",
+    "Browser screenshot": "Снимок экрана браузера",
+    "Mermaid diagram": "Диаграмма Mermaid"
   },
   "templates": [
     {
@@ -590,6 +721,248 @@
     {
       "source": "Hid ${value}",
       "translation": "Скрыто: ${0}"
+    },
+    {
+      "source": "In review · Code-Review ${value}",
+      "translation": "На проверке · Code-Review ${0}"
+    },
+    {
+      "source": "Approved · Code-Review +${value}",
+      "translation": "Одобрено · Code-Review +${0}"
+    },
+    {
+      "source": "Thinking (${value}s)…",
+      "translation": "Рассуждение (${0} с)…"
+    },
+    {
+      "source": "Check if there is a typo in ${value}, or open the page in your external browser.",
+      "translation": "Проверьте адрес ${0} или откройте страницу во внешнем браузере."
+    },
+    {
+      "source": "${value}’s server IP address could not be found.",
+      "translation": "Не удалось найти IP-адрес сервера ${0}."
+    },
+    {
+      "source": "${value} refused to connect.",
+      "translation": "Сервер ${0} отклонил подключение."
+    },
+    {
+      "source": "${value} took too long to respond.",
+      "translation": "Сервер ${0} слишком долго не отвечал."
+    },
+    {
+      "source": "${value} (disabled by admin)",
+      "translation": "${0} (отключено администратором)"
+    },
+    {
+      "source": "${value} Queues after the turn",
+      "translation": "${0} добавляет в очередь до завершения ответа"
+    },
+    {
+      "source": "${value} Sends immediately",
+      "translation": "${0} отправляет сразу"
+    },
+    {
+      "source": "${value} On empty prompt, sends next in queue",
+      "translation": "${0} отправляет следующее сообщение из очереди, если поле ввода пусто"
+    },
+    {
+      "source": "Conflict: also assigned to ${value}",
+      "translation": "Конфликт сочетаний. Это сочетание также назначено действию ${0}"
+    },
+    {
+      "source": "Exceeded the rules token budget. Full rule content (${value} tokens) was replaced with a lightweight file-path pointer in context.",
+      "translation": "Превышен лимит токенов для правил. В контексте осталась ссылка на файл вместо полного текста правила (${0} токенов)."
+    },
+    {
+      "source": "All tools in this MCP server (${value} tokens) exceeded the customization budget and were excluded from context.",
+      "translation": "Инструменты этого MCP-сервера (${0} токенов) исключены из контекста из-за превышения лимита настроек."
+    },
+    {
+      "source": "Exceeded the customization token budget (${value} tokens) and was excluded from context.",
+      "translation": "Превышен лимит настроек (${0} токенов). Этот элемент исключен из контекста."
+    },
+    {
+      "source": "Allowed in ${value}",
+      "translation": "Разрешено в ${0}"
+    },
+    {
+      "source": "A project's private resources must all belong to one owner (${value}).",
+      "translation": "У всех закрытых ресурсов проекта должен быть один владелец (${0})."
+    },
+    {
+      "source": "Settings for conversations outside of ${value}.",
+      "translation": "Настройки диалогов за пределами ${0}."
+    },
+    {
+      "source": "Started voice chat · ${value}",
+      "translation": "Голосовой чат начат · ${0}"
+    },
+    {
+      "source": "Stopped voice chat · ${value}",
+      "translation": "Голосовой чат завершен · ${0}"
+    },
+    {
+      "source": "Comment (${value})",
+      "translation": "Комментарий (${0})"
+    },
+    {
+      "source": "Open Subagent: ${value} (${value})",
+      "translation": "Открыть субагента ${0} (${1})"
+    },
+    {
+      "source": "There was an error determining the code changes that this undo action will make: ${value}",
+      "translation": "Не удалось определить, какие изменения кода затронет отмена. ${0}"
+    },
+    {
+      "source": "MCP server ${value} requires authentication: sign in to \"${value}\" in the Accounts section of plugin \"${value}\"",
+      "translation": "MCP-сервер ${0} требует входа. Войдите в «${1}» в разделе «Аккаунты» плагина «${2}»"
+    },
+    {
+      "source": "MCP server ${value} requires authentication",
+      "translation": "MCP-сервер ${0} требует входа"
+    },
+    {
+      "source": "Disconnect ${value}",
+      "translation": "Отключить ${0}"
+    },
+    {
+      "source": "Unnamed Agent ${value}",
+      "translation": "Агент без имени ${0}"
+    },
+    {
+      "source": "UI Plugin ${value}",
+      "translation": "Плагин интерфейса ${0}"
+    },
+    {
+      "source": "Automation ${value}",
+      "translation": "Автоматизация ${0}"
+    },
+    {
+      "source": "@${value} is currently unavailable",
+      "translation": "@${0} сейчас недоступен"
+    },
+    {
+      "source": "Rejected sending ${value} to command",
+      "translation": "Отправка ${0} в команду отклонена"
+    },
+    {
+      "source": "Sent ${value} to command",
+      "translation": "В команду отправлено ${0}"
+    },
+    {
+      "source": "Suggested sending ${value} to command",
+      "translation": "Предложено отправить ${0} в команду"
+    },
+    {
+      "source": "Error sending ${value} to command",
+      "translation": "Не удалось отправить ${0} в команду"
+    },
+    {
+      "source": "Sending ${value} to command",
+      "translation": "Отправляется ${0} в команду"
+    },
+    {
+      "source": "${value} customizations failed to load",
+      "translation": "Не удалось загрузить настройки (${0})"
+    },
+    {
+      "source": "This ${value} overrides your global permission settings.",
+      "translation": "Этот параметр (${0}) переопределяет общие разрешения."
+    },
+    {
+      "source": "Checked out in ${value}",
+      "translation": "Ветка уже используется в ${0}"
+    },
+    {
+      "source": "${value} models selected",
+      "translation": "Выбрано моделей: ${0}"
+    },
+    {
+      "source": "No audio from ${value}",
+      "translation": "Нет звука от ${0}"
+    },
+    {
+      "source": "Sorry, this account is ineligible to use ${value}",
+      "translation": "Этот аккаунт не может использовать ${0}"
+    },
+    {
+      "source": "Further action is required to use ${value}",
+      "translation": "Для доступа к ${0} требуется дополнительное действие"
+    },
+    {
+      "source": "No apps found for \"${value}\".",
+      "translation": "Приложения по запросу «${0}» не найдены."
+    },
+    {
+      "source": "No messages in last ${value} steps — load older",
+      "translation": "За последние ${0} шагов сообщений нет. Загрузить более ранние"
+    },
+    {
+      "source": "No messages in last ${value} steps · Load more",
+      "translation": "За последние ${0} шагов сообщений нет · Загрузить еще"
+    },
+    {
+      "source": "${value} (Archived)",
+      "translation": "${0} (в архиве)"
+    },
+    {
+      "source": "Side Question: ${value}",
+      "translation": "Боковой вопрос: ${0}"
+    },
+    {
+      "source": "Matches ${value} of ${value} event types",
+      "translation": "Совпадений: ${0} из ${1} типов событий"
+    },
+    {
+      "source": "Hidden by policy (${value}).",
+      "translation": "Скрыто политикой (${0})."
+    },
+    {
+      "source": "Failed to load instances: ${value}",
+      "translation": "Не удалось загрузить экземпляры. ${0}"
+    },
+    {
+      "source": "All changes since ${value}",
+      "translation": "Все изменения с ${0}"
+    },
+    {
+      "source": "No messages in last ${value} steps, load older",
+      "translation": "За последние ${0} шагов сообщений нет. Загрузить более ранние"
+    },
+    {
+      "source": "Enlarged media: ${value}",
+      "translation": "Увеличенный просмотр медиа «${0}»",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Artifact image ${value}",
+      "translation": "Изображение артефакта ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "User uploaded media ${value}",
+      "translation": "Медиа из вложения пользователя ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Image: ${value}",
+      "translation": "Изображение «${0}»",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Waiting for your input: ${value}",
+      "translation": "Ожидает вашего ответа. ${0}"
+    },
+    {
+      "source": "Required to ${value}: ${value}",
+      "translation": "Для действия «${0}» требуется ${1}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Back to ${value}",
+      "translation": "Вернуться к «${0}»",
+      "tooltipOnly": true
     }
   ]
 }

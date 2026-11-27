@@ -7,11 +7,20 @@ function translateUiCount(value) {
     const number = Number(count);
     return forms[number % 100 >= 11 && number % 100 <= 14 ? 2 : number % 10 === 1 ? 0 : number % 10 >= 2 && number % 10 <= 4 ? 1 : 2];
   };
-  let match = /^([0-9]{1,10}) (seconds?|comments?|questions?|tools?|accounts?|rows?)$/.exec(value);
+  let match = /^([0-9]{1,10}) (seconds?|comments?|questions?|tools?|accounts?|rows?)$/i.exec(value);
   if (match) {
-    const unit = match[2].replace(/s$/, "");
+    const unit = match[2].toLowerCase().replace(/s$/, "");
     const forms = { second: ["секунда", "секунды", "секунд"], comment: ["комментарий", "комментария", "комментариев"], question: ["вопрос", "вопроса", "вопросов"], tool: ["инструмент", "инструмента", "инструментов"], account: ["аккаунт", "аккаунта", "аккаунтов"], row: ["строка", "строки", "строк"] };
     return match[1] + " " + plural(match[1], forms[unit]);
+  }
+  if ((match = /^([0-9]{1,10}) Files? With Changes$/.exec(value))) return "Файлов с изменениями: " + match[1];
+  if ((match = /^([0-9]{1,10}) Help · ([0-9]{1,10}) Side Questions?$/.exec(value))) {
+    return "Подсказок: " + match[1] + " · Дополнительных вопросов: " + match[2];
+  }
+  if ((match = /^([0-9]{1,10}) Help$/.exec(value))) return "Подсказок: " + match[1];
+  if ((match = /^([0-9]{1,10}) Side Questions?$/.exec(value))) return "Дополнительных вопросов: " + match[1];
+  if ((match = /^View ([0-9]{1,10}) help(?: items)? and ([0-9]{1,10}) side questions?$/.exec(value))) {
+    return "Показать подсказки (" + match[1] + ") и дополнительные вопросы (" + match[2] + ")";
   }
   if ((match = /^([0-9]{1,10}) \/ ([0-9]{1,10}) rows$/.exec(value))) return "Строки: " + match[1] + " из " + match[2];
   if ((match = /^Step ([0-9]{1,10}) of ([0-9]{1,10})$/.exec(value))) return "Шаг " + match[1] + " из " + match[2];

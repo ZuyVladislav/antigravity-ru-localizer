@@ -19,7 +19,10 @@ const createUiTemplateTranslator = require("./scripts/interpolated-copy.js");
 const UI_TEMPLATE_COPY = require("./dicts/ui-template-copy-2.32.1.json");
 const translateUiTemplate = createUiTemplateTranslator(UI_TEMPLATE_COPY);
 const REVIEWED_UI_COPY = require("./dicts/ui-copy-2.35.2.json");
-const { createReviewedTemplateTranslator, translatePlanChipLabel } = require("./scripts/reviewed-ui.js");
+const {
+  createReviewedTemplateTranslator, translatePlanChipLabel, translateModelSelectorLabel,
+  translateModelEffort, translateRelativeTimestamp, translateGreeting,
+} = require("./scripts/reviewed-ui.js");
 const reviewedUiLiterals = new Map(Object.entries(REVIEWED_UI_COPY.literals).map(([source, translation]) => [normalizeUiCopy(source), translation]));
 const translateReviewedTemplate = createReviewedTemplateTranslator(REVIEWED_UI_COPY.templates, createUiTemplateTranslator);
 const { sources: UI_FRAGMENT_SOURCES, translateUiFragment } = require("./scripts/ui-fragments.js");
@@ -990,6 +993,7 @@ function makePreloadScript(dictionary) {
   const blockedTags = new Set(["SCRIPT", "STYLE", "CODE", "PRE", "INPUT", "TEXTAREA", "SVG", "CANVAS", "SYMBOL", "PATH"]);
   const blockedClasses = ["monaco-editor", "editor-container", "terminal", "output-view", "debug-console", "code-view", "artifact-container", "suggest-widget", "chat-message", "assistant-message", "user-message", "conversation-message", "cursor-edit", "markdown", "prose"];
   const blockedSelectors = ["[contenteditable='true']", "[data-testid='user-input-step']", "[data-testid='planner-response-text']", "[data-testid='setup-script-output']", "[data-ag-localization-skip]", "[data-message-id]", "[data-turn-id]", "[data-testid*='message']", "article", "pre", "code", "textarea", "input"];
+  const historyButton = "[data-testid='load-older-messages-button']";
 
   const PERMISSION_SCOPES = ${JSON.stringify(PERMISSION_SCOPES)};
   const PERMISSION_PREFIXES = ${JSON.stringify(PERMISSION_PREFIXES)};
@@ -1002,6 +1006,14 @@ function makePreloadScript(dictionary) {
   const createReviewedTemplateTranslator = ${createReviewedTemplateTranslator.toString()};
   const translateReviewedTemplate = createReviewedTemplateTranslator(${JSON.stringify(REVIEWED_UI_COPY.templates)}, createUiTemplateTranslator);
   const translatePlanChipLabel = ${translatePlanChipLabel.toString()};
+  const translateModelSelectorLabel = ${translateModelSelectorLabel.toString()};
+  const translateModelEffort = ${translateModelEffort.toString()};
+  const translateRelativeTimestamp = ${translateRelativeTimestamp.toString()};
+  const translateGreeting = ${translateGreeting.toString()};
+  const stockImageLabels = new Set([
+    "Enlarged media", "Selected element preview", "Artifact image", "image for comment",
+    "image for artifact level comment", "Selected region", "Browser screenshot", "Mermaid diagram",
+  ]);
   const UI_FRAGMENT_SOURCES = new Set(${JSON.stringify(UI_FRAGMENT_SOURCES)});
   const translateUiFragment = ${translateUiFragment.toString()};
   const translateDynamicUiText = ${translateDynamicUiText.toString()};
@@ -1097,6 +1109,7 @@ function makePreloadScript(dictionary) {
       }
       if (blockedSelectors.some((selector) => {
         if (isTargetFormField && (selector === "input" || selector === "textarea")) return false;
+        if (selector === "[data-testid*='message']" && current.matches(historyButton)) return false;
         return current.matches(selector);
       })) return true;
       const classes = typeof current.className === "string" ? current.className : "";
@@ -1132,6 +1145,26 @@ function makePreloadScript(dictionary) {
   const translateText = (node) => {
     if (!node || isBlocked(node)) return;
     const source = node.nodeValue;
+    const parent = node.parentElement;
+    const classes = typeof parent?.className === "string" ? parent.className.split(/\\s+/) : [];
+    const timestamp = parent?.tagName === "SPAN" && parent.getAttribute("data-screenshot-volatile") === "true" &&
+      parent.getAttribute("data-tooltip-id") && classes.includes("whitespace-nowrap") && classes.includes("cursor-default");
+    const sidebarTime = parent?.tagName === "SPAN" && parent.getAttribute("data-screenshot-volatile") === "true" &&
+      classes.includes("min-w-4") && classes.includes("tabular-nums") && classes.includes("text-right");
+    const groupName = parent?.previousElementSibling;
+    const modelTrigger = parent?.parentElement?.parentElement;
+    const effort = (parent?.getAttribute("data-testid") === "model-selector-effort-option" && parent.getAttribute("data-effort")) ||
+      (parent?.tagName === "SPAN" && classes.includes("opacity-70") &&
+        (groupName?.getAttribute("data-testid") === "model-selector-effort-group" ||
+          (modelTrigger?.getAttribute("data-testid") === "model-selector-trigger" && parent.parentElement?.firstElementChild === parent)));
+    const contextual = timestamp || sidebarTime ? translateRelativeTimestamp(source.trim(), Boolean(timestamp)) :
+      effort ? translateModelEffort(source.trim()) :
+      parent?.closest?.("[data-testid='home-greeting']") || (parent?.tagName === "P" && classes.includes("entrance-step"))
+        ? translateGreeting(source.trim()) : null;
+    if (contextual) {
+      node.nodeValue = (source.match(/^\\s*/) || [""])[0] + contextual + (source.match(/\\s*$/) || [""])[0];
+      return;
+    }
     if (UI_FRAGMENT_SOURCES.has(source.trim()) || /^in [^\\r\\n]{1,80}$/.test(source.trim())) {
       const contexts = [];
       let parent = node.parentElement;
@@ -1152,12 +1185,6 @@ function makePreloadScript(dictionary) {
         return;
       }
     }
-    const greeting = node.parentElement?.closest?.("[data-testid='home-greeting']");
-    if (greeting && !node.parentElement.closest("[data-message-id], [data-testid='planner-response-text'], [data-testid='user-message-bubble']")) {
-      const named = /^Hi ([^\\s,\\r\\n]{1,80}), what can we get done today\\?$/.exec(source.trim());
-      if (named) { node.nodeValue = "Привет, " + named[1] + ", что сделаем сегодня?"; return; }
-      if (source.trim() === "What can we get done today?") { node.nodeValue = "Что сделаем сегодня?"; return; }
-    }
     const translated = (isActivityTitleUi(node) && (translateActivityStatus(source.trim()) || translateActivityTitle(source.trim()))) || translationFor(source, isNotificationUi(node), isPlanHintUi(node));
     if (!translated || translated === source) return;
     const leading = (source.match(/^\\s*/) || [""])[0];
@@ -1169,12 +1196,27 @@ function makePreloadScript(dictionary) {
     const isFormField = element && /^(INPUT|TEXTAREA)$/.test(element.tagName);
     if (!element || isBlocked(element, isFormField)) return;
     const activityUi = isActivityTitleUi(element);
-    for (const attribute of ["placeholder", "aria-placeholder", "title", "aria-label", "data-placeholder", ...(activityUi ? ["data-slot-in", "data-slot-out"] : [])]) {
+    for (const attribute of ["placeholder", "aria-placeholder", "title", "aria-label", "data-placeholder",
+      ...(element.tagName === "IMG" ? ["alt"] : []), ...(activityUi ? ["data-slot-in", "data-slot-out"] : [])]) {
       if (isFormField && attribute !== "placeholder" && attribute !== "aria-placeholder") continue;
       const source = element.getAttribute(attribute);
+      if (attribute === "alt") {
+        const translated = stockImageLabels.has(source) ? reviewedUiLiterals.get(source) :
+          /^(?:Enlarged media: |Artifact image |User uploaded media |Image: )/.test(source)
+            ? translateReviewedTemplate(source, true) : null;
+        if (translated) element.setAttribute(attribute, translated);
+        continue;
+      }
       const planLabel = attribute === "aria-label" && element.getAttribute("data-testid") === "step-plan-chip"
         ? translatePlanChipLabel(source, element.getAttribute("aria-expanded")) : null;
-      const translated = planLabel || (activityUi && (translateActivityStatus(source) || translateActivityTitle(source))) || translationFor(source, false, false, true);
+      const modelLabel = attribute === "aria-label" && element.getAttribute("data-testid") === "model-selector-trigger"
+        ? translateModelSelectorLabel(source, element.getAttribute("data-model-label"), translationFor) : null;
+      const displayedMessages = attribute === "aria-label" && element.matches(historyButton) && typeof source === "string"
+        ? /^(.*), showing ([0-9]+) of ([0-9]+)$/.exec(source) : null;
+      const historyLabel = displayedMessages && translationFor(displayedMessages[1]);
+      const translated = planLabel || modelLabel ||
+        (historyLabel && historyLabel.replace(/[.…]$/, "") + ". Показано " + displayedMessages[2] + " из " + displayedMessages[3]) ||
+        (activityUi && (translateActivityStatus(source) || translateActivityTitle(source))) || translationFor(source, false, false, true);
       if (translated && translated !== source) element.setAttribute(attribute, translated);
     }
   };
@@ -1281,7 +1323,7 @@ function patchMenu(content) {
     "New Window": "Новое окно", "Create Project": "Создать проект", "Command Palette": "Палитра команд",
     Docs: "Документация", "Check for Updates": "Проверить обновления", "Toggle Developer Tools": "Инструменты разработчика",
     Undo: "Отменить", Redo: "Повторить", Cut: "Вырезать", Copy: "Копировать", Paste: "Вставить", "Select All": "Выделить все",
-    Minimize: "Свернуть", Maximize: "Развернуть", Close: "Закрыть", Zoom: "Масштаб", "Reset Zoom": "Сбросить масштаб",
+    Minimize: "Свернуть", Maximize: "Развернуть", Close: "Закрыть", Zoom: "Масштаб", "Reset Zoom": "Сбросить масштаб", "Actual Size": "Фактический размер",
     "Zoom In": "Увеличить", "Zoom Out": "Уменьшить", "Toggle Full Screen": "Полный экран", Version: "Версия",
     "About Antigravity": "О программе Antigravity", Services: "Службы", "Hide Antigravity": "Скрыть Antigravity",
     "Hide Others": "Скрыть остальные", "Show All": "Показать все", "Quit Antigravity": "Выйти из Antigravity", Quit: "Выйти",
@@ -1330,12 +1372,28 @@ function patchTray(content) {
 function replaceOptionalFiles(unpacked) {
   const staticReplacements = [
     ["dist/loadingOverlay.js", "<div class=\"text\">Loading Antigravity</div>", "<div class=\"text\">Загрузка Antigravity</div>"],
+    // These strings are also the updater's action keys. Localize the enum so
+    // the displayed label and its action still refer to the same key.
+    ["dist/updater.js", 'MenuUpdateStep["CheckForUpdates"] = "Check for Updates";', 'MenuUpdateStep["CheckForUpdates"] = "Проверить обновления";'],
+    ["dist/updater.js", 'MenuUpdateStep["CheckingForUpdates"] = "Checking for Updates...";', 'MenuUpdateStep["CheckingForUpdates"] = "Проверка обновлений…";'],
+    ["dist/updater.js", 'MenuUpdateStep["DownloadingUpdate"] = "Downloading Update...";', 'MenuUpdateStep["DownloadingUpdate"] = "Скачивание обновления…";'],
+    ["dist/updater.js", 'MenuUpdateStep["RestartToUpdate"] = "Restart to Update";', 'MenuUpdateStep["RestartToUpdate"] = "Перезапуск для обновления";'],
     ["dist/updater.js", "title: 'Check for Updates',", "title: 'Проверить обновления',"],
     ["dist/updater.js", "message: 'No updates available',", "message: 'Нет доступных обновлений',"],
     ["dist/provisionSplash.js", "<div>Setting up WSL: ${escapeHtml(distro)}</div>", "<div>Настройка WSL: ${escapeHtml(distro)}</div>"],
     ["dist/wsl.js", "onStatus?.('Downloading the Antigravity binary\\u2026');", "onStatus?.('Скачивание Antigravity\\u2026');"],
     ["dist/wsl.js", "onStatus?.(`Installing into ${distro}\\u2026`);", "onStatus?.(`Установка в ${distro}\\u2026`);"],
     ["dist/main.js", "await electron_1.dialog.showErrorBox('WSL setup failed', msg);", "await electron_1.dialog.showErrorBox('Ошибка настройки WSL', msg);"],
+    ["dist/main.js", "await electron_1.dialog.showErrorBox('Binary not found', msg);", "await electron_1.dialog.showErrorBox('Исполняемый файл не найден', msg);"],
+    ["dist/main.js", "await electron_1.dialog.showErrorBox('Startup failed', msg);", "await electron_1.dialog.showErrorBox('Ошибка запуска', msg);"],
+    ["dist/main.js", "title: 'WSL distro not found',", "title: 'Дистрибутив WSL не найден',"],
+    ["dist/main.js", 'message: `The WSL distro "${WSL_DISTRO}" is no longer installed.`,', 'message: `Дистрибутив WSL «${WSL_DISTRO}» больше не установлен.`,'],
+    ["dist/main.js", "detail: 'Antigravity opened on Windows instead.',", "detail: 'Antigravity запущен локально в Windows.',"],
+    ["dist/main.js", "label: 'New Window',", "label: 'Новое окно',"],
+    ["dist/main.js", "buttons: ['Cancel', 'Quit'],", "buttons: ['Отмена', 'Выйти'],"],
+    ["dist/main.js", "title: 'Confirm Quit',", "title: 'Выход из Antigravity',"],
+    ["dist/main.js", "message: 'Are you sure you want to quit?',", "message: 'Выйти из Antigravity?',"],
+    ["dist/main.js", "detail: 'There may be agents or background tasks running.',", "detail: 'Агенты и фоновые задачи могут еще выполняться.',"],
   ];
   for (const [relativePath, source, replacement] of staticReplacements) {
     const filePath = path.join(unpacked, relativePath);
