@@ -1,6 +1,6 @@
 "use strict";
 
-// Local, static Russian UI localization for Google Antigravity 2.38.0.
+// Local, static Russian UI localization for Google Antigravity 2.39.0.
 // It never sends application content to a translator or any remote service.
 // The sole external tool is the open-source @electron/asar package used to
 // unpack and repack Electron's local app.asar archive.
@@ -19,18 +19,21 @@ const COMMAND_MENU = require("./dicts/command-menu-2.38.0.json");
 const createUiTemplateTranslator = require("./scripts/interpolated-copy.js");
 const UI_TEMPLATE_COPY = require("./dicts/ui-template-copy-2.32.1.json");
 const translateUiTemplate = createUiTemplateTranslator(UI_TEMPLATE_COPY);
-const REVIEWED_UI_COPY = require("./dicts/ui-copy-2.38.0.json");
+const REVIEWED_UI_COPY = require("./dicts/ui-copy-2.39.0.json");
 const {
   createReviewedTemplateTranslator, translatePlanChipLabel, translateModelSelectorLabel,
   translateModelEffort, translateOrchestratorPlanner, translateRelativeTimestamp, translateGreeting,
 } = require("./scripts/reviewed-ui.js");
 const reviewedUiLiterals = new Map(Object.entries(REVIEWED_UI_COPY.literals).map(([source, translation]) => [normalizeUiCopy(source), translation]));
-const translateReviewedTemplate = createReviewedTemplateTranslator(REVIEWED_UI_COPY.templates, createUiTemplateTranslator);
+const priorityUiTemplates = REVIEWED_UI_COPY.templates.filter((frame) => frame.priority === true);
+const reviewedUiTemplates = REVIEWED_UI_COPY.templates.filter((frame) => frame.priority !== true);
+const translatePriorityUiTemplate = createReviewedTemplateTranslator(priorityUiTemplates, createUiTemplateTranslator);
+const translateReviewedTemplate = createReviewedTemplateTranslator(reviewedUiTemplates, createUiTemplateTranslator);
 const { sources: UI_FRAGMENT_SOURCES, translateUiFragment } = require("./scripts/ui-fragments.js");
 
 const SCRIPT_DIR = __dirname;
 const ASAR_VERSION = "4.3.2";
-const SUPPORTED_APP_VERSION = "2.38.0";
+const SUPPORTED_APP_VERSION = "2.39.0";
 const START = "/* ANTIGRAVITY_RU_LOCALIZER_START */";
 const END = "/* ANTIGRAVITY_RU_LOCALIZER_END */";
 const MENU_START = "/* ANTIGRAVITY_RU_MENU_START */";
@@ -299,7 +302,7 @@ function resolveResources() {
     if (!path.isAbsolute(provided)) fail("--resources must be an absolute path to Antigravity's resources directory.");
     resources = path.resolve(provided);
     if (process.platform === "win32") {
-      const expected = [path.resolve(SCRIPT_DIR, "../localizer-candidate/resources").toLowerCase(), path.resolve(SCRIPT_DIR, "../preserved-candidate/resources").toLowerCase(), path.resolve(candidates[0]).toLowerCase()].includes(resources.toLowerCase()) ? resources.toLowerCase() : path.resolve(candidates[0]).toLowerCase();
+      const expected = [path.resolve(SCRIPT_DIR, "../button/Programs/antigravity/resources").toLowerCase(), path.resolve(SCRIPT_DIR, "../preserved-candidate/resources").toLowerCase(), path.resolve(candidates[0]).toLowerCase()].includes(resources.toLowerCase()) ? resources.toLowerCase() : path.resolve(candidates[0]).toLowerCase();
       if (resources.toLowerCase() !== expected) {
         fail(`For safety the Windows target must be: ${candidates[0]}`);
       }
@@ -1030,7 +1033,8 @@ function makePreloadScript(dictionary) {
   const translateUiTemplate = createUiTemplateTranslator(${JSON.stringify(UI_TEMPLATE_COPY)});
   const reviewedUiLiterals = new Map(${JSON.stringify([...reviewedUiLiterals])});
   const createReviewedTemplateTranslator = ${createReviewedTemplateTranslator.toString()};
-  const translateReviewedTemplate = createReviewedTemplateTranslator(${JSON.stringify(REVIEWED_UI_COPY.templates)}, createUiTemplateTranslator);
+  const translatePriorityUiTemplate = createReviewedTemplateTranslator(${JSON.stringify(priorityUiTemplates)}, createUiTemplateTranslator);
+  const translateReviewedTemplate = createReviewedTemplateTranslator(${JSON.stringify(reviewedUiTemplates)}, createUiTemplateTranslator);
   const translatePlanChipLabel = ${translatePlanChipLabel.toString()};
   const translateModelSelectorLabel = ${translateModelSelectorLabel.toString()};
   const translateModelEffort = ${translateModelEffort.toString()};
@@ -1116,8 +1120,8 @@ function makePreloadScript(dictionary) {
     if (permissionTranslation) return permissionTranslation;
     return (notificationUi && notificationFragments.get(normalized))
       || exact.get(normalized) || lower.get(normalized.toLowerCase())
-      || translateScopedUiText(raw, scoped, false) || translateUiTemplate(raw)
-      || translateReviewedTemplate(raw, scoped) || translateScopedUiText(raw, scoped) || null;
+      || translatePriorityUiTemplate(raw, scoped) || translateScopedUiText(raw, scoped, false)
+      || translateUiTemplate(raw) || translateReviewedTemplate(raw, scoped) || translateScopedUiText(raw, scoped) || null;
   };
   const isBlocked = (node, allowFormFieldAttributes = false, allowMarkdownControl = false) => {
     const notificationUi = isNotificationUi(node);
@@ -2344,6 +2348,7 @@ function explainAuditedUiCopy(value) {
     ["catalog", translateCatalogDescription(normalized)],
     ["dynamic", translateDynamicUiText(raw)],
     ["dictionary", auditedUiDictionary.get(normalized) || auditedUiLowercase.get(normalized.toLowerCase())],
+    ["reviewed-template", translatePriorityUiTemplate(raw, true)],
     ["template", translateUiTemplate(raw)],
     ["reviewed-template", translateReviewedTemplate(raw, true)],
     ["scoped", translateScopedUiText(raw, true, false)],

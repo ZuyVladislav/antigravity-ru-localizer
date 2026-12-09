@@ -1,0 +1,1558 @@
+{
+  "literals": {
+    "#1 Primary": "№1 Основной",
+    ", choose": ", выберите",
+    ", click": ", нажмите",
+    ", then": ", затем",
+    ", then turn it on.": ", затем включите.",
+    ". If it isn't in the list, drag it in from the small window next to System Settings.": ". Если его нет в списке, перетащите его из небольшого окна рядом с системными настройками (System Settings).",
+    ". Try again.": ". Повторите попытку.",
+    "14 days": "14 дней",
+    "21 days": "21 день",
+    "3 days": "3 дня",
+    "7 days": "7 дней",
+    "Access restricted": "Доступ ограничен",
+    "Active": "Активно",
+    "Add anyway": "Все равно добавить",
+    "Add bundle": "Добавить набор",
+    "Add target": "Добавить цель",
+    "Agent goal": "Цель агента",
+    "Agent name": "Имя агента",
+    "All caught up": "Все просмотрено",
+    "Allowed by you": "Разрешено вами",
+    "Already on? Select": "Уже включено? Выберите",
+    "Always open": "Всегда открывать",
+    "An agent is using the built-in browser. Clearing its data signs the agent out of sites and may interrupt its task.": "Агент использует встроенный браузер. При очистке данных он выйдет из аккаунтов на сайтах, и его задача может прерваться.",
+    "Antigravity (AGY) Style": "Стиль Antigravity (AGY)",
+    "Any time": "За все время",
+    "Application Menu": "Меню приложения",
+    "Applied": "Применено",
+    "Auto-Resolve": "Автозавершение",
+    "Auto-detect (browser defaults)": "Автоопределение (настройки браузера)",
+    "Automatically pin conversations when you send a message. Unpin as needed to keep your Pinned list focused.": "Автоматически закреплять диалог при отправке сообщения. Открепляйте диалоги, чтобы в списке оставались нужные.",
+    "Available dictation languages": "Доступные языки диктовки",
+    "Bot": "Бот",
+    "Browsing Data": "Данные браузера",
+    "Browsing data": "Данные браузера",
+    "Carries out the plan: searches, edits, builds, and tests. Pick a faster, cheaper model.": "Выполняет план, ищет информацию, вносит правки, собирает и тестирует проект. Выберите более быструю и экономную модель.",
+    "Category": "Категория",
+    "Changes plugins can make without asking.": "Изменения, которые плагины могут вносить без запроса.",
+    "Check that the microphone is unmuted and the right input device is selected.": "Проверьте, включен ли микрофон и правильно ли выбрано устройство ввода.",
+    "Checking access...": "Проверка доступа…",
+    "Choose what to clear from the built-in browser. It can't be undone.": "Выберите, какие данные встроенного браузера удалить. Отменить это действие нельзя.",
+    "Choose which key sends a message in the chat composer.": "Выберите, какая клавиша отправляет сообщение в чате.",
+    "Chosen": "Выбрано",
+    "Clear Browsing Data?": "Очистить данные браузера?",
+    "Clear category": "Очистить категорию",
+    "Clear history, cookies and site data from the built-in browser, or manage cookies for each site.": "Очистите историю, файлы куки и данные сайтов во встроенном браузере или настройте файлы куки для отдельных сайтов.",
+    "Click items to multi-select · Drag or ‹/› pills to reorder": "Нажмите, чтобы выбрать несколько языков. Перетащите метки или используйте ‹/›, чтобы изменить порядок.",
+    "Clone from Remote": "Клонировать с удаленного хоста",
+    "Clone from This Computer": "Клонировать с этого компьютера",
+    "Cloning locally…": "Локальное клонирование…",
+    "Cloud Conversation": "Облачный диалог",
+    "Cloud conversation": "Облачный диалог",
+    "Code": "Код",
+    "Command prompt": "Командная строка",
+    "Computer": "Компьютер",
+    "Constrain voice dictation to selected languages in priority order. Leave empty to auto-detect.": "Распознавать речь на выбранных языках в указанном порядке. Оставьте список пустым для автоопределения.",
+    "Continue as a new conversation": "Продолжить в новом диалоге",
+    "Controls how much time and quota the model spends reasoning before responding. Higher effort improves accuracy on hard problems, at the cost of slower responses and higher quota use.": "Определяет, сколько времени и квоты модель тратит на рассуждение перед ответом. Более глубокие рассуждения повышают точность на сложных задачах, но замедляют ответ и расходуют больше квоты.",
+    "Cookies and other site data": "Файлы куки и другие данные сайтов",
+    "Cookies by Site": "Файлы куки по сайтам",
+    "Cookies the built-in browser stores for each site. Deleting a site's cookies usually signs you out of it. Other site data (local storage, IndexedDB, cache) is cleared only by Browsing Data → Clear.": "Файлы куки, которые встроенный браузер хранит для каждого сайта. При их удалении обычно происходит выход из аккаунта на сайте. Другие данные сайтов (локальное хранилище, IndexedDB и кеш) удаляются только через «Данные браузера → Очистить».",
+    "Cookies the built-in browser stores for each site. Deleting a site's cookies usually signs you out of it. Other site data (local storage, IndexedDB, cache) is cleared only by Browsing data → Clear.": "Файлы cookie, которые встроенный браузер хранит для каждого сайта. После удаления файлов cookie сайт обычно просит войти заново. Остальные данные сайта (локальное хранилище, IndexedDB и кеш) удаляются только через «Данные браузера → Очистить».",
+    "Cookies, site storage and cache. Signs you out of all sites in the built-in browser and reloads its open tabs.": "Файлы куки, хранилище сайтов и кеш. Очистка приведет к выходу со всех сайтов во встроенном браузере и перезагрузит его открытые вкладки.",
+    "Coordinators Options": "Настройки координаторов",
+    "Couldn't clear browsing data. Try again.": "Не удалось очистить данные браузера. Повторите попытку.",
+    "Couldn't create the agent. Try again.": "Не удалось создать агента. Повторите попытку.",
+    "Couldn't delete cookies for": "Не удалось удалить файлы куки для сайта",
+    "Couldn't load cookies.": "Не удалось загрузить файлы куки.",
+    "Create Agent": "Создать агента",
+    "Customize Shortcuts": "Настроить сочетания клавиш",
+    "Customize Sidebar": "Настроить боковую панель",
+    "Declared by": "Объявлено в",
+    "Default (Gemini Pro)": "По умолчанию (Gemini Pro)",
+    "Default uses server-managed routing and Orchestrator quota. Custom pins specific models for orchestration and execution.": "По умолчанию модели выбираются на сервере и расходуется квота оркестратора. В ручном режиме можно указать модели для координации и выполнения задач.",
+    "Describe your changes": "Опишите изменения",
+    "Dictation language options": "Настройки языков диктовки",
+    "Dictation languages": "Языки диктовки",
+    "Disabling or removing this bundle doesn't affect it.": "Отключение или удаление этого набора на него не влияет.",
+    "ELMO Composite": "Комбинированный голос ELMO",
+    "Edits the conversation title": "Меняет название диалога",
+    "Enable Browser Agent": "Включить браузерного агента",
+    "Enable browser agent": "Включить браузерного агента",
+    "Executor Model": "Модель исполнителя",
+    "Expired · Action not taken": "Срок истек · Действие не выполнено",
+    "Eye": "Глаз",
+    "Failed to send queued message": "Не удалось отправить сообщение из очереди",
+    "Filter plugins": "Фильтр плагинов",
+    "Filters": "Фильтры",
+    "Flask": "Колба",
+    "For Me": "Для меня",
+    "For My Team": "Для моей команды",
+    "Gauge": "Шкала",
+    "Git-on-Borg repository used when creating a new Cog workspace from your initial prompt (e.g., chromium/chromium/src or android/platform/superproject).": "Репозиторий Git-on-Borg для новой рабочей области Cog, создаваемой по первому запросу, например chromium/chromium/src или android/platform/superproject.",
+    "Honors standard VS Code shortcuts without collisions (e.g. Ctrl+L Focus Input, Ctrl+Shift+L New Conversation, Ctrl+Shift+A Picker, Ctrl+Shift+, Settings).": "Использует стандартные сочетания VS Code без конфликтов. Примеры: Ctrl+L (поле ввода), Ctrl+Shift+L (новый диалог), Ctrl+Shift+A (меню выбора), Ctrl+Shift+, (настройки).",
+    "Honors standard VS Code shortcuts without collisions (e.g. ⌘L Focus Input, ⌘⇧L New Conversation, ⌘⇧A Picker, ⌘⇧, Settings).": "Использует стандартные сочетания VS Code без конфликтов. Примеры: ⌘L (поле ввода), ⌘⇧L (новый диалог), ⌘⇧A (меню выбора), ⌘⇧, (настройки).",
+    "Hub": "Центр",
+    "In System Settings, click": "В системных настройках (System Settings) нажмите",
+    "In System Settings, turn on": "В системных настройках (System Settings) включите",
+    "In chat": "В чате",
+    "Inbox": "Входящие",
+    "Inbox Mode": "Режим входящих",
+    "Included with plugin": "Предоставлено плагином",
+    "Initialized with": "Инициализировано с",
+    "Input Box": "Поле ввода",
+    "Insert into main conversation": "Вставить в основной диалог",
+    "Inspect live bindings or record custom key chords filtered to": "Посмотрите действующие сочетания или запишите свои, отфильтрованные по",
+    "Installed separately": "Установлено отдельно",
+    "Instead of queueing, try asking the agent to do something after the current task.": "Попросите агента выполнить действие после завершения текущей задачи.",
+    "Interrupt Agent": "Прервать работу агента",
+    "Keep running conversations in a separate Working section instead of in the Inbox.": "Показывать активные диалоги в разделе «В работе», отдельно от входящих.",
+    "Keybinding Scheme": "Схема сочетаний клавиш",
+    "Last Activity": "Последняя активность",
+    "Let the agent open URLs, read web pages, and interact with browser content. This gives the agent access to important (and often critical) knowledge and methods of validation, but any browser integration does increase exposure to external malicious parties for security exploits.": "Разрешите агенту открывать ссылки, читать веб-страницы и взаимодействовать с содержимым браузера. Это дает агенту важные, а часто и необходимые сведения и способы проверки. Любая интеграция с браузером повышает риск атак со стороны злоумышленников.",
+    "Loading cookies…": "Загрузка файлов куки…",
+    "Loading messages…": "Загрузка сообщений…",
+    "Loading newer messages…": "Загрузка более новых сообщений…",
+    "Loading preview…": "Загрузка предпросмотра…",
+    "Locked while grouped by Status": "Недоступно при группировке по статусу",
+    "Manage your keybinding scheme and customize shortcuts in VS Code.": "Управляйте схемой сочетаний клавиш и настраивайте их в VS Code.",
+    "Managed by application menu": "Настраивается в меню приложения",
+    "Manual Order": "Порядок вручную",
+    "Matches this automation's active identity.": "Соответствует активной учетной записи этой автоматизации.",
+    "Messages now send immediately. Configure in": "Теперь сообщения отправляются сразу. Изменить это можно в разделе",
+    "Microphone problem": "Проблема с микрофоном",
+    "Microphone silent": "Нет звука с микрофона",
+    "Move": "Переместить",
+    "Move Conversation": "Переместить диалог",
+    "Move Down": "Переместить вниз",
+    "Move Up": "Переместить вверх",
+    "Move idle Inbox conversations to Resolved automatically after the selected time.": "Перемещать неактивные входящие диалоги в раздел «Завершенные» по истечении выбранного срока.",
+    "Moved to Resolved.": "Перемещено в раздел «Завершенные».",
+    "Name unavailable": "Имя недоступно",
+    "Needs Input": "Ждет ответа",
+    "Never": "Никогда",
+    "New Agent": "Новый агент",
+    "New Remote Project": "Новый удаленный проект",
+    "New agent": "Новый агент",
+    "No agents": "Нет агентов",
+    "No bundles available.": "Нет доступных наборов.",
+    "No longer active": "Больше не активно",
+    "No longer available": "Больше недоступно",
+    "No matching identities": "Подходящих учетных записей нет",
+    "No sign-in required. This app is ready to use.": "Вход в аккаунт не требуется. Приложение готово к работе.",
+    "No sites have cookies in the built-in browser.": "Во встроенном браузере нет файлов куки сайтов.",
+    "No sites match \"": "Нет сайтов по запросу “",
+    "Nothing is always allowed. You'll be asked before this plugin makes changes.": "Постоянных разрешений нет. Плагин будет запрашивать подтверждение перед изменениями.",
+    "Open System Settings ↗": "Открыть системные настройки (System Settings) ↗",
+    "Open browser screenshot": "Открыть снимок браузера",
+    "Open in settings": "Открыть в настройках",
+    "Open with": "Открыть с помощью",
+    "Orchestrator": "Оркестратор",
+    "Orchestrator Model": "Модель оркестратора",
+    "Orchestrator Settings": "Настройки оркестратора",
+    "Orchestrator model selection": "Выбор модели оркестратора",
+    "Permission": "Разрешение",
+    "Personal agent running as you": "Личный агент, работающий от вашего имени",
+    "Pinned": "Закреплено",
+    "Plans the work, makes design decisions, and reviews the result. Pick a top-tier model. You can also pick one per conversation from the Orchestrator row in the model menu.": "Планирует работу, принимает проектные решения и проверяет результат. Выберите одну из самых мощных моделей. Для отдельного диалога ее можно выбрать в строке «Оркестратор» в меню моделей.",
+    "Plugin permissions": "Разрешения плагинов",
+    "Plugins Options": "Параметры плагинов",
+    "Press Cmd+Enter to send, Enter for a new line.": "Нажмите Cmd+Enter для отправки или Enter для новой строки.",
+    "Press Ctrl+Enter to send, Enter for a new line.": "Нажмите Ctrl+Enter для отправки или Enter для новой строки.",
+    "Press Enter to send, Shift+Enter for a new line.": "Нажмите Enter для отправки или Shift+Enter для новой строки.",
+    "Provisioning": "Подготовка",
+    "Radar": "Радар",
+    "Removed from the marketplace. Stays installed until you uninstall it.": "Удалено из каталога. Останется установленным, пока вы сами его не удалите.",
+    "Reopen ↗": "Снова открыть ↗",
+    "Reply": "Ответить",
+    "Repo": "Репозиторий",
+    "Reset to auto": "Вернуть автоопределение",
+    "Resolve": "Завершить",
+    "Resolve conversation": "Завершить диалог",
+    "Resolved": "Завершенные",
+    "Response actions": "Действия с ответом",
+    "Return to Inbox": "Вернуть во входящие",
+    "Review bundle before adding": "Проверить набор перед добавлением",
+    "Review contents": "Проверить содержимое",
+    "Revoke all": "Отозвать все",
+    "Robot": "Робот",
+    "Run Jetski Live on the ELMO composite voice actor.": "Запускает Jetski Live с комбинированным голосом ELMO.",
+    "Screen locked: agents can't use this Mac until you unlock it": "Экран заблокирован. Агенты смогут работать на этом Mac после разблокировки.",
+    "Search Hosts…": "Поиск хостов…",
+    "Search Repositories…": "Поиск репозиториев…",
+    "Search by name or username": "Поиск по имени или имени пользователя",
+    "Search identities": "Поиск учетных записей",
+    "Search languages to add (e.g. English, Spanish, 中文, yue)...": "Поиск языков для добавления (например, английский, испанский, 中文, yue)...",
+    "Search sites...": "Поиск по сайтам…",
+    "Select Sidebar Item 1": "Выбрать элемент 1 на боковой панели",
+    "Select Sidebar Item 2": "Выбрать элемент 2 на боковой панели",
+    "Select Sidebar Item 3": "Выбрать элемент 3 на боковой панели",
+    "Select Sidebar Item 4": "Выбрать элемент 4 на боковой панели",
+    "Select Sidebar Item 5": "Выбрать элемент 5 на боковой панели",
+    "Select Sidebar Item 6": "Выбрать элемент 6 на боковой панели",
+    "Select Sidebar Item 7": "Выбрать элемент 7 на боковой панели",
+    "Select Sidebar Item 8": "Выбрать элемент 8 на боковой панели",
+    "Select Sidebar Item 9": "Выбрать элемент 9 на боковой панели",
+    "Selected dictation languages": "Выбранные языки диктовки",
+    "Self": "Я",
+    "Self-watch target presets": "Преднастройки отслеживания своих действий",
+    "Set up my environment": "Настроить среду",
+    "Setup Script": "Скрипт настройки",
+    "Setup script": "Сценарий настройки",
+    "Shared agent for your team": "Общий агент для вашей команды",
+    "Shield": "Щит",
+    "Show Automations": "Показывать автоматизации",
+    "Show Plugins": "Показывать плагины",
+    "Show or Hide Plugins": "Показать или скрыть плагины",
+    "Side Question Selection": "Выделение для уточняющего вопроса",
+    "Signing out…": "Выход из аккаунта…",
+    "Sites with cookies": "Сайты с файлами куки",
+    "Sliders": "Ползунки",
+    "Sparkles": "Искры",
+    "Speech recognition service is failing, and the current model doesn't support direct audio file input.": "Сервис распознавания речи работает со сбоями, а выбранная модель не поддерживает прямую загрузку аудиофайлов.",
+    "Speedometer": "Спидометр",
+    "Stalled": "Приостановлено",
+    "Start Plugin": "Запустить плагин",
+    "Subtitle": "Подзаголовок",
+    "System default app": "Приложение по умолчанию в системе",
+    "Telemetry is turned off for your account.": "Для вашего аккаунта сбор телеметрии отключен.",
+    "Terminal window": "Окно терминала",
+    "Terminal: Select All": "Выделить все в терминале",
+    "Text Selection": "Выделение текста",
+    "Text viewer": "Просмотр текста",
+    "The main conversation's input isn't available right now.": "Поле ввода в основном диалоге сейчас недоступно.",
+    "These come with the plugin and can't be revoked.": "Эти разрешения входят в состав плагина и не отзываются.",
+    "Thinking effort": "Глубина рассуждений",
+    "This plugin is currently stopped. Events and stdout streams will appear here once started.": "Плагин остановлен. После его запуска здесь появятся события и потоки стандартного вывода.",
+    "This setting is turned off for your account.": "Эта настройка отключена для вашего аккаунта.",
+    "This side question isn't available in this conversation.": "Этот уточняющий вопрос недоступен в данном диалоге.",
+    "Toggle Virtual Machine": "Переключить виртуальную машину",
+    "Toggle language list": "Показать или скрыть список языков",
+    "Transcribing audio…": "Распознавание аудио…",
+    "Tree": "Дерево",
+    "Type your own answer": "Введите свой ответ",
+    "Unarchive the main conversation to insert": "Верните основной диалог из архива, чтобы вставить",
+    "Unread": "Непрочитанные",
+    "Unsent draft": "Неотправленный черновик",
+    "Updating": "Обновление",
+    "Uses standalone Antigravity chords (e.g. Ctrl+I Focus Input, Ctrl+Shift+O New Conversation, Ctrl+K Picker in chat, Ctrl+, Settings, Ctrl+[/] History). Replaces Go to Symbol (Ctrl+Shift+O) and Trigger Suggest (Ctrl+I), and rebinds VS Code Settings to Ctrl+Alt+,.": "Использует сочетания Antigravity. Примеры: Ctrl+I (поле ввода), Ctrl+Shift+O (новый диалог), Ctrl+K (меню выбора в чате), Ctrl+, (настройки), Ctrl+[/] (история). Заменяет команды «Перейти к символу» (Ctrl+Shift+O) и «Показать подсказки» (Ctrl+I). Настройки VS Code открываются по Ctrl+Alt+,.",
+    "Uses standalone Antigravity chords (e.g. ⌘I Focus Input, ⌘⇧O New Conversation, ⌘K Picker in chat, ⌘, Settings, ⌘[/] History). Replaces Go to Symbol (⌘⇧O) and Trigger Suggest (⌘I), and rebinds VS Code Settings to ⌘⌥,.": "Использует сочетания Antigravity. Примеры: ⌘I (поле ввода), ⌘⇧O (новый диалог), ⌘K (меню выбора в чате), ⌘, (настройки), ⌘[/] (история). Заменяет команды «Перейти к символу» (⌘⇧O) и «Показать подсказки» (⌘I). Настройки VS Code открываются по ⌘⌥,.",
+    "VS Code Default": "По умолчанию в VS Code",
+    "VS Code Keyboard Shortcuts": "Сочетания клавиш VS Code",
+    "VS Code keyboard shortcuts": "Сочетания клавиш VS Code",
+    "View archived in the sidebar (![tune](icon://tune) Customize Sidebar).": "Архив можно открыть через ![tune](icon://tune) «Настроить боковую панель».",
+    "Visited URLs and autocomplete suggestions.": "Посещенные адреса и подсказки автодополнения.",
+    "Voice dictation unavailable": "Голосовой ввод недоступен",
+    "Waiting for approval to grant administrator access": "Ожидается подтверждение выдачи прав администратора",
+    "Waiting for your approval": "Ожидается ваше подтверждение",
+    "Web (desktop, remote agents)": "Веб (компьютер, удаленные агенты)",
+    "Web (desktop, remote agents, PWA)": "Веб (компьютер, удаленные агенты, PWA)",
+    "Web (mobile, remote agents)": "Веб (мобильные устройства, удаленные агенты)",
+    "Web (mobile, remote agents, PWA)": "Веб (мобильные устройства, удаленные агенты, PWA)",
+    "Weekdays": "По будням",
+    "What should this agent accomplish?": "Что должен сделать этот агент?",
+    "Working Section": "Раздел «В работе»",
+    "Wrench": "Гаечный ключ",
+    "Writing the coordinator row failed.": "Не удалось записать строку координатора.",
+    "and add it again.": "и добавьте снова.",
+    "can now": "теперь может",
+    "commands.": "команды.",
+    "drag it back in from the small window.": "перетащите обратно из небольшого окна.",
+    "e.g., chromium/chromium/src": "Например, chromium/chromium/src",
+    "from a plugin": "из плагина",
+    "links without asking": "ссылки без запроса",
+    "Code snippet": "Фрагмент кода",
+    "Privacy Settings": "Настройки конфиденциальности",
+    "System Settings": "Системные настройки",
+    "Failed to load media": "Не удалось загрузить медиафайл",
+    "Sections": "Разделы",
+    "Conversation details unavailable": "Сведения о диалоге недоступны",
+    "Change details unavailable": "Сведения об изменении недоступны",
+    "Pending · WIP or no reviewers assigned": "На рассмотрении · работа в процессе или проверяющие еще не назначены",
+    "In review · waiting on reviewers": "На проверке · ожидается ответ проверяющих",
+    "Approved · Code-Review +2": "Одобрено · Code-Review +2",
+    "PR details unavailable": "Сведения о запросе на слияние недоступны",
+    "this site": "этот сайт",
+    "You are logged in using Application Default Credentials (ADC). To log out, undo any changes to ~/.gemini/config/config.json (or unset AGY_ADC_AUTH if launched from terminal) and restart the application.": "Вход выполнен с учетными данными Application Default Credentials (ADC). Чтобы выйти, отмените изменения в ~/.gemini/config/config.json или сбросьте AGY_ADC_AUTH, если запускали приложение из терминала, и перезапустите приложение.",
+    "You are logged in using environment credentials and cannot sign out from the application.": "Вход выполнен с учетными данными из переменных окружения. Выйти через приложение нельзя.",
+    "Please provide a more detailed description (at least 10 characters).": "Опишите проблему подробнее. Нужно хотя бы 10 символов.",
+    "Please provide more detailed steps to reproduce (at least 5 characters).": "Укажите подробнее, как воспроизвести проблему. Нужно хотя бы 5 символов.",
+    "Choose the models Orchestrator uses. A larger, smarter orchestrator model with a faster, cheaper executor gives high quality for fewer tokens.": "Выберите модели для Оркестратора. Более мощный планировщик и более быстрый исполнитель позволяют сохранить качество и потратить меньше токенов.",
+    "Choose between non-colliding VS Code defaults or standalone Antigravity chords.": "Выберите сочетания VS Code без конфликтов или отдельные сочетания Antigravity.",
+    "All active Antigravity shortcuts and user keybinding overrides are managed directly by VS Code.": "Все активные сочетания Antigravity, включая пользовательские, настраиваются в VS Code.",
+    "Demoted": "Сокращено",
+    "Customization token budget exceeded. Large customizations are excluded from context.": "Превышен лимит токенов кастомизации. Объемные настройки исключены из контекста.",
+    "Rules and customization token budgets exceeded. Large rules are demoted to path pointers and large customizations are excluded from context.": "Превышены лимиты для правил и настроек. Полный текст крупных правил заменен путями к файлам, а крупные настройки исключены из контекста.",
+    "Rules token budget exceeded. Large rules are demoted to path pointers.": "Превышен лимит токенов для правил. Полный текст крупных правил заменен путями к файлам.",
+    "Any resource": "Любой ресурс",
+    "Always allowed": "Разрешено всегда",
+    "in these conversations": "в этих диалогах",
+    "Add Resource": "Добавить ресурс",
+    "Copy version details": "Копировать сведения о версии",
+    "A host can't contain spaces.": "Адрес хоста не может содержать пробелы.",
+    "Maximize Width": "Развернуть по ширине",
+    "Minimize Width": "Восстановить ширину",
+    "Notification": "Уведомление",
+    "Unarchive": "Вернуть из архива",
+    "Requested changes": "Запрошены изменения",
+    "Collapse command": "Свернуть команду",
+    "Only the conversation will be rewound; your files will be left as-is.": "Вернется предыдущая версия диалога. Файлы останутся в текущем состоянии.",
+    "Undo restores your entire workspace to its state at this point.": "Отмена восстановит состояние всего рабочего пространства на этот момент.",
+    "The files below were changed by the agent and will be reverted, but other files may also be affected if your workspace changed for other reasons (e.g. a sync) in the meantime.": "Изменения агента в перечисленных файлах отменятся. Если состояние рабочего пространства менялось, например при синхронизации, отмена может затронуть и другие файлы.",
+    "The agent made no code changes, but other files may still be affected if your workspace changed for other reasons (e.g. a sync) in the meantime.": "Агент не менял код. Отмена может затронуть другие файлы, если состояние рабочего пространства менялось, например при синхронизации.",
+    "Click to load": "Нажмите для загрузки",
+    "A copy of the workspace snapshot recorded at this step.": "Копия снимка рабочего пространства, сохраненного на этом шаге.",
+    "Waiting for subagent": "Ожидание субагента",
+    "Configuration parameters are required before this server can be started": "Чтобы запустить этот сервер, укажите параметры конфигурации",
+    "Connected account": "Подключенный аккаунт",
+    "UI Plugin (SidePanel)": "Плагин интерфейса (боковая панель)",
+    "Switch to default text direction": "Вернуть исходное направление текста",
+    "Switch to RTL text direction": "Переключить направление текста справа налево",
+    "Telemetry is off for all conversations.": "Телеметрия отключена для всех диалогов.",
+    "Telemetry is off for this conversation.": "Телеметрия отключена для этого диалога.",
+    "Telemetry is turned off in settings": "Телеметрия выключена в настройках",
+    "Telemetry will be enabled for this conversation; click to disable.": "Телеметрия для этого диалога включена. Нажмите, чтобы отключить.",
+    "Telemetry will be disabled for this conversation; click to enable.": "Телеметрия для этого диалога выключена. Нажмите, чтобы включить.",
+    "Canceling": "Отмена",
+    "Conversation resolved": "Диалог отмечен как решенный",
+    "Not PII/NTK": "Без PII и NTK",
+    "Do not use for PII/NTK data.": "Не используйте для персональных данных (PII) и данных с доступом по необходимости (NTK).",
+    "Search Remote…": "Поиск удаленных ресурсов…",
+    "Search Workspaces…": "Поиск рабочих пространств…",
+    "Search Projects…": "Поиск проектов…",
+    "Inspecting documentation, config, or issues...": "Проверка документации, конфигурации или задач…",
+    "Directories": "Каталоги",
+    "A customization failed to load": "Не удалось загрузить настройку",
+    "Only this conversation uses this preset.": "Этот набор используется только в текущем диалоге.",
+    "This Conversation": "Текущий диалог",
+    "Your Remote setting": "Настройка для удаленных диалогов",
+    "Your This Computer setting": "Настройка для этого компьютера",
+    "Repo default": "По умолчанию в репозитории",
+    "No commits yet": "Коммитов пока нет",
+    "Create a Fig shared workspace": "Создать общее рабочее пространство Fig",
+    "Create a JJ worktree": "Создать рабочую копию JJ",
+    "Offloads routine steps to a faster executor. Same quality, fewer tokens used.": "Передает рутинные шаги быстрому исполнителю. Качество сохраняется, расход токенов снижается.",
+    "The Orchestrator's own planner": "Собственный планировщик Оркестратора",
+    "No mic audio detected": "Нет звука с микрофона",
+    "Start Live Chat": "Начать голосовой чат",
+    "Start Voice mode": "Включить голосовой режим",
+    "Removing the message from the queue…": "Сообщение удаляется из очереди…",
+    "Verify": "Подтвердить",
+    "No MCP servers available.": "Нет доступных MCP-серверов.",
+    "Most popular matches first": "Сначала популярные совпадения",
+    "Most popular first": "Сначала популярные",
+    "Accumulated State": "Накопленное состояние",
+    "No links": "Нет ссылок",
+    "Searching older messages…": "Поиск предыдущих сообщений…",
+    "Loading older messages…": "Загрузка предыдущих сообщений…",
+    "Couldn't load older messages — retry": "Не удалось загрузить предыдущие сообщения. Повторить",
+    "Couldn't load older messages · Retry": "Не удалось загрузить предыдущие сообщения · Повторить",
+    "This subagent was killed and can no longer be messaged.": "Этот субагент завершен и больше не принимает сообщения.",
+    "Messaging subagents isn't supported in remote conversations yet.": "В удаленных диалогах пока нельзя отправлять сообщения субагентам.",
+    "Select Resource(s)": "Выбрать ресурсы",
+    "Coordinator": "Координатор",
+    "the subagent conversation": "диалог субагента",
+    "the main conversation": "основной диалог",
+    "Continue as a New Conversation": "Продолжить в новом диалоге",
+    "Cannot continue as a new conversation during Battle Mode — end the battle first": "Чтобы продолжить в новом диалоге, сначала завершите режим состязания",
+    "Cannot continue a subagent's side question as a new conversation": "Боковой вопрос субагента нельзя продолжить в новом диалоге",
+    "Cannot continue as a new conversation while side question is running": "Дождитесь ответа на боковой вопрос, чтобы продолжить в новом диалоге",
+    "Unmute mic": "Включить микрофон",
+    "Mute mic": "Выключить микрофон",
+    "Back to chat": "Вернуться в чат",
+    "Event type": "Тип события",
+    "Choose…": "Выбрать…",
+    "Back to all agents": "Вернуться ко всем агентам",
+    "Focus this tile": "Развернуть эту панель",
+    "Connecting to the live preview…": "Подключение к предпросмотру…",
+    "· waiting for the pointer": "· ожидание указателя",
+    "Hidden by the preview policy.": "Скрыто политикой предпросмотра.",
+    "Switch To": "Переключиться на",
+    "Resolve conflicts first": "Сначала разрешите конфликты",
+    "No changes to amend": "Нет изменений для правки коммита",
+    "No commit to amend": "Нет коммита для правки",
+    "Applies to /btw and messages sent after this turn": "Модель применяется к /btw и следующим сообщениям",
+    "Applies to messages sent after this turn": "Модель применяется к следующим сообщениям",
+    "Leaving Soon": "Скоро отключат",
+    "For your hardest, long-horizon tasks": "Для самых сложных и длительных задач",
+    "For your hardest, long-horizon tasks.": "Для самых сложных и длительных задач.",
+    "For most deep reasoning and complex problems": "Для самых сложных задач, требующих глубоких рассуждений",
+    "For most deep reasoning and complex problems.": "Для самых сложных задач, требующих глубоких рассуждений.",
+    "Load older messages": "Загрузить предыдущие сообщения",
+    "No more older messages": "Более ранних сообщений нет",
+    "Couldn't load older messages, retry": "Не удалось загрузить предыдущие сообщения. Повторить",
+    "Couldn't load older messages. Try again.": "Не удалось загрузить предыдущие сообщения. Повторите попытку.",
+    "Loading newer messages": "Загрузка более новых сообщений",
+    "Loading messages": "Загрузка сообщений",
+    "Waiting for your input": "Ожидает вашего ответа",
+    "Not configured": "Не настроено",
+    "Enlarged media": "Увеличенный просмотр медиа",
+    "Selected element preview": "Предпросмотр выбранного элемента",
+    "Artifact image": "Изображение артефакта",
+    "image for comment": "изображение к комментарию",
+    "image for artifact level comment": "изображение к комментарию об артефакте",
+    "Selected region": "Выделенная область",
+    "Browser screenshot": "Снимок экрана браузера",
+    "Mermaid diagram": "Диаграмма Mermaid",
+    "Mention suggestions": "Варианты упоминаний",
+    "Loading Remote Control QR code…": "Загрузка QR-кода удаленного управления…",
+    "Network Secret": "Сетевой секрет",
+    "Environment Variable": "Переменная окружения",
+    "Code in the environment can read this value directly. Use Network Secrets for API keys instead.": "Код в окружении может прочитать это значение напрямую. Для ключей API используйте сетевые секреты.",
+    "Paste a single KEY=VALUE line or fill fields below": "Вставьте одну строку КЛЮЧ=ЗНАЧЕНИЕ или заполните поля ниже",
+    "Paste .env": "Вставить .env",
+    "Paste .env entries": "Вставить строки из .env",
+    "Parse .env": "Разобрать .env",
+    "New value": "Новое значение",
+    "Enter value (hidden after saving; multiline supported)": "Введите значение. После сохранения оно будет скрыто. Можно ввести несколько строк.",
+    "Auth format": "Формат авторизации",
+    "Global (all projects)": "Общий для всех проектов",
+    "Replace Variable": "Заменить переменную",
+    "Replace Secret": "Заменить секрет",
+    "Save Variable": "Сохранить переменную",
+    "Save Secret": "Сохранить секрет",
+    "Enter value": "Введите значение",
+    "Environment variables": "Переменные окружения",
+    "Network secrets": "Сетевые секреты",
+    "+ Add variable": "+ Добавить переменную",
+    "+ Add secret": "+ Добавить секрет",
+    "Environment error": "Ошибка окружения",
+    "Delete Environment Variable": "Удалить переменную окружения",
+    "Delete Network Secret": "Удалить сетевой секрет",
+    "Deleted environment variables cannot be recovered.": "Удаленные переменные окружения восстановить нельзя.",
+    "Deleted secrets cannot be recovered.": "Удаленные секреты восстановить нельзя.",
+    "Configure global network secrets and environment variables for your remote environments.": "Настройте общие сетевые секреты и переменные для удаленных окружений.",
+    "Configure global network secrets for your remote environments.": "Настройте общие сетевые секреты для удаленных окружений.",
+    "Org required": "Требуется организация",
+    "Org recommended": "Рекомендуется организация",
+    "Search settings": "Поиск по настройкам",
+    "No settings match “": "Нет настроек по запросу «",
+    "Settings search results": "Результаты поиска по настройкам",
+    "Add reaction": "Добавить реакцию",
+    "Hide link previews": "Скрыть предпросмотр ссылок",
+    "1 reply": "1 ответ",
+    "Reply in Thread": "Ответить в ветке",
+    "Reply in thread": "Ответить в ветке",
+    "Sent as a quiet FYI (delivered on next turn without waking agent)": "Отправлено для сведения. Агент увидит сообщение на следующем шаге.",
+    "FYI": "К сведению",
+    "Search messages in this chat": "Поиск сообщений в этом чате",
+    "Search messages…": "Поиск по сообщениям…",
+    "Hide matching messages list": "Скрыть список найденных сообщений",
+    "Previous (older) match (Shift+Enter)": "Предыдущее совпадение (Shift+Enter)",
+    "Next (newer) match (Enter)": "Следующее совпадение (Enter)",
+    "Close search": "Закрыть поиск",
+    "Close search (Esc)": "Закрыть поиск (Esc)",
+    "loaded": "загружено",
+    "message": "сообщение",
+    "messages": "сообщений",
+    "— older history available": "· есть более ранние сообщения",
+    "Load older": "Загрузить предыдущие",
+    "Searching messages…": "Поиск сообщений…",
+    "No matches on this page.": "На этой странице совпадений нет.",
+    "Thread reply": "Ответ в ветке",
+    "In thread": "В ветке",
+    "Loading more results…": "Загрузка следующих результатов…",
+    "Load more results": "Загрузить еще результаты",
+    "No messages matching “": "Нет сообщений по запросу «",
+    "in loaded messages.": "среди загруженных сообщений.",
+    "Alert": "Внимание",
+    "Rocket": "Ракета",
+    "Bug": "Ошибка",
+    "Idea": "Идея",
+    "Bolt": "Молния",
+    "Package": "Пакет",
+    "Organization prepaid wallet is empty": "На балансе организации нет средств",
+    "Your organization has run out of Antigravity funds. Prompt generation is paused until your administrator adds funds.": "На балансе организации в Antigravity закончились средства. Генерация приостановлена, пока администратор не пополнит баланс.",
+    "Add env secret": "Добавить секрет окружения",
+    "Add secret": "Добавить секрет",
+    "Couldn't load plugin configuration.": "Не удалось загрузить настройки плагина.",
+    "Configuration saved.": "Настройки сохранены.",
+    "Add your API key or configuration to use this plugin.": "Для работы плагина добавьте ключ API или укажите настройки.",
+    "Saved securely. Secret values are hidden after saving.": "Сохранено в защищенном хранилище. Значения секретов после сохранения скрыты.",
+    "Resume it to see its git changes.": "Возобновите работу, чтобы увидеть изменения в Git.",
+    "Hide from Sidebar": "Скрыть с боковой панели",
+    "Not available on your plan": "Недоступно на вашем тарифе",
+    ", not available, opens in your browser": ", недоступно, открывается в браузере",
+    "(opens in your browser)": "(откроется в браузере)",
+    "Full screen": "На весь экран",
+    "Approve & proceed": "Одобрить и продолжить",
+    "View plan": "Посмотреть план",
+    "Link": "Ссылка",
+    "Pick →": "Выбрать →",
+    "Inspect": "Проверить",
+    "Review details": "Посмотреть детали",
+    "Parent thread": "Основная ветка",
+    "Approve & run": "Одобрить и запустить",
+    "Respond": "Ответить",
+    "Looks good": "Все в порядке",
+    "Mark done": "Отметить выполненным",
+    "Open linked conversation": "Открыть связанный диалог",
+    "Reply, or approve with changes…": "Ответить или одобрить с изменениями…",
+    "Steer while it works…": "Уточнить задачу по ходу работы…",
+    "Ask for a follow-up…": "Попросить продолжить…",
+    "Pick this back up…": "Вернуться к задаче…",
+    "Filter feed": "Фильтровать ленту",
+    "You're all caught up": "Все просмотрено",
+    "Nothing in this view": "Здесь пока пусто",
+    "Nothing needs your attention right now. New deliverables, docs, and agent updates will appear here.": "Сейчас все задачи в порядке. Здесь появятся новые результаты, документы и сообщения агентов.",
+    "Everything here is handled. Switch back to All to see the rest of your stream.": "Здесь все обработано. Переключитесь на «Все», чтобы увидеть остальные события.",
+    "cleared": "скрытых",
+    "Needs you": "Нужен ваш ответ",
+    "Open parent": "Открыть основной диалог",
+    "Collapse panel": "Свернуть панель",
+    "Expand panel": "Развернуть панель",
+    "Expand full view": "Открыть на весь экран",
+    "Close details": "Закрыть детали",
+    "Google Doc": "Документ Google",
+    "Deliverable": "Результат",
+    "Open doc": "Открыть документ",
+    "Run error": "Ошибка запуска",
+    "Runs in a cloud environment": "Выполняется в облаке",
+    "Runs on this machine": "Выполняется на этом компьютере",
+    "Subagent worker": "Субагент",
+    "Worker": "Исполнитель",
+    "spawned from": "запущен из",
+    "Open parent conversation": "Открыть основной диалог",
+    "Comment on plan": "Прокомментировать план",
+    "Reset (": "Сбросить (",
+    "cleared)": "скрыто)",
+    "Resize details panel": "Изменить размер панели подробностей",
+    "New Personal Agent": "Новый личный агент",
+    "New Team Agent": "Новый командный агент",
+    "Non-admin": "Без прав администратора",
+    "Search by name or identity…": "Поиск по имени или идентификатору…",
+    "Filter agents…": "Фильтровать агентов…",
+    "Hide non-admin (": "Скрыть агентов без прав администратора (",
+    "hidden)": "скрыто)",
+    "Agents Options": "Настройки агентов",
+    "Feeds": "Ленты",
+    "Unread message": "Непрочитанное сообщение",
+    "Attached": "Прикреплено",
+    "Conversation input": "Поле ввода диалога",
+    "Fork in Current Folder": "Ответвить диалог в текущей папке",
+    "Fork in New Git Worktree": "Ответвить диалог в новой рабочей копии Git",
+    "Creates a git worktree of this repository, with a working copy of its own.": "Создает отдельную рабочую копию этого репозитория через Git worktree.",
+    "Arize API Key": "Ключ API Arize",
+    "API key for Arize AX": "Ключ API для Arize AX",
+    "Environment URL": "URL окружения",
+    "Your Dynatrace environment URL": "URL вашего окружения Dynatrace",
+    "Platform Token": "Токен платформы",
+    "Dynatrace API token": "Токен API Dynatrace",
+    "Meshy API Key": "Ключ API Meshy",
+    "API key for Meshy 3D generation": "Ключ API для создания 3D-моделей в Meshy",
+    "Unable to load preview media.": "Не удалось загрузить предпросмотр.",
+    "Audio file size exceeds 20MB limit": "Аудиофайл превышает лимит в 20 МБ",
+    "Failed to process image": "Не удалось обработать изображение",
+    "Group chat · Thread": "Групповой чат · Ветка",
+    "Latest screenshot": "Последний снимок экрана",
+    "Ready for your review and sign-off.": "Готово к проверке и утверждению.",
+    "Document created and ready to review.": "Документ создан и готов к проверке.",
+    "Published site ready to view.": "Опубликованный сайт доступен для просмотра.",
+    "Deliverable ready to review.": "Результат готов к проверке.",
+    "Scheduled run is waiting for your input.": "Запуск по расписанию ждет вашего ответа.",
+    "Scheduled automation is running now.": "Сейчас выполняется автоматизация по расписанию.",
+    "Scheduled automation": "Автоматизация по расписанию",
+    "Cloud automation credentials expired — re-authorize to resume scheduled runs.": "Срок действия учетных данных облачной автоматизации истек. Войдите повторно, чтобы возобновить запуски по расписанию.",
+    "Cloud automation credentials expire soon — renew to keep runs going.": "Срок действия учетных данных облачной автоматизации скоро истечет. Обновите их, чтобы запуски продолжались.",
+    "Scheduled run": "Запуск по расписанию",
+    "Creating git worktree for the forked conversation...": "Создание рабочей копии Git для ответвления диалога…",
+    "Strong": "Повышенная",
+    "This model is leaving soon.": "Эта модель скоро станет недоступна.",
+    "You are subscribed to the best Google AI plan.": "У вас самый высокий тариф Google AI.",
+    "Settings for conversations outside of projects.": "Настройки диалогов вне проектов.",
+    "Remove your reaction": "Убрать свою реакцию",
+    "Copied thread link": "Ссылка на ветку скопирована",
+    "Thread link copied": "Ссылка на ветку скопирована",
+    "Copy thread link": "Скопировать ссылку на ветку",
+    "Quoted message": "Цитируемое сообщение",
+    "Sign-in is currently unavailable.": "Вход в аккаунт сейчас недоступен.",
+    "Add & apply": "Добавить и применить",
+    "Enable & apply": "Включить и применить",
+    "Edit in chat": "Изменить в чате",
+    "Set up remote automation in chat": "Настроить удаленную автоматизацию в чате",
+    "Set up or change a remote automation in chat": "Настройка удаленной автоматизации в чате",
+    "Describe what should run and when — the agent will ask any follow-up questions and configure the schedule for you.": "Опишите, что и когда запускать. Агент задаст уточняющие вопросы и настроит расписание.",
+    "Set up in chat": "Настроить в чате",
+    "Couldn't load link title": "Не удалось загрузить заголовок ссылки",
+    "You don't have access to this link, so its title couldn't be added.": "Нет доступа к ссылке. Заголовок не добавлен.",
+    "Timed out fetching the link's title.": "Истекло время ожидания заголовка ссылки.",
+    "Couldn't fetch the link's title.": "Не удалось получить заголовок ссылки.",
+    "Confirm sensitive action": "Подтвердите действие",
+    "(Default)": "(по умолчанию)",
+    "Go to slide": "Перейти к слайду",
+    "This page is taking longer than expected to load, or it may be blocking embedded views (via X-Frame-Options or CSP). We'll keep waiting, or you can open it directly in a new tab.": "Страница загружается дольше обычного. Возможно, она запрещает встраивание через X-Frame-Options или CSP. Можно подождать или открыть ее в новой вкладке.",
+    "Open Desktop Hub window required": "Требуется открытое окно Antigravity",
+    "Open a Desktop Hub window on your host machine to stream and control built-in browser tabs.": "Откройте Antigravity на компьютере, чтобы просматривать и управлять вкладками встроенного браузера.",
+    "Streamed browser viewport": "Трансляция встроенного браузера",
+    "Use a Gemini Enterprise license purchased on your own Google Cloud project.": "Используйте лицензию Gemini Enterprise, приобретенную для вашего проекта Google Cloud.",
+    "Pay only for the tokens you use, billed through Gemini platform API.": "Оплачивайте использованные токены через Gemini API.",
+    "Your plans": "Ваши тарифы",
+    "Available plans": "Доступные тарифы",
+    "No plan found for this account. Antigravity may not be set up or available for your organization yet.": "У этого аккаунта нет тарифа. Возможно, Antigravity еще не настроен или недоступен в вашей организации.",
+    "Request access": "Запросить доступ",
+    "Get access through my organization": "Запросить доступ через организацию",
+    "I have a Gemini Enterprise plan or a Google Cloud project": "У меня есть тариф Gemini Enterprise или проект Google Cloud",
+    "Free tier conversations may be used to improve Google products and AI models, and may be reviewed by people. Avoid sharing confidential information.": "Диалоги на бесплатном тарифе могут использоваться для улучшения продуктов и моделей Google. Их могут просматривать специалисты. Избегайте передачи конфиденциальной информации.",
+    "Other plan options": "Другие тарифы",
+    "Select plan": "Выбрать тариф",
+    "Data": "Данные",
+    "App permissions were reset. Every app asks again.": "Разрешения приложений сброшены. Приложения запросят их снова.",
+    "No saved app permissions.": "Сохраненных разрешений приложений пока нет.",
+    "Project:": "Проект:",
+    "Relaunching...": "Перезапуск…",
+    "Guided model selection": "Рекомендованные настройки модели",
+    "Use each model's recommended thinking level. Turn off to choose thinking levels manually.": "Использовать рекомендованную глубину рассуждений для каждой модели. Отключите, чтобы задавать ее вручную.",
+    ". Press keys to bind, Enter to save, Escape to cancel.": ". Нажмите сочетание клавиш. Enter сохранит его, Esc отменит запись.",
+    "Dictation": "Диктовка",
+    "Delete Workspace": "Удалить рабочее пространство",
+    "A workspace with this name already exists.": "Рабочее пространство с таким именем уже существует.",
+    "This workspace isn't available here right now.": "Сейчас это рабочее пространство здесь недоступно.",
+    "This project isn't available here right now.": "Сейчас этот проект здесь недоступен.",
+    "Failed to delete workspace:": "Не удалось удалить рабочее пространство:",
+    "Failed to delete project:": "Не удалось удалить проект:",
+    "(experimental)": "(экспериментально)",
+    "thumbs up": "Нравится",
+    "eyes": "Слежу",
+    "heart": "Сердце",
+    "thumbs down": "Не нравится",
+    "party popper": "Праздник",
+    "rocket": "Ракета",
+    "thinking face": "Думаю",
+    "check mark": "Готово",
+    "folded hands": "Спасибо",
+    "Retry loading": "Повторить загрузку",
+    "· Retry": "· Повторить",
+    "Attachment removed": "Вложение удалено",
+    "Downloading": "Загрузка",
+    "Retry downloading": "Повторить скачивание",
+    "(click to retry)": "(нажмите, чтобы повторить)",
+    "Download failed · Retry": "Не удалось скачать · Повторить",
+    "Copy text": "Копировать текст",
+    "Copy message link": "Копировать ссылку на сообщение",
+    "Quote in reply": "Цитировать в ответе",
+    "Sending…": "Отправляется…",
+    "Waiting for agent": "Ожидание агента",
+    "Loading models…": "Загрузка моделей…",
+    "Latest status": "Последний статус",
+    "(opens in preview pane)": "(откроется в панели предпросмотра)",
+    "(opens in external browser)": "(откроется во внешнем браузере)",
+    "(opens in a new tab)": "(откроется в новой вкладке)",
+    "Fold linked items": "Свернуть связанные элементы",
+    "Participants:": "Участники:",
+    "Possible matches in open threads · click to jump directly": "Возможные совпадения в открытых ветках · нажмите для перехода",
+    "Dismiss matching open threads": "Скрыть совпадения в открытых ветках",
+    "People": "Участники",
+    "Dismiss routing error": "Скрыть ошибку маршрутизации",
+    "Create new now": "Создать новую ветку",
+    "Existing thread match": "Совпадение с открытой веткой",
+    "Existing thread found": "Найдена открытая ветка",
+    "Route to this thread": "Направить сообщение в эту ветку",
+    "Create new instead": "Создать новую ветку",
+    "Choose matching thread": "Выбрать подходящую ветку",
+    "Multiple matching threads": "Найдено несколько подходящих веток",
+    "Route here": "Направить сюда",
+    "Create new thread instead": "Создать новую ветку",
+    "Failed to start thread.": "Не удалось создать ветку.",
+    "Failed to check open threads.": "Не удалось проверить открытые ветки.",
+    "Failed to route message to thread.": "Не удалось направить сообщение в ветку.",
+    "Untitled thread": "Ветка без названия",
+    "Remove bookmark": "Удалить закладку",
+    "Bookmark thread": "Добавить ветку в закладки",
+    "Start a new thread…": "Начать новую ветку…",
+    "Granted": "Разрешено",
+    "Waiting…": "Ожидание…",
+    "Needs relaunch": "Требуется перезапуск",
+    "Relaunch": "Перезапустить",
+    "Computer access ready": "Доступ к компьютеру готов",
+    "Computer access required": "Требуется доступ к компьютеру",
+    "Enter [user@]host[:port], or pick a host from your SSH config. Then create the project in its window.": "Введите [пользователь@]хост[:порт] или выберите узел из настроек SSH. Затем создайте проект в его окне.",
+    "Trust folders in this project?": "Доверять папкам в этом проекте?",
+    "Organization prepaid AI credits are empty": "У организации закончились предоплаченные ИИ-кредиты",
+    "Your organization is out of prepaid credits. Add credits or ask your admin to continue.": "У вашей организации закончились предоплаченные кредиты. Пополните баланс или обратитесь к администратору.",
+    "Pay-as-you-go usage is not enabled": "Оплата по факту использования отключена",
+    "Pay-as-you-go usage is not enabled for your organization. Turn on pay-as-you-go billing or ask your admin to continue.": "Для вашей организации отключена оплата по факту использования. Включите ее или обратитесь к администратору.",
+    "Get more access": "Получить дополнительный доступ",
+    "Please verify your account to continue using Antigravity.": "Подтвердите аккаунт, чтобы продолжить работу с Antigravity.",
+    "5-hour usage limit reached": "Достигнут лимит на 5 часов",
+    "In 1 hour": "Через час",
+    "In 3 hours": "Через 3 часа",
+    "Tomorrow": "Завтра",
+    "Next week": "На следующей неделе",
+    "Failed to select workspace:": "Не удалось выбрать рабочее пространство:",
+    "A few things to know.": "Что стоит знать.",
+    "Best of N is not supported on Remote Control conversations.": "Режим Best of N недоступен в диалогах с удаленным управлением.",
+    "Edit comment:": "Редактировать комментарий:",
+    "Computer steps": "Действия на компьютере",
+    "Computer Use": "Управление компьютером",
+    ". Summarizing call": ". Подготовка итогов звонка",
+    "Forked conversation ready": "Ветка диалога готова",
+    "Unverified": "Не подтверждено",
+    "Text": "Текст",
+    "Confirmation": "Подтверждение",
+    "Verifying action…": "Проверка действия…",
+    "I’ll enter it": "Введу вручную",
+    "Available in new conversations": "Доступно в новых диалогах",
+    "Couldn't load plugin configuration:": "Не удалось загрузить настройки плагина:",
+    "Open plugin page": "Открыть страницу плагина",
+    "Your connection expired. Enter your server hostname to reconnect.": "Срок подключения истек. Введите имя сервера, чтобы подключиться снова.",
+    "Your connection expired. Enter your server URL to reconnect.": "Срок подключения истек. Введите адрес сервера, чтобы подключиться снова.",
+    "Enter your server hostname to connect an account.": "Введите имя сервера, чтобы подключить аккаунт.",
+    "Enter your server URL to connect an account.": "Введите адрес сервера, чтобы подключить аккаунт.",
+    "Fix with Agent:": "Исправить с помощью агента:",
+    "Account this MCP server uses:": "Аккаунт, используемый сервером MCP:",
+    "Account Error:": "Ошибка аккаунта:",
+    "Clicking element in Browser": "Нажатие элемента в браузере",
+    "Clicked element in Browser": "Элемент в браузере нажат",
+    "Checkpoint (Intent Only)": "Контрольная точка (только намерение)",
+    "Unpin Workspace": "Открепить рабочее пространство",
+    "Unpin Project": "Открепить проект",
+    "Conversation snoozed": "Диалог отложен",
+    "Mentioned": "Упоминания",
+    "(Disabled)": "(отключено)",
+    "Unread mention": "Непрочитанное упоминание",
+    "No workspaces found. Switch locations to continue.": "Рабочие пространства не найдены. Выберите другое окружение.",
+    "No projects found. Switch locations to continue.": "Проекты не найдены. Выберите другое окружение.",
+    "Agent permissions preset:": "Режим разрешений агента:",
+    "Agent permissions preset selector, current:": "Выбор режима разрешений агента. Текущий режим:",
+    "Recording...": "Запись…",
+    "Processing...": "Обработка…",
+    "Environment:": "Окружение:",
+    "Use enterprise SSO": "Использовать корпоративный единый вход",
+    "Workforce Identity Federation URL": "URL федерации удостоверений",
+    "may have looser code review. Review its contents before adding the bundle.": "может проходить менее строгую проверку кода. Проверьте его содержимое перед добавлением набора.",
+    "may have looser code review. Review their contents before adding the bundle.": "могут проходить менее строгую проверку кода. Проверьте их содержимое перед добавлением набора.",
+    "Filter skills and rules:": "Фильтр навыков и правил:",
+    "Authentication": "Аутентификация",
+    "Sign in with OAuth": "Войти через OAuth",
+    "· Connected": "· Подключено",
+    "· Expired": "· Срок истек",
+    "· Not signed in": "· Требуется вход",
+    "Your MCP servers": "Ваши серверы MCP",
+    "Add a remote MCP server by URL to use its tools in your agents.": "Добавьте удаленный сервер MCP по URL, чтобы использовать его инструменты в задачах агентов.",
+    "full screen": "полный экран",
+    "Deleted conversation": "Диалог удален",
+    "Go to turn": "Перейти к сообщению",
+    "Open Subagent:": "Открыть субагента:",
+    "The conversation this was forked from is no longer available.": "Исходный диалог для этой ветки больше недоступен.",
+    "Close split view": "Закрыть разделенный вид",
+    "Choose which agents to show in your sidebar.": "Выберите агентов для отображения в боковой панели.",
+    "Close new agents popover": "Закрыть список новых агентов",
+    "Member": "Участник",
+    "Hide all": "Скрыть все",
+    "Snoozed": "Отложено",
+    "Failed to delete workspace": "Не удалось удалить рабочее пространство",
+    "Failed to delete project": "Не удалось удалить проект",
+    "Snooze": "Отложить",
+    "Wake now": "Возобновить сейчас",
+    "Edit side question title:": "Изменить заголовок бокового вопроса:",
+    "— restore split view": "· восстановить разделенный вид",
+    "Keep:": "Оставить:",
+    "(unavailable)": "(недоступно)",
+    "Starting…": "Запуск…",
+    "An automation with this name already exists on this computer. Run it remotely, or go back and rename it.": "Автоматизация с таким именем уже есть на этом компьютере. Запустите ее удаленно или измените имя.",
+    "No automations yet": "Автоматизаций пока нет",
+    "Window hidden for privacy": "Окно скрыто для защиты данных",
+    "Screen is locked": "Экран заблокирован",
+    "Computer is working": "Выполняются действия на компьютере",
+    "Live preview unavailable": "Прямой просмотр недоступен",
+    "Starting computer view…": "Запуск просмотра компьютера…",
+    "No active computer session": "Нет активного сеанса на компьютере",
+    "Computer windows": "Окна на компьютере",
+    "color picker": "Выбор цвета",
+    "Agent emotes": "Анимация аватаров агентов",
+    "Play hover and status emotes on agent avatars": "Показывать анимацию статуса и при наведении на аватар агента",
+    "Publish": "Опубликовать",
+    "Published": "Опубликовано"
+  },
+  "templates": [
+    {
+      "source": "Quoted \"@self\" on \"${value}\" compares against the literal string \"@self\"; use unquoted self (e.g. ${value} == self or self in ${value}), is_self(${value}), or matches_principal(${value}, \"@self\")",
+      "translation": "В условии для «${0}» запись «@self» в кавычках сравнивает поле с текстом «@self». Укажите self без кавычек, например ${1} == self или self in ${2}, либо is_self(${3}) или matches_principal(${4}, \"@self\")."
+    },
+    {
+      "source": "Range or zero comparison on \"${value}\" cannot extract an exact index key; use \"==\" or \"in [...]\" with a positive value, or add a positive \"&&\" anchor on ${value}",
+      "translation": "Сравнение с диапазоном или нулем для «${0}» не дает точного ключа индекса. Сравните с положительным значением через \"==\" или \"in [...]\" либо добавьте положительное условие через \"&&\" для ${1}."
+    },
+    {
+      "source": "Substring or regex match on \"${value}\" cannot be indexed up front; use exact \"==\", \"in [...]\", or prefix matching, or add a positive \"&&\" anchor on ${value}",
+      "translation": "Поиск подстроки или регулярного выражения в «${0}» нельзя индексировать заранее. Задайте точное совпадение через \"==\" или \"in [...]\", поиск по началу строки либо положительное условие через \"&&\" для ${1}."
+    },
+    {
+      "source": "is_watching_user(${value}) cannot be indexed up front because watching_user is bound at runtime; ${value}specify an explicit user or mdb/ group on ${value}",
+      "translation": "Условие is_watching_user(${0}) нельзя индексировать заранее, поскольку watching_user определяется при выполнении. ${1}Укажите конкретного пользователя или группу mdb/ в ${2}."
+    },
+    {
+      "source": "Expression only constrains non-indexed fields; click a Target chip below or add a positive \"&&\" match on ${value}",
+      "translation": "Условие охватывает только поля без индекса. Выберите цель ниже или добавьте положительное условие через \"&&\" для ${0}."
+    },
+    {
+      "source": "Negated condition on \"${value}\" (\"!=\" or \"!\") cannot be indexed up front; add a positive \"&&\" anchor on ${value}",
+      "translation": "Для отрицания в «${0}» (\"!=\" или \"!\") нельзя заранее выбрать ключ индекса. Добавьте к ${1} положительное условие через \"&&\"."
+    },
+    {
+      "source": "These plugins in ${value} may have looser code review. Review their contents before adding the bundle.",
+      "translation": "Проверка кода этих плагинов в ${0} может быть менее строгой. Проверьте их содержимое перед добавлением набора."
+    },
+    {
+      "source": "This plugin in ${value} may have looser code review. Review its contents before adding the bundle.",
+      "translation": "Проверка кода этого плагина в ${0} может быть менее строгой. Проверьте его содержимое перед добавлением набора."
+    },
+    {
+      "source": "All ${value} will be revoked. The plugin will ask before doing this again.",
+      "translation": "Все ${0} будут отозваны. Плагин запросит подтверждение, прежде чем сделать это снова."
+    },
+    {
+      "source": "Honors standard VS Code shortcuts without collisions (e.g. ${value}).",
+      "translation": "Использует стандартные сочетания VS Code без конфликтов (например, ${0})."
+    },
+    {
+      "source": "Agent settings and permissions for conversations outside of ${value}.",
+      "translation": "Настройки и разрешения агента для диалогов вне ${0}."
+    },
+    {
+      "source": "You're signing in on ${value}. Your sign-in stays on that machine.",
+      "translation": "Вы входите на устройстве ${0}. Данные входа остаются на этом устройстве."
+    },
+    {
+      "source": "\"${value}\" does not support standalone self matching; constrain ${value}",
+      "translation": "Для «${0}» условие self само по себе недоступно. Добавьте ограничение на ${1}."
+    },
+    {
+      "source": "Opens the New Conversation screen for this ${value}",
+      "translation": "Открывает создание нового диалога для ${0}"
+    },
+    {
+      "source": "Missing Worker RPC batch result for ${value} (id=${value})",
+      "translation": "Нет результата пакетного вызова RPC для ${0} (идентификатор ${1})"
+    },
+    {
+      "source": "Uses standalone Antigravity chords (e.g. ${value}",
+      "translation": "Использует собственные сочетания Antigravity (например, ${0}"
+    },
+    {
+      "source": "Manage ${value}, agent settings, and permissions.",
+      "translation": "Управление ${0}, настройками и разрешениями агента."
+    },
+    {
+      "source": "Cannot add folder with unparseable URI: ${value}",
+      "translation": "Не удалось добавить папку: не удалось разобрать адрес ${0}"
+    },
+    {
+      "source": "The preview did not respond on port ${value}.",
+      "translation": "Предпросмотр не ответил на порту ${0}."
+    },
+    {
+      "source": "Relaunch ${value} to finish Screen Recording.",
+      "translation": "Перезапустите ${0}, чтобы завершить настройку записи экрана (Screen Recording)."
+    },
+    {
+      "source": "Remove this conversation from its ${value}?",
+      "translation": "Убрать этот диалог из «${0}»?"
+    },
+    {
+      "source": "${value} (incompatible with current filter)",
+      "translation": "${0} (несовместимо с текущим фильтром)"
+    },
+    {
+      "source": "Retrying transcription (attempt ${value})…",
+      "translation": "Повтор распознавания (попытка ${0})…"
+    },
+    {
+      "source": "Side question (conversation ${value}): ${value}",
+      "translation": "Уточняющий вопрос (диалог ${0}): ${1}"
+    },
+    {
+      "source": "Error refreshing MCP servers: ${value}",
+      "translation": "Ошибка обновления списка серверов MCP: ${0}"
+    },
+    {
+      "source": "Failed to save configuration: ${value}",
+      "translation": "Не удалось сохранить настройки: ${0}"
+    },
+    {
+      "source": "Move this conversation to \"${value}\"?",
+      "translation": "Переместить этот диалог в «${0}»?"
+    },
+    {
+      "source": "${value} (excluded by current filter)",
+      "translation": "${0} (исключено текущим фильтром)"
+    },
+    {
+      "source": "No matching languages for \"${value}\"",
+      "translation": "Языки по запросу «${0}» не найдены"
+    },
+    {
+      "source": "Couldn't save base branch: ${value}",
+      "translation": "Не удалось сохранить базовую ветку: ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Review ${value} before installing",
+      "translation": "Проверьте ${0} перед установкой"
+    },
+    {
+      "source": "Waiting for approval to ${value}",
+      "translation": "Ожидается подтверждение: ${0}"
+    },
+    {
+      "source": "Failed to remove agent: ${value}",
+      "translation": "Не удалось удалить агента: ${0}"
+    },
+    {
+      "source": "Branch ${value} no longer exists",
+      "translation": "Ветка ${0} больше не существует"
+    },
+    {
+      "source": "Select model, current: ${value}. ${value}",
+      "translation": "Выбрать модель. Текущая модель: ${0}. ${1}"
+    },
+    {
+      "source": "Select model, current: ${value}",
+      "translation": "Выбор модели, текущая: ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Available AI credits: ${value}",
+      "translation": "Доступные кредиты ИИ: ${0}"
+    },
+    {
+      "source": "Couldn't disconnect ${value}: ${value}",
+      "translation": "Не удалось отключить ${0}: ${1}"
+    },
+    {
+      "source": "Failed to load page ${value}: ${value}",
+      "translation": "Не удалось загрузить страницу ${0}: ${1}"
+    },
+    {
+      "source": "Couldn't connect to ${value}. ${value}",
+      "translation": "Не удалось подключиться к ${0}. ${1}"
+    },
+    {
+      "source": "Plan, ${value} of ${value} steps done",
+      "translation": "В плане выполнено ${0} из ${1} шагов"
+    },
+    {
+      "source": "Manage ${value} and settings.",
+      "translation": "Управление ${0} и настройками."
+    },
+    {
+      "source": "Couldn't switch to ${value}: ${value}",
+      "translation": "Не удалось переключиться на ${0}: ${1}"
+    },
+    {
+      "source": "Delete cookies for ${value}",
+      "translation": "Удалить файлы куки для сайта ${0}"
+    },
+    {
+      "source": "Failed to create ${value}: ${value}",
+      "translation": "Не удалось создать ${0}: ${1}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "More options for ${value}",
+      "translation": "Дополнительные действия для ${0}"
+    },
+    {
+      "source": "Agent finished: ${value}",
+      "translation": "Агент завершил работу: ${0}"
+    },
+    {
+      "source": "Work locally on ${value}",
+      "translation": "Работать локально: ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "${value} (experimental)",
+      "translation": "${0} (экспериментальная функция)"
+    },
+    {
+      "source": "Open image ${value} of ${value}",
+      "translation": "Открыть изображение ${0} из ${1}"
+    },
+    {
+      "source": "${value}, showing ${value} of ${value}",
+      "translation": "${0}, показано ${1} из ${2}"
+    },
+    {
+      "source": "Showing ${value} again",
+      "translation": "Снова отображается: ${0}"
+    },
+    {
+      "source": "Wants to run: ${value}",
+      "translation": "Запрашивает запуск: ${0}"
+    },
+    {
+      "source": "Worktree from ${value}",
+      "translation": "Рабочая копия из ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Thought for ${value}s",
+      "translation": "Время рассуждений: ${0} с"
+    },
+    {
+      "source": "Searching as ${value}",
+      "translation": "Поиск от имени ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Revoke all: ${value}",
+      "translation": "Отозвать все: ${0}"
+    },
+    {
+      "source": "Remove from ${value}",
+      "translation": "Убрать из «${0}»"
+    },
+    {
+      "source": "Your plan: ${value}",
+      "translation": "Ваш тариф: ${0}"
+    },
+    {
+      "source": "Pin Entire ${value}",
+      "translation": "Закрепить всю группу ${0}"
+    },
+    {
+      "source": "Add bundle ${value}",
+      "translation": "Добавить набор ${0}"
+    },
+    {
+      "source": "${value} requires ${value}.",
+      "translation": "Для ${0} требуется ${1}."
+    },
+    {
+      "source": "Open ${value} link?",
+      "translation": "Открыть ссылку ${0}?"
+    },
+    {
+      "source": "Worked for ${value}",
+      "translation": "Время работы ${0}"
+    },
+    {
+      "source": "Resolved \"${value}\"",
+      "translation": "Диалог «${0}» завершен"
+    },
+    {
+      "source": "Waiting on ${value}",
+      "translation": "Ожидает ${0}"
+    },
+    {
+      "source": "Show ${value} More",
+      "translation": "Показать еще ${0}"
+    },
+    {
+      "source": "Dismiss: ${value}",
+      "translation": "Закрыть: ${0}"
+    },
+    {
+      "source": "No ${value} found",
+      "translation": "Не найдено: ${0}"
+    },
+    {
+      "source": "Revoke: ${value}",
+      "translation": "Отозвать: ${0}"
+    },
+    {
+      "source": "Line ${value} → ${value}",
+      "translation": "Строка ${0} → ${1}"
+    },
+    {
+      "source": "Applied ${value}",
+      "translation": "Применено: ${0}"
+    },
+    {
+      "source": "Move to ${value}",
+      "translation": "Переместить в «${0}»"
+    },
+    {
+      "source": "New ${value}...",
+      "translation": "Создать ${0}..."
+    },
+    {
+      "source": "Image ${value}",
+      "translation": "Изображение ${0}"
+    },
+    {
+      "source": "Apply ${value}",
+      "translation": "Применить ${0}"
+    },
+    {
+      "source": "Move ${value}",
+      "translation": "Переместить ${0}"
+    },
+    {
+      "source": "Show ${value}",
+      "translation": "Показать ${0}"
+    },
+    {
+      "source": "${value} days",
+      "translation": "${0} дн."
+    },
+    {
+      "source": "Hid ${value}",
+      "translation": "Скрыто: ${0}"
+    },
+    {
+      "source": "In review · Code-Review ${value}",
+      "translation": "На проверке · Code-Review ${0}"
+    },
+    {
+      "source": "Approved · Code-Review +${value}",
+      "translation": "Одобрено · Code-Review +${0}"
+    },
+    {
+      "source": "Thinking (${value}s)…",
+      "translation": "Рассуждение (${0} с)…"
+    },
+    {
+      "source": "Check if there is a typo in ${value}, or open the page in your external browser.",
+      "translation": "Проверьте адрес ${0} или откройте страницу во внешнем браузере."
+    },
+    {
+      "source": "${value}’s server IP address could not be found.",
+      "translation": "Не удалось найти IP-адрес сервера ${0}."
+    },
+    {
+      "source": "${value} refused to connect.",
+      "translation": "Сервер ${0} отклонил подключение."
+    },
+    {
+      "source": "${value} took too long to respond.",
+      "translation": "Сервер ${0} слишком долго не отвечал."
+    },
+    {
+      "source": "${value} (disabled by admin)",
+      "translation": "${0} (отключено администратором)"
+    },
+    {
+      "source": "${value} Queues after the turn",
+      "translation": "${0} добавляет в очередь до завершения ответа"
+    },
+    {
+      "source": "${value} Sends immediately",
+      "translation": "${0} отправляет сразу"
+    },
+    {
+      "source": "${value} On empty prompt, sends next in queue",
+      "translation": "${0} отправляет следующее сообщение из очереди, если поле ввода пусто"
+    },
+    {
+      "source": "Conflict: also assigned to ${value}",
+      "translation": "Конфликт сочетаний. Это сочетание также назначено действию ${0}"
+    },
+    {
+      "source": "Exceeded the rules token budget. Full rule content (${value} tokens) was replaced with a lightweight file-path pointer in context.",
+      "translation": "Превышен лимит токенов для правил. В контексте осталась ссылка на файл вместо полного текста правила (${0} токенов)."
+    },
+    {
+      "source": "All tools in this MCP server (${value} tokens) exceeded the customization budget and were excluded from context.",
+      "translation": "Инструменты этого MCP-сервера (${0} токенов) исключены из контекста из-за превышения лимита настроек."
+    },
+    {
+      "source": "Exceeded the customization token budget (${value} tokens) and was excluded from context.",
+      "translation": "Превышен лимит настроек (${0} токенов). Этот элемент исключен из контекста."
+    },
+    {
+      "source": "Allowed in ${value}",
+      "translation": "Разрешено в ${0}"
+    },
+    {
+      "source": "A project's private resources must all belong to one owner (${value}).",
+      "translation": "У всех закрытых ресурсов проекта должен быть один владелец (${0})."
+    },
+    {
+      "source": "Settings for conversations outside of ${value}.",
+      "translation": "Настройки диалогов за пределами ${0}."
+    },
+    {
+      "source": "Started voice chat · ${value}",
+      "translation": "Голосовой чат начат · ${0}"
+    },
+    {
+      "source": "Stopped voice chat · ${value}",
+      "translation": "Голосовой чат завершен · ${0}"
+    },
+    {
+      "source": "Comment (${value})",
+      "translation": "Комментарий (${0})"
+    },
+    {
+      "source": "Open Subagent: ${value} (${value})",
+      "translation": "Открыть субагента ${0} (${1})"
+    },
+    {
+      "source": "There was an error determining the code changes that this undo action will make: ${value}",
+      "translation": "Не удалось определить, какие изменения кода затронет отмена. ${0}"
+    },
+    {
+      "source": "MCP server ${value} requires authentication: sign in to \"${value}\" in the Accounts section of plugin \"${value}\"",
+      "translation": "MCP-сервер ${0} требует входа. Войдите в «${1}» в разделе «Аккаунты» плагина «${2}»"
+    },
+    {
+      "source": "MCP server ${value} requires authentication",
+      "translation": "MCP-сервер ${0} требует входа"
+    },
+    {
+      "source": "Disconnect ${value}",
+      "translation": "Отключить ${0}"
+    },
+    {
+      "source": "Unnamed Agent ${value}",
+      "translation": "Агент без имени ${0}"
+    },
+    {
+      "source": "UI Plugin ${value}",
+      "translation": "Плагин интерфейса ${0}"
+    },
+    {
+      "source": "Automation ${value}",
+      "translation": "Автоматизация ${0}"
+    },
+    {
+      "source": "@${value} is currently unavailable",
+      "translation": "@${0} сейчас недоступен"
+    },
+    {
+      "source": "Rejected sending ${value} to command",
+      "translation": "Отправка ${0} в команду отклонена"
+    },
+    {
+      "source": "Sent ${value} to command",
+      "translation": "В команду отправлено ${0}"
+    },
+    {
+      "source": "Suggested sending ${value} to command",
+      "translation": "Предложено отправить ${0} в команду"
+    },
+    {
+      "source": "Error sending ${value} to command",
+      "translation": "Не удалось отправить ${0} в команду"
+    },
+    {
+      "source": "Sending ${value} to command",
+      "translation": "Отправляется ${0} в команду"
+    },
+    {
+      "source": "${value} customizations failed to load",
+      "translation": "Не удалось загрузить настройки (${0})"
+    },
+    {
+      "source": "This ${value} overrides your global permission settings.",
+      "translation": "Этот параметр (${0}) переопределяет общие разрешения."
+    },
+    {
+      "source": "Checked out in ${value}",
+      "translation": "Ветка уже используется в ${0}"
+    },
+    {
+      "source": "${value} models selected",
+      "translation": "Выбрано моделей: ${0}"
+    },
+    {
+      "source": "No audio from ${value}",
+      "translation": "Нет звука от ${0}"
+    },
+    {
+      "source": "Sorry, this account is ineligible to use ${value}",
+      "translation": "Этот аккаунт не может использовать ${0}"
+    },
+    {
+      "source": "Further action is required to use ${value}",
+      "translation": "Для доступа к ${0} требуется дополнительное действие"
+    },
+    {
+      "source": "No apps found for \"${value}\".",
+      "translation": "Приложения по запросу «${0}» не найдены."
+    },
+    {
+      "source": "No messages in last ${value} steps — load older",
+      "translation": "За последние ${0} шагов сообщений нет. Загрузить более ранние"
+    },
+    {
+      "source": "No messages in last ${value} steps · Load more",
+      "translation": "За последние ${0} шагов сообщений нет · Загрузить еще"
+    },
+    {
+      "source": "${value} (Archived)",
+      "translation": "${0} (в архиве)"
+    },
+    {
+      "source": "Side Question: ${value}",
+      "translation": "Боковой вопрос: ${0}"
+    },
+    {
+      "source": "Matches ${value} of ${value} event types",
+      "translation": "Совпадений: ${0} из ${1} типов событий"
+    },
+    {
+      "source": "Hidden by policy (${value}).",
+      "translation": "Скрыто политикой (${0})."
+    },
+    {
+      "source": "Failed to load instances: ${value}",
+      "translation": "Не удалось загрузить экземпляры. ${0}"
+    },
+    {
+      "source": "All changes since ${value}",
+      "translation": "Все изменения с ${0}"
+    },
+    {
+      "source": "No messages in last ${value} steps, load older",
+      "translation": "За последние ${0} шагов сообщений нет. Загрузить более ранние"
+    },
+    {
+      "source": "Enlarged media: ${value}",
+      "translation": "Увеличенный просмотр медиа «${0}»",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Artifact image ${value}",
+      "translation": "Изображение артефакта ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "User uploaded media ${value}",
+      "translation": "Медиа из вложения пользователя ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Image: ${value}",
+      "translation": "Изображение «${0}»",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Waiting for your input: ${value}",
+      "translation": "Ожидает вашего ответа. ${0}"
+    },
+    {
+      "source": "Required to ${value}: ${value}",
+      "translation": "Для действия «${0}» требуется ${1}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Back to ${value}",
+      "translation": "Вернуться к «${0}»",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Uploading ${value}",
+      "translation": "Загрузка файла «${0}»"
+    },
+    {
+      "source": "Preview ${value}",
+      "translation": "Предпросмотр «${0}»",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Retry uploading ${value}",
+      "translation": "Повторить загрузку «${0}»",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Upload failed for ${value}",
+      "translation": "Не удалось загрузить «${0}»",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Project: ${value}",
+      "translation": "Проект: ${0}"
+    },
+    {
+      "source": "Plugin: ${value}",
+      "translation": "Плагин: ${0}"
+    },
+    {
+      "source": "Replace ${value}",
+      "translation": "Заменить «${0}»",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Copied link to ${value}",
+      "translation": "Ссылка на «${0}» скопирована",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Copy link to ${value}",
+      "translation": "Скопировать ссылку на «${0}»",
+      "tooltipOnly": true
+    },
+    {
+      "source": "${value} replies",
+      "translation": "Ответов: ${0}"
+    },
+    {
+      "source": "Reply in thread to ${value}",
+      "translation": "Ответить в ветке пользователю ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Thread: ${value}",
+      "translation": "Ветка: ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Couldn't load plugin configuration: ${value}",
+      "translation": "Не удалось загрузить настройки плагина. ${0}"
+    },
+    {
+      "source": "${value} (Disabled)",
+      "translation": "${0} (отключен)",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Create plugin, ${value}",
+      "translation": "Создать плагин. ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "View ${value} full screen",
+      "translation": "Открыть «${0}» на весь экран",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Permission: ${value}",
+      "translation": "Разрешение: ${0}"
+    },
+    {
+      "source": "${value} of ${value} steps done",
+      "translation": "Шагов выполнено: ${0} из ${1}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "· +${value} more",
+      "translation": "· Еще ${0}"
+    },
+    {
+      "source": "${value} needing your input",
+      "translation": "Нужен ваш ответ: ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "${value} tab, ${value}",
+      "translation": "Вкладка «${0}». ${1}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "${value} — restore split view",
+      "translation": "${0}. Восстановить разделенный вид",
+      "tooltipOnly": true
+    },
+    {
+      "source": "${value} agent is working quietly in the background. Anything that needs your input will show up here.",
+      "translation": "Агенты в фоне: ${0}. Здесь появится все, что требует вашего ответа."
+    },
+    {
+      "source": "${value} agents are working quietly in the background. Anything that needs your input will show up here.",
+      "translation": "Агенты в фоне: ${0}. Здесь появится все, что требует вашего ответа."
+    },
+    {
+      "source": "${value} task running",
+      "translation": "Активных задач: ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "${value} tasks running",
+      "translation": "Активных задач: ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Thread ${value}",
+      "translation": "Ветка ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Topic ${value}",
+      "translation": "Тема ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Screenshot for ${value}",
+      "translation": "Снимок экрана для «${0}»",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Low contrast ratio (${value}:1). Text may be hard to read.",
+      "translation": "Низкая контрастность (${0}:1). Текст может быть трудно прочитать."
+    },
+    {
+      "source": "and ${value} other",
+      "translation": "Еще ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "and ${value} others",
+      "translation": "Еще ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "${value} person",
+      "translation": "Участников ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "${value} people",
+      "translation": "Участников ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "React with ${value}",
+      "translation": "Поставить реакцию ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Couldn't load ${value} link title",
+      "translation": "Не удалось загрузить заголовок ссылки ${0}"
+    },
+    {
+      "source": "You don't have access to this ${value} link, so its title couldn't be added.",
+      "translation": "Нет доступа к ссылке ${0}. Заголовок не добавлен."
+    },
+    {
+      "source": "Timed out fetching the ${value} link's title.",
+      "translation": "Истекло время ожидания заголовка ссылки ${0}."
+    },
+    {
+      "source": "Couldn't fetch the ${value} link's title.",
+      "translation": "Не удалось получить заголовок ссылки ${0}."
+    },
+    {
+      "source": "Edit ${value} in chat",
+      "translation": "Изменить «${0}» в чате",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Retry loading sign-in for ${value}",
+      "translation": "Повторить загрузку входа в ${0}",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Add & apply ${value}",
+      "translation": "Добавить и применить «${0}»",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Enable & apply ${value}",
+      "translation": "Включить и применить «${0}»",
+      "tooltipOnly": true
+    },
+    {
+      "source": "Voice Speed, ${value}x",
+      "translation": "Скорость речи: ${0}x",
+      "tooltipOnly": true,
+      "priority": true
+    },
+    {
+      "source": "Show ${value} in sidebar",
+      "translation": "Показать «${0}» в боковой панели",
+      "tooltipOnly": true,
+      "priority": true
+    },
+    {
+      "source": "Hide ${value} from sidebar",
+      "translation": "Скрыть «${0}» в боковой панели",
+      "tooltipOnly": true,
+      "priority": true
+    }
+  ]
+}
