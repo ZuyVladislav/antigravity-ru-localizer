@@ -1,6 +1,6 @@
 "use strict";
 
-// Local, static Russian UI localization for Google Antigravity 2.36.0.
+// Local, static Russian UI localization for Google Antigravity 2.37.0.
 // It never sends application content to a translator or any remote service.
 // The sole external tool is the open-source @electron/asar package used to
 // unpack and repack Electron's local app.asar archive.
@@ -15,11 +15,11 @@ const translateSettingsExtra = require("./scripts/settings-copy.js");
 const translateUiCount = require("./scripts/ui-counts.js");
 const { createCommandMenuLookup, createCommandMenuView } = require("./scripts/command-menu.js");
 const { translateCustomizationBudget, translateSkillDescription } = require("./scripts/customization-copy.js");
-const COMMAND_MENU = require("./dicts/command-menu-2.36.0.json");
+const COMMAND_MENU = require("./dicts/command-menu-2.37.0.json");
 const createUiTemplateTranslator = require("./scripts/interpolated-copy.js");
 const UI_TEMPLATE_COPY = require("./dicts/ui-template-copy-2.32.1.json");
 const translateUiTemplate = createUiTemplateTranslator(UI_TEMPLATE_COPY);
-const REVIEWED_UI_COPY = require("./dicts/ui-copy-2.36.0.json");
+const REVIEWED_UI_COPY = require("./dicts/ui-copy-2.37.0.json");
 const {
   createReviewedTemplateTranslator, translatePlanChipLabel, translateModelSelectorLabel,
   translateModelEffort, translateOrchestratorPlanner, translateRelativeTimestamp, translateGreeting,
@@ -30,7 +30,7 @@ const { sources: UI_FRAGMENT_SOURCES, translateUiFragment } = require("./scripts
 
 const SCRIPT_DIR = __dirname;
 const ASAR_VERSION = "4.3.2";
-const SUPPORTED_APP_VERSION = "2.36.0";
+const SUPPORTED_APP_VERSION = "2.37.0";
 const START = "/* ANTIGRAVITY_RU_LOCALIZER_START */";
 const END = "/* ANTIGRAVITY_RU_LOCALIZER_END */";
 const MENU_START = "/* ANTIGRAVITY_RU_MENU_START */";
@@ -665,7 +665,7 @@ function translateDynamicUiText(value) {
 const CATALOG_DESCRIPTIONS = [
   ...require("./dicts/marketplace-copy-2.32.1.json").flatMap(({ source, aliases = [], translation }) => [source, ...aliases].map(value => [value, translation])),
   ...require("./dicts/catalog-copy-2.32.1.json").filter(item => !item.nameSuffix).map(({ source, translation }) => [source, translation]),
-  ...require("./dicts/catalog-delta-2.36.0.json"),
+  ...require("./dicts/catalog-delta-2.37.0.json"),
   ["Interactive guide to design and create a scheduled background automation.", "Руководство по созданию фоновых задач по расписанию: ежедневные сводки, еженедельные списки дел и другие повторяющиеся задания. Также открывается командой /automation."],
   ["Manage the separately connected second Gmail account used as a reserve mailbox and for service registrations, security notices, and account recovery.", "Работа с отдельно подключенным вторым Gmail для регистраций в сервисах, уведомлений безопасности и восстановления доступа. Поиск и чтение писем, очистка, метки, архивирование, вложения и подготовка сообщений в указанном втором ящике."],
   ["How to manage and create plugins — namespaced bundles of skills, agents, rules, MCP servers and hooks", "Управление и создание плагинов — комплектов навыков, агентов, правил, серверов MCP и обработчиков, которые устанавливаются, включаются и отключаются вместе. Установка, удаление и создание плагинов; команда /plugin. Для отдельных навыков и правил используйте руководство по кастомизации."],
@@ -1013,6 +1013,12 @@ function makePreloadScript(dictionary) {
   const blockedDescendants = [...blockedSelectors, markdownRoot].join(", ");
   const markdownTableMenu = "[data-testid='markdown-table-menu']";
   const markdownScrollLabel = "[aria-label='Scrollable table']";
+  const sessionControls = [
+    "button[data-testid='session-copy-thread-link']",
+    "button[data-testid='session-reaction-details-toggle']",
+    "li[data-testid='session-reaction-overflow']",
+    "div[data-testid='session-message-quote-block'][data-quote-unloaded='true']",
+  ].join(", ");
   const historyButton = "[data-testid='load-older-messages-button']";
 
   const PERMISSION_SCOPES = ${JSON.stringify(PERMISSION_SCOPES)};
@@ -1268,10 +1274,30 @@ function makePreloadScript(dictionary) {
   const scanProtectedLabels = (root) => {
     if (!root || root.nodeType !== Node.ELEMENT_NODE || typeof root.querySelectorAll !== "function") return;
     const candidates = [root, ...root.querySelectorAll(
-      "[data-testid='user-message-document-chip'], img[alt], " + markdownTableMenu + ", " + markdownScrollLabel
+      "[data-testid='user-message-document-chip'], img[alt], " + markdownTableMenu + ", " + markdownScrollLabel + ", " + sessionControls
     )];
     for (const element of candidates) {
       if (!element || element.nodeType !== Node.ELEMENT_NODE) continue;
+      if (element.matches(sessionControls)) {
+        if (element.closest(markdownRoot + ", [contenteditable='true'], [data-ag-localization-skip], [translate='no']")) continue;
+        const id = element.getAttribute("data-testid");
+        if (id === "session-copy-thread-link") {
+          const label = element.getAttribute("aria-label");
+          if (label === "Copy thread link" || label === "Thread link copied") {
+            element.setAttribute("aria-label", reviewedUiLiterals.get(label));
+          }
+        } else {
+          const container = id === "session-message-quote-block" ? element.firstElementChild : element;
+          const node = container?.firstChild;
+          if (node?.nodeType !== Node.TEXT_NODE || node.nextSibling) continue;
+          const source = node.nodeValue;
+          const translated = id === "session-message-quote-block"
+            ? source === "Quoted message" && reviewedUiLiterals.get(source)
+            : translationFor(source, true);
+          if (translated && translated !== source) node.nodeValue = translated;
+        }
+        continue;
+      }
       if (element.matches(markdownTableMenu) || element.matches(markdownScrollLabel)) {
         const source = element.getAttribute("aria-label");
         const isTableMenu = element.tagName === "BUTTON" && element.matches(markdownTableMenu) &&
@@ -1356,6 +1382,8 @@ function makePreloadScript(dictionary) {
           else for (const added of mutation.addedNodes) refreshCommandMenu(added);
         }
         for (const added of mutation.addedNodes) schedule(added);
+      } else if (mutation.type === "characterData" && mutation.target.parentElement?.matches(sessionControls)) {
+        schedule(mutation.target.parentElement);
       } else schedule(mutation.target);
     }
   };
@@ -2248,11 +2276,11 @@ function selfTest() {
     fail("Native project context menu labels changed incorrectly.");
   }
   const menuFixture = "const menu = { items: [] };\nelectron_1.Menu.setApplicationMenu(menu);";
-  const menuVersionFixture = { items: [{ label: "Antigravity", submenu: { items: [{ label: "Version 2.36.0" }, { label: "&Version 2.36.0" }, { label: "Version PRIVATE_project" }] } }] };
+  const menuVersionFixture = { items: [{ label: "Antigravity", submenu: { items: [{ label: "Version 2.37.0" }, { label: "&Version 2.37.0" }, { label: "Version PRIVATE_project" }] } }] };
   let menuApplied = false;
   new vm.Script(patchMenu("const menu = globalThis.fixture;\nelectron_1.Menu.setApplicationMenu(menu);")).runInNewContext({ fixture: menuVersionFixture, electron_1: { Menu: { setApplicationMenu(menu) { if (menu !== menuVersionFixture) throw new Error("Unexpected native menu"); menuApplied = true; } } } });
   const versionLabels = menuVersionFixture.items[0].submenu.items.map(item => item.label);
-  if (!menuApplied || versionLabels[0] !== "Версия 2.36.0" || versionLabels[1] !== "Версия 2.36.0 (&V)" || versionLabels[2] !== "Version PRIVATE_project") fail("Native version menu localization failed or changed an unknown label.");
+  if (!menuApplied || versionLabels[0] !== "Версия 2.37.0" || versionLabels[1] !== "Версия 2.37.0 (&V)" || versionLabels[2] !== "Version PRIVATE_project") fail("Native version menu localization failed or changed an unknown label.");
   const twicePatchedMenu = patchMenu(patchMenu(menuFixture));
   if (twicePatchedMenu !== patchMenu(menuFixture)) fail("Menu patch changed on repeated application.");
   if ((twicePatchedMenu.match(/ANTIGRAVITY_RU_MENU_START/g) || []).length !== 1) {

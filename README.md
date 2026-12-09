@@ -1,4 +1,4 @@
-# Локальный русификатор Google Antigravity 2.36.0 (RU)
+# Локальный русификатор Google Antigravity 2.37.0 (RU)
 
 [![Проверки на Windows, macOS и Linux](https://github.com/ZuyVladislav/antigravity-ru-localizer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ZuyVladislav/antigravity-ru-localizer/actions/workflows/ci.yml?query=branch%3Amain)
 [![Последний выпуск](https://img.shields.io/github/v/release/ZuyVladislav/antigravity-ru-localizer?label=%D0%B2%D1%8B%D0%BF%D1%83%D1%81%D0%BA)](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/latest)
@@ -70,9 +70,9 @@ curl -fsSL https://raw.githubusercontent.com/ZuyVladislav/antigravity-ru-localiz
 
 ---
 
-## Что нового в `v2.36.0-r1`
+## Что нового в `v2.37.0-r1`
 
-Выпуск `v2.36.0-r1` рассчитан на стандартный Antigravity **2.36.0**. Добавлены дельта-словарь каталога и командного меню (`catalog-delta-2.36.0.json`, `command-menu-2.36.0.json`), обновлены статический и структурный словари (`structural-ui-2.36.0.json`, `ui-copy-2.36.0.json`) и проверки под сборку 2.36.0.
+Выпуск `v2.37.0-r1` рассчитан на стандартный Antigravity **2.37.0**. Обновлены статический и структурный словари (`structural-ui-2.37.0.json`, `ui-copy-2.37.0.json`, `catalog-delta-2.37.0.json`, `command-menu-2.37.0.json`) и проверки интерфейса под сборку 2.37.0.
 
 Меню моделей, подсказки при наведении и меню «+» проверены на отдельной копии Windows. Для подписей, которые приходят с сервера, в проверке использованы известные формулировки. Полнота перевода новых серверных уведомлений зависит от их текста.
 
