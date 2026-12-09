@@ -34,7 +34,7 @@ assert.equal(templateTranslator("An unknown new system notice"), null);
 assert.equal(templateTranslator("Your Plan: value\nPRIVATE_INPUT"), null);
 
 const golden = [
-  ["Version 2.35.2", "Версия 2.35.2"],
+  ["Version 2.36.0", "Версия 2.36.0"],
   ["Queued Messages", "Сообщения в очереди"],
   ["Sends after agent finishes working", "Отправится после завершения работы агента"],
   ["Fast", "Быстрая"],
@@ -42,6 +42,8 @@ const golden = [
   ["Argon that may offload routine steps to Hydrogen. Same Argon-level quality, fewer tokens used.", "Argon может передавать обычные шаги модели Hydrogen. Качество остается на уровне Argon, а расход токенов снижается."],
   ["No matching workspaces", "Нет подходящих рабочих пространств"],
   ["No remote projects", "Нет удаленных проектов"],
+  ["Runs on this machine", "Выполняется на этом компьютере"],
+  ["Runs in a cloud environment", "Выполняется в облаке"],
   ["Enable read_file tool for Main", "Включить инструмент «read_file» для «Main»"],
   ["Show 2 more subagents", "Показать других субагентов (2)"],
   ["Your agent’s ability to execute commands is also controlled by enterprise security policies.", "Возможность агента выполнять команды также регулируется политиками безопасности организации."],
@@ -121,14 +123,15 @@ for (const [source, expected] of [
   ["Microphone access for Demo was denied. Quit and reopen the app to be asked again.", "Доступ к микрофону для Demo запрещен. Закройте и снова откройте приложение, чтобы повторно запросить разрешение."],
 ]) assert.equal(translate(source), expected);
 
-const reviewedCopy = require("../dicts/ui-copy-2.35.2.json");
+const reviewedCopy = require("../dicts/ui-copy-2.36.0.json");
 const {
   createReviewedTemplateTranslator, translateModelSelectorLabel, translateModelEffort,
-  translateRelativeTimestamp, translateGreeting,
+  translateOrchestratorPlanner, translateRelativeTimestamp, translateGreeting,
 } = require("./reviewed-ui.js");
 const reviewedTemplate = createReviewedTemplateTranslator(reviewedCopy.templates, createTemplates);
-assert.equal(Object.keys(reviewedCopy.literals).length, 394);
-assert.equal(reviewedCopy.templates.length, 139);
+assert.equal(Object.keys(reviewedCopy.literals).length, 562);
+assert.equal(reviewedCopy.templates.length, 169);
+assert.equal(translate("Show in Sidebar (3/5)"), "Показать на боковой панели (3/5)");
 for (const [source, expected] of Object.entries(reviewedCopy.literals)) assert.equal(translate(source), expected, source);
 for (const frame of reviewedCopy.templates) {
   const values = Array.from(frame.source.matchAll(/\x24\{value\}/g), (_, index) => "C:/Example/O'Neil " + index + " $&.txt");
@@ -149,6 +152,11 @@ assert.equal(translateModelSelectorLabel("Select model, current: " + model + ". 
 assert.equal(translateModelSelectorLabel("Select model, current: " + model + ". Custom description", model, translate), null);
 assert.equal(translateModelEffort("Extra High · 1M"), "Очень высокий · 1M");
 assert.equal(translateModelEffort("Gemini 4 Neon Extra High"), null);
+assert.equal(translate("Leaving Soon"), "Скоро отключат");
+assert.equal(translate("This model is leaving soon."), "Эта модель скоро станет недоступна.");
+assert.equal(translateOrchestratorPlanner("Gemini 4 Neon Extra High"), "Gemini 4 Neon Очень высокий");
+assert.equal(translateOrchestratorPlanner("Gemini 4 Neon Medium"), "Gemini 4 Neon Средний");
+assert.equal(translateOrchestratorPlanner("Gemini 4 Neon"), null);
 assert.equal(translateRelativeTimestamp("4m ago", true), "4 мин. назад");
 assert.equal(translateRelativeTimestamp("just now", true), "только что");
 assert.equal(translateRelativeTimestamp("4m ago", false), null);

@@ -1,0 +1,34 @@
+[
+  [
+    "Open, inspect, co-edit, save, and export local .docx, .doc, .xlsx, and .pptx documents interactively via the docpane-mcp plugin",
+    "Открывает, совместно редактирует, сохраняет и экспортирует локальные файлы Word, Excel и PowerPoint через docpane-mcp."
+  ],
+  [
+    "Check whether a product can be listed in AI agent directories",
+    "Проверяет, в каких каталогах ИИ-агентов можно разместить продукт, и подсказывает, как подать заявку."
+  ],
+  [
+    "Build, debug, or review Cloudflare Agents SDK applications using the agents package.",
+    "Помогает разрабатывать, отлаживать и проверять приложения на Cloudflare Agents SDK с пакетом agents."
+  ],
+  [
+    "Run a Why Won't AI scan of a website and report its SEO, AEO and GEO score and issues.",
+    "Проверяет, как ИИ-сервисы и поисковики видят сайт, и показывает проблемы с SEO, AEO и GEO."
+  ],
+  [
+    "Instructions for working with the Android Device Hub sidecar, which lists, starts, stops, creates and removes Android Virtual Devices (AVDs),",
+    "Руководство по Android Device Hub. Управление эмуляторами Android и просмотр подключенных через adb устройств."
+  ],
+  [
+    "Build and troubleshoot Cloudflare Basin analytics workflows with Basin Pipelines, Basin Catalog, and Basin SQL.",
+    "Помогает настроить и проверить потоки данных, каталог и SQL-запросы в Cloudflare Basin."
+  ],
+  [
+    "Cloudflare's official cf CLI (beta) for the public Cloudflare API and Workers projects.",
+    "Официальная командная строка Cloudflare в бета-версии. Помогает работать с Cloudflare API и Workers."
+  ],
+  [
+    "Check which search and AI crawlers (GPTBot, ClaudeBot, PerplexityBot, CCBot, Google-Extended and more) a website's robots.txt allows.",
+    "Проверяет, каким поисковым роботам и роботам ИИ разрешен доступ к сайту по правилам robots.txt."
+  ]
+]

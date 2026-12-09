@@ -1,6 +1,6 @@
 "use strict";
 
-// Local, static Russian UI localization for Google Antigravity 2.35.2.
+// Local, static Russian UI localization for Google Antigravity 2.36.0.
 // It never sends application content to a translator or any remote service.
 // The sole external tool is the open-source @electron/asar package used to
 // unpack and repack Electron's local app.asar archive.
@@ -14,14 +14,15 @@ const vm = require("vm");
 const translateSettingsExtra = require("./scripts/settings-copy.js");
 const translateUiCount = require("./scripts/ui-counts.js");
 const { createCommandMenuLookup, createCommandMenuView } = require("./scripts/command-menu.js");
-const COMMAND_MENU = require("./dicts/command-menu-2.35.2.json");
+const { translateCustomizationBudget, translateSkillDescription } = require("./scripts/customization-copy.js");
+const COMMAND_MENU = require("./dicts/command-menu-2.36.0.json");
 const createUiTemplateTranslator = require("./scripts/interpolated-copy.js");
 const UI_TEMPLATE_COPY = require("./dicts/ui-template-copy-2.32.1.json");
 const translateUiTemplate = createUiTemplateTranslator(UI_TEMPLATE_COPY);
-const REVIEWED_UI_COPY = require("./dicts/ui-copy-2.35.2.json");
+const REVIEWED_UI_COPY = require("./dicts/ui-copy-2.36.0.json");
 const {
   createReviewedTemplateTranslator, translatePlanChipLabel, translateModelSelectorLabel,
-  translateModelEffort, translateRelativeTimestamp, translateGreeting,
+  translateModelEffort, translateOrchestratorPlanner, translateRelativeTimestamp, translateGreeting,
 } = require("./scripts/reviewed-ui.js");
 const reviewedUiLiterals = new Map(Object.entries(REVIEWED_UI_COPY.literals).map(([source, translation]) => [normalizeUiCopy(source), translation]));
 const translateReviewedTemplate = createReviewedTemplateTranslator(REVIEWED_UI_COPY.templates, createUiTemplateTranslator);
@@ -29,13 +30,16 @@ const { sources: UI_FRAGMENT_SOURCES, translateUiFragment } = require("./scripts
 
 const SCRIPT_DIR = __dirname;
 const ASAR_VERSION = "4.3.2";
-const SUPPORTED_APP_VERSION = "2.35.2";
+const SUPPORTED_APP_VERSION = "2.36.0";
 const START = "/* ANTIGRAVITY_RU_LOCALIZER_START */";
 const END = "/* ANTIGRAVITY_RU_LOCALIZER_END */";
 const MENU_START = "/* ANTIGRAVITY_RU_MENU_START */";
 const MENU_END = "/* ANTIGRAVITY_RU_MENU_END */";
 const TRAY_START = "/* ANTIGRAVITY_RU_TRAY_START */";
 const TRAY_END = "/* ANTIGRAVITY_RU_TRAY_END */";
+const PROJECT_MENU_START = "/* ANTIGRAVITY_RU_PROJECT_MENU_START */";
+const PROJECT_MENU_END = "/* ANTIGRAVITY_RU_PROJECT_MENU_END */";
+const CONTEXT_MENU_BRIDGE = "    showContextMenu: (items) => electron_1.ipcRenderer.invoke('window:show-context-menu', items),";
 const ORIGINAL_BACKUP_NAME = "app.asar.antigravity-ru-original.bak";
 function supportedResourceDirectories(platform = process.platform, home = os.homedir()) {
   if (platform === "win32") {
@@ -350,8 +354,12 @@ function verifyInstallation() {
     const appVersion = assertSupportedAppVersion(unpacked);
     const preloadPath = path.join(unpacked, "dist", "preload.js");
     const menuPath = path.join(unpacked, "dist", "menu.js");
-    if (!fs.existsSync(preloadPath) || !fs.readFileSync(preloadPath, "utf8").includes(START)) {
+    const preload = fs.existsSync(preloadPath) ? fs.readFileSync(preloadPath, "utf8") : "";
+    if (!preload.includes(START)) {
       fail("The active app.asar does not contain the Russian preload localization marker.");
+    }
+    if (patchProjectContextMenu(preload, loadDictionary()) !== preload) {
+      fail("The active app.asar does not contain the expected Russian project context menu.");
     }
     if (!fs.existsSync(menuPath) || !fs.readFileSync(menuPath, "utf8").includes(MENU_START)) {
       fail("The active app.asar does not contain the Russian application-menu localization marker.");
@@ -479,6 +487,8 @@ function translateActivityTitle(value) {
 }
 
 function translateDynamicUiText(value) {
+  const sidebarCount = /^Show in Sidebar \((\d{1,5})\/(\d{1,5})\)$/.exec(value);
+  if (sidebarCount) return "Показать на боковой панели (" + sidebarCount[1] + "/" + sidebarCount[2] + ")";
   const duration = typeof value === "string" && /^Worked for ([0-9 dhms]+)$/.exec(value);
   if (duration) return "Время работы: " + duration[1].replace(/d/g, "д.").replace(/h/g, "ч.").replace(/m/g, "мин.").replace(/s/g, "с.");
   const extraSettingsTranslation = translateSettingsExtra(value);
@@ -655,6 +665,7 @@ function translateDynamicUiText(value) {
 const CATALOG_DESCRIPTIONS = [
   ...require("./dicts/marketplace-copy-2.32.1.json").flatMap(({ source, aliases = [], translation }) => [source, ...aliases].map(value => [value, translation])),
   ...require("./dicts/catalog-copy-2.32.1.json").filter(item => !item.nameSuffix).map(({ source, translation }) => [source, translation]),
+  ...require("./dicts/catalog-delta-2.36.0.json"),
   ["Interactive guide to design and create a scheduled background automation.", "Руководство по созданию фоновых задач по расписанию: ежедневные сводки, еженедельные списки дел и другие повторяющиеся задания. Также открывается командой /automation."],
   ["Manage the separately connected second Gmail account used as a reserve mailbox and for service registrations, security notices, and account recovery.", "Работа с отдельно подключенным вторым Gmail для регистраций в сервисах, уведомлений безопасности и восстановления доступа. Поиск и чтение писем, очистка, метки, архивирование, вложения и подготовка сообщений в указанном втором ящике."],
   ["How to manage and create plugins — namespaced bundles of skills, agents, rules, MCP servers and hooks", "Управление и создание плагинов — комплектов навыков, агентов, правил, серверов MCP и обработчиков, которые устанавливаются, включаются и отключаются вместе. Установка, удаление и создание плагинов; команда /plugin. Для отдельных навыков и правил используйте руководство по кастомизации."],
@@ -985,14 +996,23 @@ function makePreloadScript(dictionary) {
   const localCommandMenu = typeof location !== "undefined" && typeof window !== "undefined" &&
     location.protocol === "https:" && location.hostname === "127.0.0.1" && location.port &&
     window.top === window && (typeof isRemoteWindow === "undefined" || !isRemoteWindow);
-  const refreshCommandMenu = localCommandMenu
-    ? (${createCommandMenuView.toString()})((${createCommandMenuLookup.toString()})(${JSON.stringify(COMMAND_MENU)})) : null;
+  const lookupCommandMenu = localCommandMenu
+    ? (${createCommandMenuLookup.toString()})(${JSON.stringify(COMMAND_MENU)}) : null;
+  const refreshCommandMenu = lookupCommandMenu ? (${createCommandMenuView.toString()})(lookupCommandMenu) : null;
+  const translateCustomizationBudget = ${translateCustomizationBudget.toString()};
+  const translateSkillDescription = ${translateSkillDescription.toString()};
   const normalize = ${normalizeUiCopy.toString()};
   const exact = new Map(Object.entries(dictionary).map(([key, value]) => [normalize(key), value]));
   const lower = new Map(Object.entries(dictionary).map(([key, value]) => [normalize(key).toLowerCase(), value]));
   const blockedTags = new Set(["SCRIPT", "STYLE", "CODE", "PRE", "INPUT", "TEXTAREA", "SVG", "CANVAS", "SYMBOL", "PATH"]);
   const blockedClasses = ["monaco-editor", "editor-container", "terminal", "output-view", "debug-console", "code-view", "artifact-container", "suggest-widget", "chat-message", "assistant-message", "user-message", "conversation-message", "cursor-edit", "markdown", "prose"];
   const blockedSelectors = ["[contenteditable='true']", "[data-testid='user-input-step']", "[data-testid='planner-response-text']", "[data-testid='setup-script-output']", "[data-ag-localization-skip]", "[data-message-id]", "[data-turn-id]", "[data-testid*='message']", "article", "pre", "code", "textarea", "input"];
+  const markdownRoot = "[data-markdown-root]";
+  const markdownNotices = "[data-testid='toast-notification'], [data-testid='nux-card']";
+  const chatResponse = "[data-testid='agent-response'], [data-session-message-id]";
+  const blockedDescendants = [...blockedSelectors, markdownRoot].join(", ");
+  const markdownTableMenu = "[data-testid='markdown-table-menu']";
+  const markdownScrollLabel = "[aria-label='Scrollable table']";
   const historyButton = "[data-testid='load-older-messages-button']";
 
   const PERMISSION_SCOPES = ${JSON.stringify(PERMISSION_SCOPES)};
@@ -1008,6 +1028,7 @@ function makePreloadScript(dictionary) {
   const translatePlanChipLabel = ${translatePlanChipLabel.toString()};
   const translateModelSelectorLabel = ${translateModelSelectorLabel.toString()};
   const translateModelEffort = ${translateModelEffort.toString()};
+  const translateOrchestratorPlanner = ${translateOrchestratorPlanner.toString()};
   const translateRelativeTimestamp = ${translateRelativeTimestamp.toString()};
   const translateGreeting = ${translateGreeting.toString()};
   const stockImageLabels = new Set([
@@ -1092,7 +1113,7 @@ function makePreloadScript(dictionary) {
       || translateScopedUiText(raw, scoped, false) || translateUiTemplate(raw)
       || translateReviewedTemplate(raw, scoped) || translateScopedUiText(raw, scoped) || null;
   };
-  const isBlocked = (node, allowFormFieldAttributes = false) => {
+  const isBlocked = (node, allowFormFieldAttributes = false, allowMarkdownControl = false) => {
     const notificationUi = isNotificationUi(node);
     const target = node && (node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement);
     let current = target;
@@ -1101,6 +1122,9 @@ function makePreloadScript(dictionary) {
       const isTargetFormField = allowFormFieldAttributes && current === target && /^(INPUT|TEXTAREA)$/.test(current.tagName);
       if (blockedTags.has(current.tagName) && !isTargetFormField) return true;
       if (current.getAttribute("translate") === "no") return true;
+      // CustomMarkdown renders chat content as well as stock notice copy.
+      if (!allowMarkdownControl && current.matches(markdownRoot) &&
+          (!current.closest(markdownNotices) || current.closest(chatResponse))) return true;
       if (refreshCommandMenu && current.getAttribute("role") === "option" &&
           current.closest('[data-mention-menu][role="listbox"]')) {
         // Navigation categories still use the standard UI dictionary.
@@ -1151,13 +1175,23 @@ function makePreloadScript(dictionary) {
       parent.getAttribute("data-tooltip-id") && classes.includes("whitespace-nowrap") && classes.includes("cursor-default");
     const sidebarTime = parent?.tagName === "SPAN" && parent.getAttribute("data-screenshot-volatile") === "true" &&
       classes.includes("min-w-4") && classes.includes("tabular-nums") && classes.includes("text-right");
-    const groupName = parent?.previousElementSibling;
-    const modelTrigger = parent?.parentElement?.parentElement;
-    const effort = (parent?.getAttribute("data-testid") === "model-selector-effort-option" && parent.getAttribute("data-effort")) ||
-      (parent?.tagName === "SPAN" && classes.includes("opacity-70") &&
-        (groupName?.getAttribute("data-testid") === "model-selector-effort-group" ||
-          (modelTrigger?.getAttribute("data-testid") === "model-selector-trigger" && parent.parentElement?.firstElementChild === parent)));
+    const testId = parent?.getAttribute("data-testid");
+    const modelControl = parent?.parentElement?.parentElement;
+    const controlId = modelControl?.getAttribute("data-testid");
+    const secondaryModelLabel = parent?.tagName === "SPAN" && classes.includes("opacity-70");
+    const triggerDetail = secondaryModelLabel && controlId === "model-selector-trigger" &&
+      parent.parentElement.firstElementChild === parent;
+    const planner = testId === "model-selector-orchestrator-model" ||
+      (triggerDetail && modelControl.getAttribute("data-model-label")?.startsWith("Orchestrator "));
+    const effort = (["model-selector-effort-option", "orchestrator-picker-effort"].includes(testId) &&
+      parent.hasAttribute("data-effort")) || triggerDetail ||
+      (secondaryModelLabel && (controlId === "orchestrator-picker-row" ||
+        parent.previousElementSibling?.getAttribute("data-testid") === "model-selector-effort-group"));
+    const gptMedium = source.trim() === "GPT-OSS 120B (Medium)" &&
+      parent?.closest(":is([data-testid='model-selector-item'], [data-testid='model-selector-trigger'])[data-model-label='GPT-OSS 120B (Medium)']");
     const contextual = timestamp || sidebarTime ? translateRelativeTimestamp(source.trim(), Boolean(timestamp)) :
+      planner ? translateOrchestratorPlanner(source.trim()) :
+      gptMedium ? "GPT-OSS 120B (" + translateModelEffort("Medium") + ")" :
       effort ? translateModelEffort(source.trim()) :
       parent?.closest?.("[data-testid='home-greeting']") || (parent?.tagName === "P" && classes.includes("entrance-step"))
         ? translateGreeting(source.trim()) : null;
@@ -1170,7 +1204,7 @@ function makePreloadScript(dictionary) {
       let parent = node.parentElement;
       for (let depth = 0; parent && depth < 5; depth++, parent = parent.parentElement) {
         if (["BODY", "HTML"].includes(parent.tagName)) break;
-        if (typeof parent.querySelectorAll === "function" && parent.querySelectorAll(blockedSelectors.join(", ")).length) break;
+        if (typeof parent.querySelectorAll === "function" && parent.querySelectorAll(blockedDescendants).length) break;
         const text = typeof parent.textContent === "string" ? parent.textContent : "";
         if (text.length > 1800) break;
         const controls = [];
@@ -1185,7 +1219,10 @@ function makePreloadScript(dictionary) {
         return;
       }
     }
-    const translated = (isActivityTitleUi(node) && (translateActivityStatus(source.trim()) || translateActivityTitle(source.trim()))) || translationFor(source, isNotificationUi(node), isPlanHintUi(node));
+    const translated = translateCustomizationBudget(source.trim(), parent) ||
+      (lookupCommandMenu && translateSkillDescription(source.trim(), parent, lookupCommandMenu)) ||
+      (isActivityTitleUi(node) && (translateActivityStatus(source.trim()) || translateActivityTitle(source.trim()))) ||
+      translationFor(source, isNotificationUi(node), isPlanHintUi(node));
     if (!translated || translated === source) return;
     const leading = (source.match(/^\\s*/) || [""])[0];
     const trailing = (source.match(/\\s*$/) || [""])[0];
@@ -1195,6 +1232,13 @@ function makePreloadScript(dictionary) {
   const translateAttributes = (element) => {
     const isFormField = element && /^(INPUT|TEXTAREA)$/.test(element.tagName);
     if (!element || isBlocked(element, isFormField)) return;
+    if (element.getAttribute("data-testid") === "model-selector-panel") {
+      const popup = element.closest('[role="menu"]');
+      if (popup?.classList.contains("max-w-80") && popup.classList.contains("!w-max")) {
+        popup.style.minWidth = "min(16rem, calc(100vw - 16px))";
+        popup.style.maxWidth = "min(24rem, calc(100vw - 16px))";
+      }
+    }
     const activityUi = isActivityTitleUi(element);
     for (const attribute of ["placeholder", "aria-placeholder", "title", "aria-label", "data-placeholder",
       ...(element.tagName === "IMG" ? ["alt"] : []), ...(activityUi ? ["data-slot-in", "data-slot-out"] : [])]) {
@@ -1220,19 +1264,32 @@ function makePreloadScript(dictionary) {
       if (translated && translated !== source) element.setAttribute(attribute, translated);
     }
   };
-  // Only the app-generated accessible labels on attachment controls are
-  // changed inside user messages. Message text, file names and custom alt
-  // text stay untouched.
-  const scanAttachmentLabels = (root) => {
+  // Translate only stock accessibility labels for controls embedded in chat content.
+  const scanProtectedLabels = (root) => {
     if (!root || root.nodeType !== Node.ELEMENT_NODE || typeof root.querySelectorAll !== "function") return;
-    const candidates = [root, ...root.querySelectorAll("[data-testid='user-message-document-chip'], img[alt]")];
+    const candidates = [root, ...root.querySelectorAll(
+      "[data-testid='user-message-document-chip'], img[alt], " + markdownTableMenu + ", " + markdownScrollLabel
+    )];
     for (const element of candidates) {
       if (!element || element.nodeType !== Node.ELEMENT_NODE) continue;
+      if (element.matches(markdownTableMenu) || element.matches(markdownScrollLabel)) {
+        const source = element.getAttribute("aria-label");
+        const isTableMenu = element.tagName === "BUTTON" && element.matches(markdownTableMenu) &&
+          (source === "Table options" || source === "Copied to clipboard");
+        const isTableRegion = source === "Scrollable table" && element.getAttribute("role") === "region" &&
+          typeof element.className === "string" && element.className.split(/\\s+/).includes("md-table-scroll");
+        if ((isTableMenu || isTableRegion) && element.closest(markdownRoot) && !isBlocked(element, false, true)) {
+          const translated = exact.get(source);
+          if (translated && translated !== source) element.setAttribute("aria-label", translated);
+        }
+        continue;
+      }
+      if (element.tagName !== "IMG" && !element.matches("[data-testid='user-message-document-chip']")) continue;
       let parent = element, inUserMessage = false, forbidden = false;
       while (parent) {
         const classes = typeof parent.className === "string" ? parent.className : "";
         if (classes.includes("user-message") || parent.matches("[data-testid='user-message']")) inUserMessage = true;
-        if (blockedTags.has(parent.tagName) || parent.getAttribute("translate") === "no" || parent.matches("[contenteditable='true']") || parent.matches("[data-ag-localization-skip]") || parent.matches("[data-testid*='assistant-message']") || ["assistant-message", "markdown", "prose", "terminal", "editor-container"].some(name => classes.includes(name))) forbidden = true;
+        if (blockedTags.has(parent.tagName) || parent.getAttribute("translate") === "no" || parent.matches(markdownRoot) || parent.matches("[contenteditable='true']") || parent.matches("[data-ag-localization-skip]") || parent.matches("[data-testid*='assistant-message']") || ["assistant-message", "markdown", "prose", "terminal", "editor-container"].some(name => classes.includes(name))) forbidden = true;
         parent = parent.parentElement;
       }
       if (!inUserMessage || forbidden) continue;
@@ -1248,7 +1305,7 @@ function makePreloadScript(dictionary) {
   };
   const scan = (root) => {
     if (!root || !document.documentElement) return;
-    scanAttachmentLabels(root);
+    scanProtectedLabels(root);
     const owner = root.ownerDocument || document;
     const walker = owner.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
@@ -1273,7 +1330,7 @@ function makePreloadScript(dictionary) {
   const pendingRoots = new Set();
   const schedule = (root) => {
     if (!root || root.isConnected === false) return;
-    scanAttachmentLabels(root);
+    scanProtectedLabels(root);
     const isFormField = root.nodeType === Node.ELEMENT_NODE && /^(INPUT|TEXTAREA)$/.test(root.tagName);
     if (isBlocked(root, isFormField)) return;
     pendingRoots.add(root);
@@ -1312,6 +1369,50 @@ function makePreloadScript(dictionary) {
 })();
 
 ${END}`;
+}
+
+function patchProjectContextMenu(content, dictionary) {
+  const start = content.indexOf(PROJECT_MENU_START);
+  const end = content.indexOf(PROJECT_MENU_END);
+  let clean = content;
+  if (start !== -1 || end !== -1) {
+    if (start < 0 || end < start || start !== content.lastIndexOf(PROJECT_MENU_START) ||
+        end !== content.lastIndexOf(PROJECT_MENU_END)) {
+      fail("The project context-menu localization markers are inconsistent.");
+    }
+    clean = content.slice(0, start) + CONTEXT_MENU_BRIDGE + content.slice(end + PROJECT_MENU_END.length);
+  }
+  const bridge = clean.indexOf(CONTEXT_MENU_BRIDGE);
+  if (bridge < 0 || bridge !== clean.lastIndexOf(CONTEXT_MENU_BRIDGE)) {
+    fail(`Antigravity ${SUPPORTED_APP_VERSION} native context-menu bridge was not found uniquely.`);
+  }
+  const entries = [
+    ["copy", "Copy Project Name"],
+    ["settings", "Project Settings"],
+    ["reveal", "Show in File Explorer"],
+    ["reveal", "Reveal in Finder"],
+    ["reveal", "Show in File Manager"],
+    ["delete", "Delete Project"],
+  ];
+  const translations = Object.fromEntries(entries.map(([id, source]) => {
+    if (!dictionary[source]) fail(`Missing project context-menu translation: ${source}`);
+    return [`${id}:${source}`, dictionary[source]];
+  }));
+  const injection = `${PROJECT_MENU_START}
+    showContextMenu: (items) => {
+      // The native menu is rendered by Electron and is outside the DOM localizer.
+      if (Array.isArray(items) && items.some((item) => item?.id === "copy" && item.label === "Copy Project Name")) {
+        const translations = ${JSON.stringify(translations)};
+        items = items.map((item) => {
+          if (item?.type !== "normal" || typeof item.label !== "string") return item;
+          const key = item.id + ":" + item.label;
+          return Object.hasOwn(translations, key) ? { ...item, label: translations[key] } : item;
+        });
+      }
+      return electron_1.ipcRenderer.invoke('window:show-context-menu', items);
+    },
+${PROJECT_MENU_END}`;
+  return clean.slice(0, bridge) + injection + clean.slice(bridge + CONTEXT_MENU_BRIDGE.length);
 }
 
 function patchMenu(content) {
@@ -1419,6 +1520,7 @@ function install() {
     const appVersion = assertSupportedAppVersion(unpacked);
     if (!fs.existsSync(preloadPath)) fail(`Antigravity ${SUPPORTED_APP_VERSION} preload.js was not found after extraction.`);
     const installedPreload = fs.readFileSync(preloadPath, "utf8");
+    const preload = patchProjectContextMenu(removeMarkedBlock(installedPreload, START, END), dictionary);
     const alreadyLocalized = installedPreload.includes(START);
     if (!alreadyLocalized) {
       // An Antigravity update replaces app.asar. Refresh the rollback copy from
@@ -1428,7 +1530,6 @@ function install() {
       fail("The installed archive is already localized, but its original backup is missing. Reinstall Antigravity before patching it again.");
     }
     const originalHash = sha256(backupPath);
-    const preload = removeMarkedBlock(installedPreload, START, END);
     fs.writeFileSync(preloadPath, `${preload}\n${makePreloadScript(dictionary)}\n`, "utf8");
     const menuPath = path.join(unpacked, "dist", "menu.js");
     if (!fs.existsSync(menuPath)) fail(`Antigravity ${SUPPORTED_APP_VERSION} menu.js was not found after extraction.`);
@@ -1545,6 +1646,13 @@ function selfTestPreloadDom(injected) {
         for (const child of this.children || []) visit(child);
         return result;
       },
+      closest(selectors) {
+        const alternatives = selectors.split(",").map(item => item.trim());
+        for (let node = this; node; node = node.parentElement) {
+          if (alternatives.some(selector => node.matches(selector))) return node;
+        }
+        return null;
+      },
       matches(selector) {
         if (!selector.startsWith("[")) return selector === this.tagName.toLowerCase();
         const match = /^\[([\w-]+)(?:(\*?=)'([^']*)')?\]$/.exec(selector);
@@ -1619,6 +1727,23 @@ function selfTestPreloadDom(injected) {
   const unknownNotification = text("A new notification not included in the fixed local dictionary.");
   const fragmentOutsideNotification = text("menu).");
   const markdownToast = text("Changes to third-party model access");
+  const chatPlatform = text("Windows");
+  const chatFork = text("Fork");
+  const chatRevert = text("Revert");
+  const chatNestedNotice = text("Model");
+  const chatLink = element("a", { title: "Fork", "aria-label": "Scrollable table" }, [text("Windows")]);
+  const tableMenu = element("button", { "data-testid": "markdown-table-menu", "aria-label": "Table options" });
+  const tableRegion = element("div", { class: "md-table-scroll", role: "region", "aria-label": "Scrollable table" }, [
+    element("table", {}, [element("thead", {}, [element("tr", {}, [element("th", {}, [chatPlatform])])])]),
+  ]);
+  const protectedTableMenu = element("button", { "data-testid": "markdown-table-menu", "aria-label": "Table options", translate: "no" });
+  const chatMarkdown = element("div", { "data-markdown-root": "" }, [
+    tableMenu, tableRegion, protectedTableMenu, chatLink,
+    element("strong", {}, [chatFork]),
+    element("span", { role: "status" }, [chatRevert]),
+  ]);
+  const forkAction = text("Fork");
+  const windowsLabel = text("Windows");
   const description = text(CATALOG_DESCRIPTIONS[3][0] + " interactive web panels...");
   const catalogueCards = CATALOG_DESCRIPTIONS.flatMap(([source, expected]) =>
     [source, source + " More information.", source + "...", source + "…"].map(value => ({ node: text(value), expected })));
@@ -1746,6 +1871,13 @@ function selfTestPreloadDom(injected) {
   const protectedPlanChip = element("button", { "data-testid": "step-plan-chip", "aria-expanded": "true", "aria-label": "Example $1. Hide plan", translate: "no" });
   const root = element("html", {}, [element("body", {}, [
     planChip, unrelatedPlanLabel, protectedPlanChip,
+    element("div", { "data-testid": "agent-response" }, [chatMarkdown,
+      element("div", { "data-testid": "toast-notification" }, [
+        element("div", { "data-markdown-root": "" }, [chatNestedNotice]),
+      ]),
+      element("button", {}, [forkAction]),
+    ]),
+    element("span", {}, [windowsLabel]),
     element("div", { "data-testid": "run-command-step" }, [element("span", { class: "font-mono" }, [opaqueCommandWord])]),
     ...fragmentFixtures,
     attachmentFixture,
@@ -1755,7 +1887,7 @@ function selfTestPreloadDom(injected) {
     element("div", {}, [uiLabel, uiCount, quotaRefresh, ...spacedBrandLabels, spacedUiLabel, ...activityLabels.map(label => label.node), description, ...catalogueCards.map(card => card.node), unknownDescription, splitPlan[0], element("code", {}, [splitPlan[1]]), splitPlan[2], ...preservedModels, ...preservedNames]),
     input, textarea, element("div", { "data-ag-localization-skip": "" }, [protectedInput]), ...protectedContainers,
     element("div", { "data-testid": "nux-card" }, [searchNotificationTitle, element("div", { class: "markdown prose" }, [splitSearchNotification[0], searchIcons[0], splitSearchNotification[1], element("br"), splitSearchNotification[2], searchIcons[1], splitSearchNotification[3], unknownNotification, element("code", {}, [notificationCode]), element("div", { class: "assistant-message" }, [notificationPrivateText])])]),
-    element("div", { "data-testid": "toast-notification" }, [element("div", { class: "markdown prose" }, [markdownToast])]),
+    element("div", { "data-testid": "toast-notification" }, [element("div", { class: "markdown prose", "data-markdown-root": "" }, [markdownToast])]),
     fragmentOutsideNotification,
     ...auditedCopy.map(item => item.container),
     ...auditedDynamic.map(item => item.container),
@@ -1832,6 +1964,16 @@ function selfTestPreloadDom(injected) {
   assert(splitSearchNotification.map(node => node.nodeValue).join("") === "Ищите диалоги с помощью  в левом верхнем углу.Архивные диалоги доступны в боковой панели ( меню).", "split notification text translation failed");
   assert(searchIcons[0].children[0].getAttribute("d") === "search-icon" && searchIcons[1].children[0].getAttribute("d") === "filter-icon", "notification icons were modified");
   assert(markdownToast.nodeValue === "Изменения в доступе к сторонним моделям", "fixed markdown toast translation failed");
+  assert(forkAction.nodeValue === "Создать ветку" && windowsLabel.nodeValue === "Windows", "interface Fork or Windows label is wrong");
+  assert(chatPlatform.nodeValue === "Windows" && chatFork.nodeValue === "Fork" && chatRevert.nodeValue === "Revert" && chatNestedNotice.nodeValue === "Model", "stock Markdown response text was translated");
+  assert(chatLink.getAttribute("title") === "Fork" && chatLink.getAttribute("aria-label") === "Scrollable table", "Markdown link accessibility text was translated");
+  assert(tableMenu.getAttribute("aria-label") === "Параметры таблицы" && tableRegion.getAttribute("aria-label") === "Таблица с прокруткой", "stock Markdown table controls were not translated");
+  assert(protectedTableMenu.getAttribute("aria-label") === "Table options", "table control bypassed explicit opt-out");
+  chatPlatform.nodeValue = "Model";
+  tableMenu.setAttribute("aria-label", "Copied to clipboard");
+  flush();
+  assert(chatPlatform.nodeValue === "Model" && chatPlatform.writes === 1, "streamed Markdown table content was translated");
+  assert(tableMenu.getAttribute("aria-label") === "Скопировано в буфер обмена", "updated table control was not translated");
   assert(notificationCode.nodeValue === "Search Across Conversations" && notificationPrivateText.nodeValue === "Search Across Conversations", "notification context bypassed code/message protection");
   assert(fragmentOutsideNotification.nodeValue === "menu).", "notification fragment escaped its UI context");
   assert(unknownNotification.nodeValue === "A new notification not included in the fixed local dictionary.", "unknown notification was modified");
@@ -2083,12 +2225,34 @@ function selfTest() {
   for (const expected of ["Разрешить действие агента?", "Да, разрешить сейчас", "Нет (указать агенту другой вариант)", "в этом диалоге", "вне проекта"]) {
     if (!injected.includes(expected)) fail(`Permission-dialog translation is missing: ${expected}`);
   }
+  const projectMenu = patchProjectContextMenu(CONTEXT_MENU_BRIDGE, dictionary);
+  if (patchProjectContextMenu(projectMenu, dictionary) !== projectMenu) fail("Project context menu patch is not idempotent.");
+  const menuBridge = new vm.Script(`({\n${projectMenu}\n})`).runInNewContext({
+    electron_1: { ipcRenderer: { invoke(channel, items) {
+      if (channel !== "window:show-context-menu") fail("Project context menu changed IPC channels.");
+      return items;
+    } } },
+  });
+  const menuItems = [
+    { id: "copy", label: "Copy Project Name", type: "normal", accelerator: "Ctrl+C" },
+    { id: "settings", label: "Project Settings", type: "normal" },
+    { id: "reveal", label: "Show in File Explorer", type: "normal", disabled: true },
+    { id: "delete", label: "Delete Project", type: "normal" },
+    { id: "custom", label: "Delete Project", type: "normal" },
+    { type: "separator" },
+  ];
+  const menuLabels = ["Копировать имя проекта", "Настройки проекта", "Показать в Проводнике", "Удалить проект"];
+  const expectedItems = menuItems.map((item, index) => index < menuLabels.length ? { ...item, label: menuLabels[index] } : item);
+  if (JSON.stringify(menuBridge.showContextMenu(menuItems)) !== JSON.stringify(expectedItems) ||
+      menuItems[2].label !== "Show in File Explorer" || menuBridge.showContextMenu(menuItems.slice(2))[0] !== menuItems[2]) {
+    fail("Native project context menu labels changed incorrectly.");
+  }
   const menuFixture = "const menu = { items: [] };\nelectron_1.Menu.setApplicationMenu(menu);";
-  const menuVersionFixture = { items: [{ label: "Antigravity", submenu: { items: [{ label: "Version 2.35.2" }, { label: "&Version 2.35.2" }, { label: "Version PRIVATE_project" }] } }] };
+  const menuVersionFixture = { items: [{ label: "Antigravity", submenu: { items: [{ label: "Version 2.36.0" }, { label: "&Version 2.36.0" }, { label: "Version PRIVATE_project" }] } }] };
   let menuApplied = false;
   new vm.Script(patchMenu("const menu = globalThis.fixture;\nelectron_1.Menu.setApplicationMenu(menu);")).runInNewContext({ fixture: menuVersionFixture, electron_1: { Menu: { setApplicationMenu(menu) { if (menu !== menuVersionFixture) throw new Error("Unexpected native menu"); menuApplied = true; } } } });
   const versionLabels = menuVersionFixture.items[0].submenu.items.map(item => item.label);
-  if (!menuApplied || versionLabels[0] !== "Версия 2.35.2" || versionLabels[1] !== "Версия 2.35.2 (&V)" || versionLabels[2] !== "Version PRIVATE_project") fail("Native version menu localization failed or changed an unknown label.");
+  if (!menuApplied || versionLabels[0] !== "Версия 2.36.0" || versionLabels[1] !== "Версия 2.36.0 (&V)" || versionLabels[2] !== "Version PRIVATE_project") fail("Native version menu localization failed or changed an unknown label.");
   const twicePatchedMenu = patchMenu(patchMenu(menuFixture));
   if (twicePatchedMenu !== patchMenu(menuFixture)) fail("Menu patch changed on repeated application.");
   if ((twicePatchedMenu.match(/ANTIGRAVITY_RU_MENU_START/g) || []).length !== 1) {
@@ -2152,9 +2316,9 @@ function explainAuditedUiCopy(value) {
     ["catalog", translateCatalogDescription(normalized)],
     ["dynamic", translateDynamicUiText(raw)],
     ["dictionary", auditedUiDictionary.get(normalized) || auditedUiLowercase.get(normalized.toLowerCase())],
-    ["scoped", translateScopedUiText(raw, true, false)],
     ["template", translateUiTemplate(raw)],
     ["reviewed-template", translateReviewedTemplate(raw, true)],
+    ["scoped", translateScopedUiText(raw, true, false)],
     ["generic-prefix", translateScopedUiText(raw)],
   ]) if (translation) return { kind, translation };
   return { kind: "missing", translation: null };

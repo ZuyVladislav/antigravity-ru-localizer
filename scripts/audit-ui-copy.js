@@ -9,7 +9,7 @@ const zlib = require("zlib");
 const { translateAuditedUiCopy } = require("../localize-antigravity-ru.js");
 const ROOT = path.resolve(__dirname, "..");
 const baseline = JSON.parse(fs.readFileSync(path.join(ROOT, "dicts", "ui-copy-fixtures.json"), "utf8"));
-const versionReview = require("../dicts/structural-ui-2.35.2.json");
+const versionReview = require("../dicts/structural-ui-2.36.0.json");
 const normalize = value => value.replace(/\s+/g, " ").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').trim();
 const sha256 = value => crypto.createHash("sha256").update(value).digest("hex");
 

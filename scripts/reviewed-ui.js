@@ -65,6 +65,11 @@ function translateModelEffort(value) {
   return labels[label] + (separator === -1 ? "" : value.slice(separator));
 }
 
+function translateOrchestratorPlanner(value) {
+  const match = /^([^\r\n]{1,120}?) (Extra High|Extra|Minimal|None|Low|Medium|High|Max)$/.exec(value);
+  return match ? match[1] + " " + translateModelEffort(match[2]) : null;
+}
+
 function translateRelativeTimestamp(value, conversation) {
   if (value === (conversation ? "just now" : "now")) return conversation ? "только что" : "сейчас";
   const match = /^([0-9]+)(mo|m|h|d|w|y)( ago)?$/.exec(value);
@@ -92,5 +97,5 @@ function translateGreeting(value) {
 
 module.exports = {
   createReviewedTemplateTranslator, translatePlanChipLabel, translateModelSelectorLabel,
-  translateModelEffort, translateRelativeTimestamp, translateGreeting,
+  translateModelEffort, translateOrchestratorPlanner, translateRelativeTimestamp, translateGreeting,
 };

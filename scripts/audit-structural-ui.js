@@ -10,8 +10,8 @@ const { embeddedMain } = require("./audit-ui-copy.js");
 const { translateAuditedUiCopy, explainAuditedUiCopy } = require("../localize-antigravity-ru.js");
 const createTranslator = require("./interpolated-copy.js");
 const { translateUiFragment } = require("./ui-fragments.js");
-const { translatePlanChipLabel } = require("./reviewed-ui.js");
-const versionReview = require("../dicts/structural-ui-2.35.2.json");
+const { translatePlanChipLabel, translateModelSelectorLabel } = require("./reviewed-ui.js");
+const versionReview = require("../dicts/structural-ui-2.36.0.json");
 const templates = createTranslator(require("../dicts/ui-template-copy-2.32.1.json"));
 const sha = value => crypto.createHash("sha256").update(value).digest("hex");
 const normalize = value => value.replace(/\s+/g, " ").trim();
@@ -70,6 +70,7 @@ function audit(source, baseline) {
     const translation = reviewed.category === "activity" ? templates(reviewed.sample, "activity")
       : reviewed.category === "contextual" ? translateUiFragment(reviewed.sample, reviewed.contexts)
       : reviewed.category === "plan-chip-label" && row.scope === "property:aria-label" ? translatePlanChipLabel(reviewed.sample, "true")
+      : reviewed.category === "model-selector-label" && row.scope === "property:aria-label" ? translateModelSelectorLabel(reviewed.sample, reviewed.model, translateAuditedUiCopy)
       : translateAuditedUiCopy(reviewed.sample);
     const passed = translation !== null && (!reviewed.expected || translation === reviewed.expected);
     return { ...row, sample: reviewed.sample, translation, category: passed ? reviewed.category : "missing", reason: reviewed.reason || null };
@@ -79,7 +80,7 @@ function audit(source, baseline) {
     literalCandidates: literalRows.length, translatedLiterals: literalRows.filter(row => row.category === "translated").length,
     contextualLiterals: literalRows.filter(row => row.category === "contextual").length,
     preservedLiterals: literalRows.filter(row => row.category === "preserved").length,
-    templateCandidates: templateRows.length, translatedTemplates: templateRows.filter(row => ["ui", "activity", "contextual", "plan-chip-label"].includes(row.category)).length,
+    templateCandidates: templateRows.length, translatedTemplates: templateRows.filter(row => ["ui", "activity", "contextual", "plan-chip-label", "model-selector-label"].includes(row.category)).length,
     preservedTemplates: templateRows.filter(row => row.category === "preserved").length,
     missingLiterals: literalRows.filter(row => row.category === "missing"), missingTemplates: templateRows.filter(row => row.category === "missing"),
     userDataRead: false, applicationLaunched: false, scope: "Static UI properties, React rendered children and reviewed interpolated frames; live server metadata requires the separate runtime audit", literalRows, templateRows };

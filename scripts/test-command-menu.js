@@ -1,7 +1,7 @@
 "use strict";
 
 const assert = require("node:assert/strict");
-const catalog = require("../dicts/command-menu-2.35.2.json");
+const catalog = require("../dicts/command-menu-2.36.0.json");
 const {createCommandMenuLookup} = require("./command-menu.js");
 const lookup = createCommandMenuLookup(catalog);
 

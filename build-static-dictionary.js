@@ -62,6 +62,8 @@ function readExpandedDictionary(sourcePath) {
 const dictionary = {
   ...readExpandedDictionary(expandedSourcePath),
   ...readBaseDictionary(baseSourcePath),
+  "Fork": "Создать ветку",
+  "Windows": "Windows",
   // Present in Antigravity 2.18.1 but missing from the reviewed phrase source.
   "No Project": "Без проекта",
   "Model": "Модель",
