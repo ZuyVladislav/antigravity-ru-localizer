@@ -3,6 +3,7 @@
 [![Проверки на Windows, macOS и Linux](https://github.com/ZuyVladislav/antigravity-ru-localizer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ZuyVladislav/antigravity-ru-localizer/actions/workflows/ci.yml?query=branch%3Amain)
 [![Последний выпуск](https://img.shields.io/github/v/release/ZuyVladislav/antigravity-ru-localizer?label=%D0%B2%D1%8B%D0%BF%D1%83%D1%81%D0%BA)](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/latest)
 [![Лицензия MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/ZuyVladislav/badge.svg)](https://hub.xerj.org/contributors/ZuyVladislav)
 
 Неофициальный локальный патч интерфейса Google Antigravity для **Windows, macOS (Apple Silicon и Intel) и Linux (x64 и ARM64)**. Работает полностью локально, без онлайн-переводчиков и телеметрии, с автоматическим бэкапом и точным откатом. Не является выпуском Google.
 
