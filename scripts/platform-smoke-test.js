@@ -47,7 +47,11 @@ try {
   fs.mkdirSync(dist, { recursive: true });
   fs.mkdirSync(resources, { recursive: true });
   fs.writeFileSync(path.join(source, "package.json"), JSON.stringify({ name: "antigravity", version: APP_VERSION }), "utf8");
-  fs.writeFileSync(path.join(dist, "preload.js"), "'use strict';\n", "utf8");
+  fs.writeFileSync(
+    path.join(dist, "preload.js"),
+    "'use strict';\nconst contextBridgeApi = {\n    showContextMenu: (items) => electron_1.ipcRenderer.invoke('window:show-context-menu', items),\n};\n",
+    "utf8",
+  );
   fs.writeFileSync(path.join(dist, "menu.js"), "const menu = { items: [] };\nelectron_1.Menu.setApplicationMenu(menu);\n", "utf8");
   fs.writeFileSync(path.join(dist, "tray.js"), "function createTray(actions) {}\nfunction insertTrayMenuItem(position, options) {}\n", "utf8");
   fs.writeFileSync(path.join(dist, "native.node"), "synthetic external ASAR fixture\n", "utf8");
