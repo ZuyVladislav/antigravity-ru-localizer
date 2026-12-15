@@ -1,6 +1,6 @@
 "use strict";
 
-// Local, static Russian UI localization for Google Antigravity 2.39.0.
+// Local, static Russian UI localization for Google Antigravity 2.41.1.
 // It never sends application content to a translator or any remote service.
 // The sole external tool is the open-source @electron/asar package used to
 // unpack and repack Electron's local app.asar archive.
@@ -19,7 +19,7 @@ const COMMAND_MENU = require("./dicts/command-menu-2.38.0.json");
 const createUiTemplateTranslator = require("./scripts/interpolated-copy.js");
 const UI_TEMPLATE_COPY = require("./dicts/ui-template-copy-2.32.1.json");
 const translateUiTemplate = createUiTemplateTranslator(UI_TEMPLATE_COPY);
-const REVIEWED_UI_COPY = require("./dicts/ui-copy-2.39.0.json");
+const REVIEWED_UI_COPY = require("./dicts/ui-copy-2.41.1.json");
 const {
   createReviewedTemplateTranslator, translatePlanChipLabel, translateModelSelectorLabel,
   translateModelEffort, translateOrchestratorPlanner, translateRelativeTimestamp, translateGreeting,
@@ -33,7 +33,7 @@ const { sources: UI_FRAGMENT_SOURCES, translateUiFragment } = require("./scripts
 
 const SCRIPT_DIR = __dirname;
 const ASAR_VERSION = "4.3.2";
-const SUPPORTED_APP_VERSION = "2.39.0";
+const SUPPORTED_APP_VERSION = "2.41.1";
 const START = "/* ANTIGRAVITY_RU_LOCALIZER_START */";
 const END = "/* ANTIGRAVITY_RU_LOCALIZER_END */";
 const MENU_START = "/* ANTIGRAVITY_RU_MENU_START */";
@@ -490,6 +490,20 @@ function translateActivityTitle(value) {
 }
 
 function translateDynamicUiText(value) {
+  // Match complete browser import notifications. Preserve domains and profile names verbatim.
+  if (typeof value === "string" && value.length <= 2400 && !/[\r\n]/.test(value)) {
+    const partial = /^Imported (\d+) cookies? for (\d+) sites?; couldn't import (.{1,900})\.$/.exec(value);
+    if (partial) return "Импортировано файлов cookie: " + partial[1] + ". Сайтов: " + partial[2] + ". Не удалось импортировать для " + partial[3] + ".";
+    const imported = /^Imported (\d+) cookies? for (.{1,320}?) from (.{1,320}?)\.(?: No cookies found for (.{1,900}) in Chrome\.)?$/.exec(value);
+    if (imported) {
+      const count = /^(\d+) sites?$/.exec(imported[2]);
+      const site = count ? "Сайтов: " + count[1] : "Сайт: " + imported[2];
+      return "Импортировано файлов cookie: " + imported[1] + ". " + site + ". Профиль: " + imported[3] + "." +
+        (imported[4] ? " В Chrome нет файлов cookie для " + imported[4] + "." : "");
+    }
+    const failed = /^Couldn't import cookies for (.{1,900})\. Try again\.$/.exec(value);
+    if (failed) return "Не удалось импортировать файлы cookie для " + failed[1] + ". Повторите попытку.";
+  }
   const sidebarCount = /^Show in Sidebar \((\d{1,5})\/(\d{1,5})\)$/.exec(value);
   if (sidebarCount) return "Показать на боковой панели (" + sidebarCount[1] + "/" + sidebarCount[2] + ")";
   const duration = typeof value === "string" && /^Worked for ([0-9 dhms]+)$/.exec(value);
@@ -646,6 +660,17 @@ function translateDynamicUiText(value) {
     return "Вы использовали часть недельного лимита. Он полностью восстановится через " + parts.join(", ") + ".";
   }
 
+  match = /^(\d{1,3})% used$/.exec(value);
+  if (match) return "Занято " + match[1] + "%";
+  match = /^(?:Context window (\d{1,3})% full|(\d{1,3})% of the context window used)$/.exec(value);
+  if (match) return "Заполнено " + (match[1] || match[2]) + "% окна контекста";
+  match = /^Context window about (\d{1,3})% full, compacted since the last response$/.exec(value);
+  if (match) return "Заполнено около " + match[1] + "% окна контекста. После последнего ответа контекст был сжат.";
+  match = /^Out of quota · resets in (.+)$/.exec(value);
+  if (match) {
+    const reset = translateDynamicUiText("Resets in " + match[1]);
+    if (reset) return "Лимит исчерпан · " + reset.toLowerCase();
+  }
   if (value === "Resets in") return "Сброс через";
   match = /^Resets in\s+(.+)$/i.exec(value);
   if (match) {
@@ -997,7 +1022,7 @@ function makePreloadScript(dictionary) {
   // responses, source code, terminals, editors, and browser content are kept.
   const dictionary = ${dictionaryJson};
   const localCommandMenu = typeof location !== "undefined" && typeof window !== "undefined" &&
-    location.protocol === "https:" && location.hostname === "127.0.0.1" && location.port &&
+    location.protocol === "http:" && location.hostname === "127.0.0.1" && location.port &&
     window.top === window && (typeof isRemoteWindow === "undefined" || !isRemoteWindow);
   const lookupCommandMenu = localCommandMenu
     ? (${createCommandMenuLookup.toString()})(${JSON.stringify(COMMAND_MENU)}) : null;
@@ -1199,12 +1224,14 @@ function makePreloadScript(dictionary) {
         parent.previousElementSibling?.getAttribute("data-testid") === "model-selector-effort-group"));
     const gptMedium = source.trim() === "GPT-OSS 120B (Medium)" &&
       parent?.closest(":is([data-testid='model-selector-item'], [data-testid='model-selector-trigger'])[data-model-label='GPT-OSS 120B (Medium)']");
-    const contextual = timestamp || sidebarTime ? translateRelativeTimestamp(source.trim(), Boolean(timestamp)) :
+    const contextFragment = (source.trim() === "Free" || source.trim() === "of") &&
+      parent?.closest?.("[data-testid='context-usage-panel']") && (source.trim() === "Free" ? "Свободно" : "из");
+    const contextual = contextFragment || (timestamp || sidebarTime ? translateRelativeTimestamp(source.trim(), Boolean(timestamp)) :
       planner ? translateOrchestratorPlanner(source.trim()) :
       gptMedium ? "GPT-OSS 120B (" + translateModelEffort("Medium") + ")" :
       effort ? translateModelEffort(source.trim()) :
       parent?.closest?.("[data-testid='home-greeting']") || (parent?.tagName === "P" && classes.includes("entrance-step"))
-        ? translateGreeting(source.trim()) : null;
+        ? translateGreeting(source.trim()) : null);
     if (contextual) {
       node.nodeValue = (source.match(/^\\s*/) || [""])[0] + contextual + (source.match(/\\s*$/) || [""])[0];
       return;

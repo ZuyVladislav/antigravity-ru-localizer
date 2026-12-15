@@ -1,4 +1,4 @@
-# Локальный русификатор Google Antigravity 2.39.0 (RU)
+# Локальный русификатор Google Antigravity 2.41.1 (RU)
 
 [![Проверки на Windows, macOS и Linux](https://github.com/ZuyVladislav/antigravity-ru-localizer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ZuyVladislav/antigravity-ru-localizer/actions/workflows/ci.yml?query=branch%3Amain)
 [![Последний выпуск](https://img.shields.io/github/v/release/ZuyVladislav/antigravity-ru-localizer?label=%D0%B2%D1%8B%D0%BF%D1%83%D1%81%D0%BA)](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/latest)
@@ -6,6 +6,8 @@
 [![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/ZuyVladislav/badge.svg)](https://hub.xerj.org/contributors/ZuyVladislav)
 
 Неофициальный локальный патч интерфейса Google Antigravity для **Windows, macOS (Apple Silicon и Intel) и Linux (x64 и ARM64)**. Работает полностью локально, без онлайн-переводчиков и телеметрии, с автоматическим бэкапом и точным откатом. Не является выпуском Google.
+
+> Русификатор меняет локальный архив интерфейса. [Google предупреждает](https://antigravity.google/docs/faq/), что за изменение среды выполнения Antigravity могут приостановить доступ. Учитывайте этот риск перед установкой.
 
 ---
 
@@ -70,6 +72,16 @@ curl -fsSL https://raw.githubusercontent.com/ZuyVladislav/antigravity-ru-localiz
   - Правило [русского языка для новых видимых рассуждений](examples/russian-visible-reasoning.md) включается отдельно (не переводит старый текст и не меняет правило автоматически).
 
 ---
+
+## Что нового в `v2.41.1-r1`
+
+Русификатор для настольного Antigravity **2.41.1**.
+
+- Переведены подсказки моделей, включая Gemini 4 Hydrogen, Neon и Carbon.
+- В индикаторе контекста переведены проценты, свободное место, подсказка о сжатии и время сброса лимита.
+- Обновлен перевод выбора профиля Chrome, уведомлений об импорте файлов cookie и разрешений браузера.
+
+В архиве только русификатор, исходный код, документация и проверки. Для установки нужен Antigravity 2.41.1 и Node.js 22.12 или новее из ветки 22.x. Перед установкой закройте приложение полностью.
 
 ## Что нового в `v2.39.0-r1`
 

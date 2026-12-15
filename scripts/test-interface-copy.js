@@ -123,14 +123,14 @@ for (const [source, expected] of [
   ["Microphone access for Demo was denied. Quit and reopen the app to be asked again.", "Доступ к микрофону для Demo запрещен. Закройте и снова откройте приложение, чтобы повторно запросить разрешение."],
 ]) assert.equal(translate(source), expected);
 
-const reviewedCopy = require("../dicts/ui-copy-2.39.0.json");
+const reviewedCopy = require("../dicts/ui-copy-2.41.1.json");
 const {
   createReviewedTemplateTranslator, translateModelSelectorLabel, translateModelEffort,
   translateOrchestratorPlanner, translateRelativeTimestamp, translateGreeting,
 } = require("./reviewed-ui.js");
 const reviewedTemplate = createReviewedTemplateTranslator(reviewedCopy.templates, createTemplates);
-assert.equal(Object.keys(reviewedCopy.literals).length, 765);
-assert.equal(reviewedCopy.templates.length, 185);
+assert.equal(Object.keys(reviewedCopy.literals).length, 1186);
+assert.equal(reviewedCopy.templates.length, 192);
 assert.equal(translate("Show in Sidebar (3/5)"), "Показать на боковой панели (3/5)");
 for (const [source, expected] of Object.entries(reviewedCopy.literals)) assert.equal(translate(source), expected, source);
 for (const frame of reviewedCopy.templates) {
@@ -160,5 +160,28 @@ assert.equal(translateOrchestratorPlanner("Gemini 4 Neon"), null);
 assert.equal(translateRelativeTimestamp("4m ago", true), "4 мин. назад");
 assert.equal(translateRelativeTimestamp("just now", true), "только что");
 assert.equal(translateRelativeTimestamp("4m ago", false), null);
-assert.equal(translateGreeting("Welcome back, Tanga. Where should we pick up?"), "С возвращением, Tanga! С чего продолжим?");
+assert.equal(translateGreeting("Welcome back, Alex. Where should we pick up?"), "С возвращением, Alex! С чего продолжим?");
 assert.equal(translateGreeting("Welcome back. Where should we pick up?"), "С возвращением! С чего продолжим?");
+
+assert.equal(translate("Out of quota · resets in 2h 15m"), "Лимит исчерпан · сброс через 2 ч. 15 мин.");
+assert.equal(translate("Context window about 92% full, compacted since the last response"), "Заполнено около 92% окна контекста. После последнего ответа контекст был сжат.");
+assert.equal(translate("Instructions and tools"), "Инструкции и инструменты");
+assert.equal(translate("Context window 36% full"), "Заполнено 36% окна контекста");
+assert.equal(translate("75% used"), "Занято 75%");
+
+assert.equal(translate("Select Chrome profile"),"Выбрать профиль Chrome");
+assert.equal(translate("Gemini quota restored to 100%!"),"Лимит Gemini восстановлен до 100%!");
+assert.equal(translate("For speed and efficiency in execution tasks"),"Для быстрого и эффективного выполнения задач");
+assert.equal(translate("For most deep reasoning and complex problems"),"Для самых сложных задач, требующих глубоких рассуждений");
+assert.equal(translate("For your hardest, long-horizon tasks"),"Для самых сложных и длительных задач");
+assert.equal(translate("Argon that may offload routine steps to Hydrogen. Same Argon-level quality, fewer tokens used."),"Argon может передавать обычные шаги модели Hydrogen. Качество остается на уровне Argon, а расход токенов снижается.");
+assert.equal(translate("Neon that may offload routine steps to Hydrogen. Same Neon-level quality, fewer tokens used."),"Neon может передавать обычные шаги модели Hydrogen. Качество остается на уровне Neon, а расход токенов снижается.");
+assert.equal(translate("Carbon that may offload routine steps to Hydrogen. Same Carbon-level quality, fewer tokens used."),"Carbon может передавать обычные шаги модели Hydrogen. Качество остается на уровне Carbon, а расход токенов снижается.");
+
+assert.equal(translate("Imported 3 cookies for 2 sites; couldn't import example.net, other.test."), "Импортировано файлов cookie: 3. Сайтов: 2. Не удалось импортировать для example.net, other.test.");
+assert.equal(translate("Imported 1 cookie for example.org from Alex. No cookies found for example.net in Chrome."), "Импортировано файлов cookie: 1. Сайт: example.org. Профиль: Alex. В Chrome нет файлов cookie для example.net.");
+assert.equal(translate("Couldn't import cookies for example.org. Try again."), "Не удалось импортировать файлы cookie для example.org. Повторите попытку.");
+assert.equal(translate("Show Example in sidebar"), "Показать «Example» в боковой панели");
+assert.equal(translate("Hide Example from sidebar"), "Скрыть «Example» в боковой панели");
+assert.equal(translate("Imported 3 cookies for 2 sites from Demo $&."), "Импортировано файлов cookie: 3. Сайтов: 2. Профиль: Demo $&.");
+assert.equal(translate("Imported text for example.org from Alex."), null);
