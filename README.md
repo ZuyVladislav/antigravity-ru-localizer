@@ -11,6 +11,8 @@
 
 ---
 
+[Скачать последнюю версию](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/latest) · [Архив и история изменений](#история-выпусков) · [Установка из архива](#ручная-офлайн-установка-из-архива)
+
 ## Быстрая установка одной командой
 
 > Перед установкой или откатом полностью закройте Antigravity (включая значок в трее). Нужен **Node.js 22.12+ (ветка 22.x)**.
@@ -56,7 +58,7 @@ curl -fsSL https://raw.githubusercontent.com/ZuyVladislav/antigravity-ru-localiz
 curl -fsSL https://raw.githubusercontent.com/ZuyVladislav/antigravity-ru-localizer/main/install.sh | bash -s -- install --resources="/absolute/path/to/resources"
 ```
 
-**Что делает установщик:** скачивает последний выпуск с GitHub Releases, сверяет его контрольную сумму по `SHA256SUMS.txt`, ставит закреплённую зависимость `@electron/asar` через `npm ci --ignore-scripts`, сохраняет бэкап `app.asar.antigravity-ru-original.bak`, применяет перевод и сразу выполняет `--verify`. На macOS дополнительно обновляет и строго проверяет локальную подпись `codesign`.
+Установщик скачивает последний выпуск с GitHub Releases и сверяет контрольную сумму по `SHA256SUMS.txt`. Затем он устанавливает закрепленную версию `@electron/asar` через `npm ci --ignore-scripts`, создает резервную копию `app.asar.antigravity-ru-original.bak`, применяет перевод и выполняет `--verify`. На macOS установщик также обновляет локальную подпись и проверяет ее через `codesign`.
 
 ---
 
@@ -66,7 +68,7 @@ curl -fsSL https://raw.githubusercontent.com/ZuyVladislav/antigravity-ru-localiz
 - **Уровни рассуждения в меню моделей**. Видимые подписи `Low`, `Medium`, `High` и `Extra High` переведены. Имена моделей и технические идентификаторы сохраняются. Статус выполнения `Thinking` переводится как «Думает». Режим модели с этим именем сохраняет оригинальную подпись.
 - **Защита текста пользователя**. Русификатор сохраняет переписку, рассуждения агента, код, команды, вывод инструментов и исходные инструкции навыков.
 - **Безопасная работа с `app.asar` и точный откат** — перед заменой сохраняется `app.asar.antigravity-ru-original.bak`. Если рядом есть `app.asar.unpacked`, скрипт сверяет схему распакованных файлов и останавливается до замены при любом несовпадении. При несовпадении версии Antigravity патчер останавливается сам.
-- **Проверки на трёх ОС** — на Windows, macOS и Linux в CI запускаются одинаковые тесты словаря и структуры; на Linux и macOS прогоняется полный цикл `install → verify → restore` (включая `codesign --deep --strict` на macOS).
+- **Проверки на трех ОС**. На Windows, macOS и Linux запускаются одинаковые тесты словаря и структуры. На Linux и macOS тест устанавливает перевод, сверяет результат и восстанавливает исходные файлы. На macOS также запускается `codesign --deep --strict`.
 - **Дополнения:**
   - Отдельный плагин подсказок по `Tab` находится в [папке tab](tab/README.md) и устанавливается независимо от русификатора через BetterGravity.
   - Правило [русского языка для новых видимых рассуждений](examples/russian-visible-reasoning.md) включается отдельно (не переводит старый текст и не меняет правило автоматически).
@@ -83,17 +85,78 @@ curl -fsSL https://raw.githubusercontent.com/ZuyVladislav/antigravity-ru-localiz
 
 В архиве только русификатор, исходный код, документация и проверки. Для установки нужен Antigravity 2.41.1 и Node.js 22.12 или новее из ветки 22.x. Перед установкой закройте приложение полностью.
 
-## Что нового в `v2.39.0-r1`
+## История выпусков
 
-Выпуск `v2.39.0-r1` рассчитан на стандартный Antigravity **2.39.0**. Обновлен словарь UI под сборку 2.39.0 (`ui-copy-2.39.0.json`, 5 970 записей в статическом словаре) при сохранении перевода командного меню, настроек, каталога, встроенного браузера и уведомлений.
+Выберите версию Antigravity, которая установлена на компьютере. Если для нее есть несколько редакций, начните с верхней строки этой версии. Номер после ^r^ обозначает редакцию русификатора.
 
-Меню моделей, подсказки при наведении и меню «+» проверены на отдельной копии Windows. Для подписей, которые приходят с сервера, в проверке использованы известные формулировки. Полнота перевода новых серверных уведомлений зависит от их текста.
+По ссылке в первом столбце откроются описание, архивы и контрольные суммы. Для старой версии скачайте архив из раздела **Assets** и следуйте инструкции внутри него. [Быстрая установка](#быстрая-установка-одной-командой) использует [последний выпуск](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/latest).
 
-## Что нового в `v2.35.2-r2`
+Выпуски отсортированы по версии приложения. Некоторые архивы восстановлены позже, поэтому даты публикации на GitHub могут идти в другом порядке.
 
-Выпуск `v2.35.2-r2` рассчитан на стандартный Antigravity **2.35.2**. В меню «+» переведены названия и описания шести встроенных команд и 80 навыков плагинов Chrome DevTools, Cloudflare, Context7, Dart и Flutter, Figma и Sentry. Например, `grill-me` отображается как «Уточнить задачу», а `teamwork` как «Команда агентов». Навыки появляются в меню, когда установлен соответствующий плагин. Для поиска и вызова по имени используйте исходную команду.
+| Русификатор | Что изменилось |
+| --- | --- |
+| [v2.41.1-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.41.1-r1) | Подсказки моделей, индикатор контекста, время сброса лимитов, выбор профиля Chrome и импорт cookie. |
+| [v2.40.1-r2](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.40.1-r2) | Добавлены три подсказки моделей. Переведено описание быстрого выполнения задач и пояснения о передаче обычных шагов от Neon и Carbon модели Hydrogen. |
+| [v2.40.1-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.40.1-r1) | Расширен перевод разрешений, подтверждения действий и настроек доступа приложений к компьютеру. В словарь добавлено 110 строк по сравнению с 2.40.0. |
+| [v2.40.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.40.0-r1) | Переведены настройки ссылок, подписи групповых чатов, данные об участниках и запрос доступа к репозиторию GitHub. |
+| [v2.39.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.39.0-r1) | Расширен перевод выбора тарифов, запросов доступа, предупреждений о важных действиях и элементов встроенного браузера. |
+| [v2.38.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.38.0-r1) | Обновлены каталог, меню команд и проверка структуры интерфейса для 2.38.0. Сохранены переводы диалогов и настроек из 2.37.0. |
+| [v2.37.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.37.0-r1) | Переведены команды для ссылок на обсуждения, цитат, реакций и настройки удаленной автоматизации из чата. |
+| [v2.36.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.36.0-r1) | Добавлены подсказки моделей, выбор среды запуска, настройки переменных окружения и меню проекта. Исправлен перевод отдельных слов в тексте диалога. |
+| [v2.35.2-r3](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.35.2-r3) | Переведены подсказки моделей, уровни рассуждений, предупреждение о снятии модели с поддержки, описание команды /btw и приветствия. |
+| [v2.35.2-r2](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.35.2-r2) | В меню «+» переведены шесть встроенных команд и описания 80 навыков плагинов. Команды по-прежнему можно вызывать по исходным именам. |
+| [v2.35.2-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.35.2-r1) | Исправлена подпись выбора модели. |
+| [v2.35.1-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.35.1-r1) | Словарь и проверка структуры интерфейса адаптированы к 2.35.1. Сохранены переводы из 2.35.0. |
+| [v2.35.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.35.0-r1) | Обновлены настройки, рабочие пространства, встроенный браузер и уведомления. |
+| [v2.34.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.34.0-r1) | Обновлен перевод настроек, встроенного браузера и уведомлений для 2.34.0. |
+| [v2.33.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.33.0-r1) | Добавлены 86 строк и 16 шаблонов для настроек браузера, голосового ввода, клавиш и наборов дополнений. |
 
-В r2 также входит перевод подписи выбора модели из r1. Переход с r1 и восстановление исходных файлов проверены на копии Windows.
+<details>
+<summary>Выпуски для Antigravity от 2.17.0 до 2.32.1</summary>
+
+| Русификатор | Что изменилось |
+| --- | --- |
+| [v2.32.1-r2](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.32.1-r2) | Переведены 107 вариантов сводок о работе с файлами, артефактами и командами. |
+| [v2.32.1-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.32.1-r1) | Обновлена поддержка 2.32.1. Сохранены полные описания плагинов и подсказки оркестратора. |
+| [v2.32.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.32.0-r1) | Расширен перевод настроек SSH, разрешений macOS и управления агентами. В словаре 5 968 записей. |
+| [v2.31.2-r3](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.31.2-r3) | Добавлены полные описания 41 карточки каталога, в том числе сервисов Google. |
+| [v2.31.2-r2](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.31.2-r2) | Добавлены 545 записей. В словаре 5 883 перевода. |
+| [v2.31.2-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.31.2-r1) | Подготовлен словарь из 5 338 записей для интерфейса 2.31.2. |
+| [v2.31.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.31.0-r1) | Системные подписи и уведомления адаптированы к интерфейсу 2.31.0. |
+| [v2.30.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.30.0-r1) | Поддержка 2.30.0 с переводом системных подписей и уведомлений. |
+| [v2.29.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.29.0-r1) | Добавлен отдельный плагин Tab и поддержка Antigravity 2.29.0. |
+| [v2.28.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.28.0-r1) | Обновлены системные подписи и шаблоны уведомлений. Сохранены исходные названия моделей и режимов. |
+| [v2.26.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.26.0-r1) | Добавлены 46 переводов для связанных приложений, аккаунтов, авторизации, тем, уведомлений и настроек MCP. |
+| [v2.25.0-r2](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.25.0-r2) | Исправлены подписи этапов выполнения и размышления агента. |
+| [v2.25.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.25.0-r1) | Добавлены 63 перевода для уведомлений, авторизации, голосового ввода и Google Drive. |
+| [v2.24.0-r4](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.24.0-r4) | Переведены короткие названия операций и подсказки. Ограничена обработка текста рассуждений. |
+| [v2.24.0-r3](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.24.0-r3) | Подсказки при наведении на заголовки инструментов переведены в тех же областях интерфейса, что и сами заголовки. |
+| [v2.24.0-r2](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.24.0-r2) | Добавлены 29 переводов, в том числе для облачных плагинов и телеметрии диалогов. |
+| [v2.24.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.24.0-r1) | Добавлен перевод облачных функций Antigravity 2.24.0. |
+| [v2.23.1-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.23.1-r1) | Добавлены 20 переводов, в том числе для медиаплеера и статусов субагентов. |
+| [v2.23.0-r5](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.23.0-r5) | Добавлена отдельная проверка серверных уведомлений. Переведены подсказки о доступности моделей. |
+| [v2.23.0-r4](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.23.0-r4) | После проверки уведомлений и подсказок добавлены 100 переводов. |
+| [v2.23.0-r3](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.23.0-r3) | Добавлен общий шаблон для уведомлений о доступе к разным моделям. |
+| [v2.23.0-r2](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.23.0-r2) | Исправлены две пропущенные подписи уведомлений в списке моделей. |
+| [v2.23.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.23.0-r1) | Поддержка 2.23.0 и перевод команды применения глобальных настроек. |
+| [v2.22.0-r2](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.22.0-r2) | Исправлены статусы выполняемых команд. |
+| [v2.22.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.22.0-r1) | Добавлена поддержка Antigravity 2.22.0 на Windows, Linux и macOS. |
+| [v2.21.1-r2](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.21.1-r2) | Исправлен перевод таймера сброса недельного лимита. |
+| [v2.21.1-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.21.1-r1) | Добавлена совместимость с Antigravity 2.21.1. |
+| [v2.21.0-r2](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.21.0-r2) | Добавлены 129 переводов для поиска, вкладок, плагинов, автоматизаций и настроек. |
+| [v2.21.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.21.0-r1) | Обновлена поддержка 2.21.0 с сохранением штатной обработки прикрепленных файлов. |
+| [v2.19.1-r5](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.19.1-r5) | Исправлено зависание интерфейса при повторной обработке уже переведенных подписей. |
+| [v2.19.1-r4](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.19.1-r4) | Переведены статусы задач и команд, время размышления и индикатор работы агента. |
+| [v2.19.1-r3](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.19.1-r3) | Добавлены русские описания 92 карточек каталога MCP. |
+| [v2.19.1-r2](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.19.1-r2) | Дополнены переводы настроек, уведомлений о моделях и проверки плана. |
+| [v2.19.1-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.19.1-r1) | Исправлены подписи разрешений, этапов работы агента и времени сброса лимитов. |
+| [v2.18.1-r2](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.18.1-r2) | Добавлены отдельные установщики для Linux и macOS. |
+| [v2.18.1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.18.1) | Добавлена строгая проверка версии приложения перед установкой. |
+| [v2.17.0](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.17.0) | Первый публичный выпуск локального русификатора. |
+
+</details>
+
+### Проверки и обновление приложения
 
 Установку, повторное применение и точный откат проверили на копии Windows. В архивах находятся исходники русификатора. Antigravity устанавливается отдельно.
 
@@ -101,7 +164,7 @@ curl -fsSL https://raw.githubusercontent.com/ZuyVladislav/antigravity-ru-localiz
 
 Отображение новых строк и шаблонов проверяется на отдельной скрытой копии Electron с тестовыми данными. Для проверки серверных описаний и входа в аккаунт нужны отдельные тесты. Нативные уведомления с генерируемым резюме агента остаются вне области DOM-перевода. Аудиты читают только статический код либо системные метаданные уже загруженных моделей и карточек. Они не запускают приложение, не открывают меню и не читают переписку, введенные значения, ключи или сведения о лимитах. Отсутствие загруженных данных означает неполное покрытие.
 
-Обновление Antigravity заменяет `app.asar` и сбрасывает русификацию. После обновления используйте выпуск русификатора для новой версии приложения и повторите установку; старый патчер остановится при несовпадении версий. Для этой версии русификатора нужна стандартная установка Antigravity.
+При обновлении Antigravity заменяет `app.asar` и сбрасывает перевод. После обновления выберите русификатор для новой версии приложения и установите его заново. При несовпадении версий установщик остановится.
 
 ---
 
