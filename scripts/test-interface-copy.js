@@ -129,7 +129,7 @@ const {
   translateOrchestratorPlanner, translateRelativeTimestamp, translateGreeting,
 } = require("./reviewed-ui.js");
 const reviewedTemplate = createReviewedTemplateTranslator(reviewedCopy.templates, createTemplates);
-assert.equal(Object.keys(reviewedCopy.literals).length, 981);
+assert.equal(Object.keys(reviewedCopy.literals).length, 984);
 assert.equal(reviewedCopy.templates.length, 192);
 assert.equal(translate("Show in Sidebar (3/5)"), "Показать на боковой панели (3/5)");
 for (const [source, expected] of Object.entries(reviewedCopy.literals)) assert.equal(translate(source), expected, source);
@@ -171,3 +171,9 @@ assert.equal(translate("75% used"), "Занято 75%");
 
 assert.equal(translate("Select Chrome profile"),"Выбрать профиль Chrome");
 assert.equal(translate("Gemini quota restored to 100%!"),"Лимит Gemini восстановлен до 100%!");
+assert.equal(translate("For speed and efficiency in execution tasks"),"Для быстрого и эффективного выполнения задач");
+assert.equal(translate("For most deep reasoning and complex problems"),"Для самых сложных задач, требующих глубоких рассуждений");
+assert.equal(translate("For your hardest, long-horizon tasks"),"Для самых сложных и длительных задач");
+assert.equal(translate("Argon that may offload routine steps to Hydrogen. Same Argon-level quality, fewer tokens used."),"Argon может передавать обычные шаги модели Hydrogen. Качество остается на уровне Argon, а расход токенов снижается.");
+assert.equal(translate("Neon that may offload routine steps to Hydrogen. Same Neon-level quality, fewer tokens used."),"Neon может передавать обычные шаги модели Hydrogen. Качество остается на уровне Neon, а расход токенов снижается.");
+assert.equal(translate("Carbon that may offload routine steps to Hydrogen. Same Carbon-level quality, fewer tokens used."),"Carbon может передавать обычные шаги модели Hydrogen. Качество остается на уровне Carbon, а расход токенов снижается.");
