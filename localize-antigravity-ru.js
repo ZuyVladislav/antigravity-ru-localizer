@@ -1,6 +1,6 @@
 "use strict";
 
-// Local, static Russian UI localization for Google Antigravity 2.40.0.
+// Local, static Russian UI localization for Google Antigravity 2.40.1.
 // It never sends application content to a translator or any remote service.
 // The sole external tool is the open-source @electron/asar package used to
 // unpack and repack Electron's local app.asar archive.
@@ -19,7 +19,7 @@ const COMMAND_MENU = require("./dicts/command-menu-2.38.0.json");
 const createUiTemplateTranslator = require("./scripts/interpolated-copy.js");
 const UI_TEMPLATE_COPY = require("./dicts/ui-template-copy-2.32.1.json");
 const translateUiTemplate = createUiTemplateTranslator(UI_TEMPLATE_COPY);
-const REVIEWED_UI_COPY = require("./dicts/ui-copy-2.40.0.json");
+const REVIEWED_UI_COPY = require("./dicts/ui-copy-2.40.1.json");
 const {
   createReviewedTemplateTranslator, translatePlanChipLabel, translateModelSelectorLabel,
   translateModelEffort, translateOrchestratorPlanner, translateRelativeTimestamp, translateGreeting,
@@ -33,7 +33,7 @@ const { sources: UI_FRAGMENT_SOURCES, translateUiFragment } = require("./scripts
 
 const SCRIPT_DIR = __dirname;
 const ASAR_VERSION = "4.3.2";
-const SUPPORTED_APP_VERSION = "2.40.0";
+const SUPPORTED_APP_VERSION = "2.40.1";
 const START = "/* ANTIGRAVITY_RU_LOCALIZER_START */";
 const END = "/* ANTIGRAVITY_RU_LOCALIZER_END */";
 const MENU_START = "/* ANTIGRAVITY_RU_MENU_START */";

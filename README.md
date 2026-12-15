@@ -1,4 +1,4 @@
-# Локальный русификатор Google Antigravity 2.40.0 (RU)
+# Локальный русификатор Google Antigravity 2.40.1 (RU)
 
 [![Проверки на Windows, macOS и Linux](https://github.com/ZuyVladislav/antigravity-ru-localizer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ZuyVladislav/antigravity-ru-localizer/actions/workflows/ci.yml?query=branch%3Amain)
 [![Последний выпуск](https://img.shields.io/github/v/release/ZuyVladislav/antigravity-ru-localizer?label=%D0%B2%D1%8B%D0%BF%D1%83%D1%81%D0%BA)](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/latest)
@@ -73,11 +73,15 @@ curl -fsSL https://raw.githubusercontent.com/ZuyVladislav/antigravity-ru-localiz
 
 ---
 
+## Что нового в `v2.40.1-r1`
+
+Расширен перевод разрешений, подтверждения действий и настроек доступа приложений к компьютеру. В словарь добавлено 110 строк по сравнению с 2.40.0.
+
+Это архивное издание для Antigravity **2.40.1**. Скачайте ZIP или TAR.GZ на [странице этого выпуска](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.40.1-r1) и следуйте инструкции по ручной установке. Команда быстрой установки относится к последнему выпуску. Некоторые строки могут оставаться на английском.
+
 ## Что нового в `v2.40.0-r1`
 
 Переведены настройки ссылок, подписи групповых чатов, данные об участниках и запрос доступа к репозиторию GitHub.
-
-Это архивное издание для Antigravity **2.40.0**. Скачайте ZIP или TAR.GZ на [странице этого выпуска](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.40.0-r1) и следуйте инструкции по ручной установке. Команда быстрой установки относится к последнему выпуску. Некоторые строки могут оставаться на английском.
 
 ## Что нового в `v2.39.0-r1`
 
