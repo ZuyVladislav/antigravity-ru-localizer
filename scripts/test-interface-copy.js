@@ -123,14 +123,14 @@ for (const [source, expected] of [
   ["Microphone access for Demo was denied. Quit and reopen the app to be asked again.", "Доступ к микрофону для Demo запрещен. Закройте и снова откройте приложение, чтобы повторно запросить разрешение."],
 ]) assert.equal(translate(source), expected);
 
-const reviewedCopy = require("../dicts/ui-copy-2.39.0.json");
+const reviewedCopy = require("../dicts/ui-copy-2.40.0.json");
 const {
   createReviewedTemplateTranslator, translateModelSelectorLabel, translateModelEffort,
   translateOrchestratorPlanner, translateRelativeTimestamp, translateGreeting,
 } = require("./reviewed-ui.js");
 const reviewedTemplate = createReviewedTemplateTranslator(reviewedCopy.templates, createTemplates);
-assert.equal(Object.keys(reviewedCopy.literals).length, 765);
-assert.equal(reviewedCopy.templates.length, 185);
+assert.equal(Object.keys(reviewedCopy.literals).length, 871);
+assert.equal(reviewedCopy.templates.length, 192);
 assert.equal(translate("Show in Sidebar (3/5)"), "Показать на боковой панели (3/5)");
 for (const [source, expected] of Object.entries(reviewedCopy.literals)) assert.equal(translate(source), expected, source);
 for (const frame of reviewedCopy.templates) {
@@ -160,5 +160,11 @@ assert.equal(translateOrchestratorPlanner("Gemini 4 Neon"), null);
 assert.equal(translateRelativeTimestamp("4m ago", true), "4 мин. назад");
 assert.equal(translateRelativeTimestamp("just now", true), "только что");
 assert.equal(translateRelativeTimestamp("4m ago", false), null);
-assert.equal(translateGreeting("Welcome back, Tanga. Where should we pick up?"), "С возвращением, Tanga! С чего продолжим?");
+assert.equal(translateGreeting("Welcome back, Alex. Where should we pick up?"), "С возвращением, Alex! С чего продолжим?");
 assert.equal(translateGreeting("Welcome back. Where should we pick up?"), "С возвращением! С чего продолжим?");
+
+assert.equal(translate("Out of quota · resets in 2h 15m"), "Лимит исчерпан · сброс через 2 ч. 15 мин.");
+assert.equal(translate("Context window about 92% full, compacted since the last response"), "Заполнено около 92% окна контекста. После последнего ответа контекст был сжат.");
+assert.equal(translate("Instructions and tools"), "Инструкции и инструменты");
+assert.equal(translate("Context window 36% full"), "Заполнено 36% окна контекста");
+assert.equal(translate("75% used"), "Занято 75%");

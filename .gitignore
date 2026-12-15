@@ -11,3 +11,7 @@ npm-debug.log*
 .npm/
 .DS_Store
 coverage/
+
+# Python tooling
+__pycache__/
+*.py[cod]

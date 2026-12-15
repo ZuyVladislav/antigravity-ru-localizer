@@ -1,4 +1,4 @@
-# Локальный русификатор Google Antigravity 2.39.0 (RU)
+# Локальный русификатор Google Antigravity 2.40.0 (RU)
 
 [![Проверки на Windows, macOS и Linux](https://github.com/ZuyVladislav/antigravity-ru-localizer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ZuyVladislav/antigravity-ru-localizer/actions/workflows/ci.yml?query=branch%3Amain)
 [![Последний выпуск](https://img.shields.io/github/v/release/ZuyVladislav/antigravity-ru-localizer?label=%D0%B2%D1%8B%D0%BF%D1%83%D1%81%D0%BA)](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/latest)
@@ -6,6 +6,8 @@
 [![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/ZuyVladislav/badge.svg)](https://hub.xerj.org/contributors/ZuyVladislav)
 
 Неофициальный локальный патч интерфейса Google Antigravity для **Windows, macOS (Apple Silicon и Intel) и Linux (x64 и ARM64)**. Работает полностью локально, без онлайн-переводчиков и телеметрии, с автоматическим бэкапом и точным откатом. Не является выпуском Google.
+
+> Русификатор меняет локальный архив интерфейса. [Google предупреждает](https://antigravity.google/docs/faq/), что за изменение среды выполнения Antigravity могут приостановить доступ. Учитывайте этот риск перед установкой.
 
 ---
 
@@ -54,7 +56,7 @@ curl -fsSL https://raw.githubusercontent.com/ZuyVladislav/antigravity-ru-localiz
 curl -fsSL https://raw.githubusercontent.com/ZuyVladislav/antigravity-ru-localizer/main/install.sh | bash -s -- install --resources="/absolute/path/to/resources"
 ```
 
-**Что делает установщик:** скачивает последний выпуск с GitHub Releases, сверяет его контрольную сумму по `SHA256SUMS.txt`, ставит закреплённую зависимость `@electron/asar` через `npm ci --ignore-scripts`, сохраняет бэкап `app.asar.antigravity-ru-original.bak`, применяет перевод и сразу выполняет `--verify`. На macOS дополнительно обновляет и строго проверяет локальную подпись `codesign`.
+**Что делает установщик:** скачивает последний выпуск с GitHub Releases, сверяет его контрольную сумму по `SHA256SUMS.txt`, ставит закрепленную зависимость `@electron/asar` через `npm ci --ignore-scripts`, сохраняет бэкап `app.asar.antigravity-ru-original.bak`, применяет перевод и сразу выполняет `--verify`. На macOS дополнительно обновляет и строго проверяет локальную подпись `codesign`.
 
 ---
 
@@ -64,12 +66,18 @@ curl -fsSL https://raw.githubusercontent.com/ZuyVladislav/antigravity-ru-localiz
 - **Уровни рассуждения в меню моделей**. Видимые подписи `Low`, `Medium`, `High` и `Extra High` переведены. Имена моделей и технические идентификаторы сохраняются. Статус выполнения `Thinking` переводится как «Думает». Режим модели с этим именем сохраняет оригинальную подпись.
 - **Защита текста пользователя**. Русификатор сохраняет переписку, рассуждения агента, код, команды, вывод инструментов и исходные инструкции навыков.
 - **Безопасная работа с `app.asar` и точный откат** — перед заменой сохраняется `app.asar.antigravity-ru-original.bak`. Если рядом есть `app.asar.unpacked`, скрипт сверяет схему распакованных файлов и останавливается до замены при любом несовпадении. При несовпадении версии Antigravity патчер останавливается сам.
-- **Проверки на трёх ОС** — на Windows, macOS и Linux в CI запускаются одинаковые тесты словаря и структуры; на Linux и macOS прогоняется полный цикл `install → verify → restore` (включая `codesign --deep --strict` на macOS).
+- **Проверки на трех ОС** — на Windows, macOS и Linux в CI запускаются одинаковые тесты словаря и структуры; на Linux и macOS прогоняется полный цикл `install → verify → restore` (включая `codesign --deep --strict` на macOS).
 - **Дополнения:**
   - Отдельный плагин подсказок по `Tab` находится в [папке tab](tab/README.md) и устанавливается независимо от русификатора через BetterGravity.
   - Правило [русского языка для новых видимых рассуждений](examples/russian-visible-reasoning.md) включается отдельно (не переводит старый текст и не меняет правило автоматически).
 
 ---
+
+## Что нового в `v2.40.0-r1`
+
+Переведены настройки ссылок, подписи групповых чатов, данные об участниках и запрос доступа к репозиторию GitHub.
+
+Это архивное издание для Antigravity **2.40.0**. Скачайте ZIP или TAR.GZ на [странице этого выпуска](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.40.0-r1) и следуйте инструкции по ручной установке. Команда быстрой установки относится к последнему выпуску. Некоторые строки могут оставаться на английском.
 
 ## Что нового в `v2.39.0-r1`
 
