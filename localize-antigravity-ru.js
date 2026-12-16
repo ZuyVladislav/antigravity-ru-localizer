@@ -214,7 +214,9 @@ function buildPackingArguments(archivePath) {
       unpackDirectories.push(directory);
     }
   }
-  const unpackFiles = unpacked.filter((entry) => !unpackDirectories.some((directory) => entry.startsWith(`${directory}/`)));
+  // Repacking also marks the directory itself as unpacked. Do not pass it again as a file.
+  const unpackFiles = unpacked.filter((entry) => !unpackDirectories.some((directory) =>
+    entry === directory || entry.startsWith(`${directory}/`)));
   for (const entry of unpackFiles) {
     const externalPath = asarExternalPath(archivePath, entry);
     if (!fs.existsSync(externalPath)) {
@@ -1048,6 +1050,12 @@ function makePreloadScript(dictionary) {
     "div[data-testid='session-message-quote-block'][data-quote-unloaded='true']",
   ].join(", ");
   const historyButton = "[data-testid='load-older-messages-button']";
+  const queueCard = "[data-testid='queued-messages-card']";
+  const queueTitle = "[data-testid='queued-messages-title']";
+  const queueStatus = "[data-testid='queued-messages-status']";
+  const queueToggle = "[data-testid='queued-messages-expand-button']";
+  const queueHidden = "span.sr-only[data-find-ignore='true']";
+  const queueControls = [queueCard, queueTitle, queueStatus, queueToggle, queueHidden].join(", ");
 
   const PERMISSION_SCOPES = ${JSON.stringify(PERMISSION_SCOPES)};
   const PERMISSION_PREFIXES = ${JSON.stringify(PERMISSION_PREFIXES)};
@@ -1148,7 +1156,7 @@ function makePreloadScript(dictionary) {
       || translatePriorityUiTemplate(raw, scoped) || translateScopedUiText(raw, scoped, false)
       || translateUiTemplate(raw) || translateReviewedTemplate(raw, scoped) || translateScopedUiText(raw, scoped) || null;
   };
-  const isBlocked = (node, allowFormFieldAttributes = false, allowMarkdownControl = false) => {
+  const isBlocked = (node, allowFormFieldAttributes = false, allowMarkdownControl = false, queue = null) => {
     const notificationUi = isNotificationUi(node);
     const target = node && (node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement);
     let current = target;
@@ -1169,6 +1177,8 @@ function makePreloadScript(dictionary) {
       if (blockedSelectors.some((selector) => {
         if (isTargetFormField && (selector === "input" || selector === "textarea")) return false;
         if (selector === "[data-testid*='message']" && current.matches(historyButton)) return false;
+        // Only the dedicated header pass can ignore these two nodes. Rows still block traversal.
+        if (queue && selector === "[data-testid*='message']" && (current === target || current === queue)) return false;
         return current.matches(selector);
       })) return true;
       const classes = typeof current.className === "string" ? current.className : "";
@@ -1301,14 +1311,52 @@ function makePreloadScript(dictionary) {
       if (translated && translated !== source) element.setAttribute(attribute, translated);
     }
   };
-  // Translate only stock accessibility labels for controls embedded in chat content.
+  // Never walk the queue as general UI. Its rows contain unsent user input.
+  const translateQueueControl = (element) => {
+    const card = element.closest(queueCard);
+    if (!card || card.getAttribute("role") !== "region" || element.closest("[data-queued-msg-id], [data-queued-text-clip]") ||
+        isBlocked(element, false, false, card)) return;
+    if (element === card || (element.tagName === "BUTTON" && element.matches(queueToggle))) {
+      const label = element.getAttribute("aria-label");
+      const expected = element === card ? label === "Queued messages" :
+        label === "Collapse queued messages" || label === "Expand queued messages";
+      const translated = expected && translationFor(label);
+      if (translated) element.setAttribute("aria-label", translated);
+      return;
+    }
+    if (element.tagName !== "SPAN") return;
+    const title = element.matches(queueTitle);
+    const status = element.matches(queueStatus);
+    const compact = element.matches(queueHidden) && !element.getAttribute("data-testid") &&
+      element.parentElement.querySelector(queueTitle) && element.parentElement.querySelector("[data-testid='queued-messages-count']");
+    if (!title && !status && !compact) return;
+    const translate = value => {
+      if (title) return value === "Queued Messages" && exact.get(value);
+      if (value === "Sends after agent finishes working") return exact.get(value);
+      if (status && value?.startsWith("Waiting on ")) return translationFor(value, false, false, true);
+    };
+    const node = element.firstChild;
+    if (node?.nodeType === Node.TEXT_NODE && !node.nextSibling) {
+      const translated = translate(node.nodeValue);
+      if (translated && translated !== node.nodeValue) node.nodeValue = translated;
+    }
+    const tooltip = status && element.getAttribute("title");
+    const translated = tooltip && translate(tooltip);
+    if (translated && translated !== tooltip) element.setAttribute("title", translated);
+  };
+  // Translate only known controls embedded in protected content.
   const scanProtectedLabels = (root) => {
+    if (root?.nodeType === Node.TEXT_NODE && root.parentElement?.matches(queueControls)) root = root.parentElement;
     if (!root || root.nodeType !== Node.ELEMENT_NODE || typeof root.querySelectorAll !== "function") return;
     const candidates = [root, ...root.querySelectorAll(
-      "[data-testid='user-message-document-chip'], img[alt], " + markdownTableMenu + ", " + markdownScrollLabel + ", " + sessionControls
+      "[data-testid='user-message-document-chip'], img[alt], " + markdownTableMenu + ", " + markdownScrollLabel + ", " + sessionControls + ", " + queueControls
     )];
     for (const element of candidates) {
       if (!element || element.nodeType !== Node.ELEMENT_NODE) continue;
+      if (element.matches(queueControls)) {
+        translateQueueControl(element);
+        continue;
+      }
       if (element.matches(sessionControls)) {
         if (element.closest(markdownRoot + ", [contenteditable='true'], [data-ag-localization-skip], [translate='no']")) continue;
         const id = element.getAttribute("data-testid");
@@ -1688,6 +1736,8 @@ function selfTestPreloadDom(injected) {
       nodeType: Node.ELEMENT_NODE, tagName: tag.toUpperCase(),
       className: attributes.class || "", children, attributes: { ...attributes },
       parentElement: null, ownerDocument: document,
+      get firstChild() { return this.children[0] || null; },
+      querySelector(selector) { return this.querySelectorAll(selector)[0] || null; },
       getAttribute(name) { return this.attributes[name] ?? null; },
       get textContent() { return this.children.map(child => child.nodeType === Node.TEXT_NODE ? child.nodeValue : child.textContent).join(""); },
       setAttribute(name, value) {
@@ -1713,6 +1763,9 @@ function selfTestPreloadDom(injected) {
         return null;
       },
       matches(selector) {
+        if (selector.includes(",")) return selector.split(",").some(item => this.matches(item.trim()));
+        if (selector === "span.sr-only[data-find-ignore='true']") return this.tagName === "SPAN" &&
+          this.className.split(/\s+/).includes("sr-only") && this.getAttribute("data-find-ignore") === "true";
         if (!selector.startsWith("[")) return selector === this.tagName.toLowerCase();
         const match = /^\[([\w-]+)(?:(\*?=)'([^']*)')?\]$/.exec(selector);
         if (!match) throw new Error("Unsupported DOM fixture selector: " + selector);
@@ -1928,7 +1981,29 @@ function selfTestPreloadDom(injected) {
   const planChip = element("button", { "data-testid": "step-plan-chip", "aria-expanded": "true", "aria-label": "Example $1. Hide plan" });
   const unrelatedPlanLabel = element("button", { "aria-expanded": "true", "aria-label": "Example $1. Hide plan" });
   const protectedPlanChip = element("button", { "data-testid": "step-plan-chip", "aria-expanded": "true", "aria-label": "Example $1. Hide plan", translate: "no" });
+  // The queue header and its editable rows share a protected "message" ancestor.
+  const queueTitle = text("Queued Messages"), queueStatus = text("Sends after agent finishes working");
+  const queueCount = text("1"), queueBody = text("Queued Messages"), queueDraft = text("Send Now");
+  const queueToggle = element("button", { "data-testid": "queued-messages-expand-button", "aria-label": "Collapse queued messages" });
+  const queueSpan = (name, node, attrs = {}) => element("span", { "data-testid": "queued-messages-" + name, ...attrs }, [node]);
+  const queueRegion = (children) => element("div", { "data-testid": "queued-messages-card", role: "region", "aria-label": "Queued messages" }, children);
+  const queueHidden = text("Sends after agent finishes working");
+  const queueOptOut = text("Queued Messages"), queueForeign = text("Queued Messages"), queueNested = text("Queued Messages");
+  const queueStatusElement = queueSpan("status", queueStatus);
+  const queue = queueRegion([
+    element("div", {}, [queueSpan("title", queueTitle), queueSpan("count", queueCount), queueStatusElement, queueToggle]),
+    queueSpan("title", queueOptOut, { translate: "no" }),
+    element("div", { "data-testid": "queued-messages-list" }, [
+      element("div", { "data-queued-msg-id": "fixture" }, [queueBody, queueSpan("title", queueNested)]),
+      element("div", { contenteditable: "true" }, [queueDraft]),
+    ]),
+  ]);
+  const compactQueue = queueRegion([element("div", {}, [
+    queueSpan("title", text("Queued Messages")), queueSpan("count", text("3")),
+    element("span", { class: "sr-only select-none", "data-find-ignore": "true" }, [queueHidden]),
+  ])]);
   const root = element("html", {}, [element("body", {}, [
+    queue, compactQueue, element("div", { "data-message-id": "fixture" }, [queueRegion([queueSpan("title", queueForeign)])]),
     planChip, unrelatedPlanLabel, protectedPlanChip,
     element("div", { "data-testid": "agent-response" }, [chatMarkdown,
       element("div", { "data-testid": "toast-notification" }, [
@@ -1971,6 +2046,24 @@ function selfTestPreloadDom(injected) {
   };
   flush();
   const assert = (condition, message) => { if (!condition) fail("Preload DOM test: " + message); };
+  assert(queueTitle.nodeValue === "Сообщения в очереди", "queue title stayed in English");
+  assert(queueStatus.nodeValue === "Отправка после текущей задачи", "queue status stayed in English");
+  assert(queueHidden.nodeValue === queueStatus.nodeValue, "compact queue accessible status");
+  assert(queue.getAttribute("aria-label") === "Сообщения в очереди", "queue region accessible label");
+  assert(queueToggle.getAttribute("aria-label") === "Свернуть очередь сообщений", "queue collapse control");
+  queueToggle.setAttribute("aria-label", "Expand queued messages");
+  queueTitle.nodeValue = "Queued Messages";
+  queueStatus.nodeValue = "Waiting on Example $1";
+  queueStatusElement.setAttribute("title", queueStatus.nodeValue);
+  queueCount.nodeValue = "12";
+  queueBody.nodeValue = "Sends after agent finishes working";
+  flush();
+  assert(queueToggle.getAttribute("aria-label") === "Развернуть очередь сообщений", "queue expand control");
+  assert(queueTitle.nodeValue === "Сообщения в очереди", "redrawn queue title");
+  assert(queueStatus.nodeValue === "Ожидает Example $1" && queueStatusElement.getAttribute("title") === queueStatus.nodeValue, "queue blocker identity");
+  assert(queueBody.nodeValue === "Sends after agent finishes working" && queueBody.writes === 1 && queueDraft.writes === 0, "queue content changed");
+  assert(queueCount.nodeValue === "12" && queueCount.writes === 1, "queue count changed");
+  assert([queueOptOut, queueForeign, queueNested].every(node => node.writes === 0), "queue translation escaped header");
   assert(attachmentButton.getAttribute("aria-label") === "Открыть C:\\Private\\report.txt", "generated attachment label was not translated");
   assert(mediaImage.getAttribute("alt") === "Медиафайл пользователя 2", "generated media label was not translated");
   assert(privateMessage.nodeValue === "Open C:\\Private\\report.txt" && attachmentName.nodeValue === "Open C:\\Private\\report.txt", "attachment translation changed user text or file name");

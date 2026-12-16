@@ -36,7 +36,7 @@ assert.equal(templateTranslator("Your Plan: value\nPRIVATE_INPUT"), null);
 const golden = [
   ["Version 2.38.0", "Версия 2.38.0"],
   ["Queued Messages", "Сообщения в очереди"],
-  ["Sends after agent finishes working", "Отправится после завершения работы агента"],
+  ["Sends after agent finishes working", "Отправка после текущей задачи"],
   ["Fast", "Быстрая"],
   ["Carbon that may offload routine steps to Hydrogen. Same Carbon-level quality, fewer tokens used.", "Carbon может передавать обычные шаги модели Hydrogen. Качество остается на уровне Carbon, а расход токенов снижается."],
   ["Argon that may offload routine steps to Hydrogen. Same Argon-level quality, fewer tokens used.", "Argon может передавать обычные шаги модели Hydrogen. Качество остается на уровне Argon, а расход токенов снижается."],

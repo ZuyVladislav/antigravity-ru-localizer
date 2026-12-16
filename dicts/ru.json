@@ -3280,7 +3280,7 @@
   "Send message Enter": "Отправить сообщение (Enter)",
   "Send message ↵": "Отправить сообщение (Enter)",
   "Sender Agent": "Агент-отправитель",
-  "Sends after agent finishes working": "Отправится после завершения работы агента",
+  "Sends after agent finishes working": "Отправка после текущей задачи",
   "Sends immediately": "Отправить немедленно",
   "Sent Message": "Отправленное сообщение",
   "Sent to Concierge": "Отправлено консьержу",
