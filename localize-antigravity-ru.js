@@ -1,6 +1,6 @@
 "use strict";
 
-// Local, static Russian UI localization for Google Antigravity 2.41.1.
+// Local, static Russian UI localization for Google Antigravity 2.42.0.
 // It never sends application content to a translator or any remote service.
 // The sole external tool is the open-source @electron/asar package used to
 // unpack and repack Electron's local app.asar archive.
@@ -19,7 +19,7 @@ const COMMAND_MENU = require("./dicts/command-menu-2.38.0.json");
 const createUiTemplateTranslator = require("./scripts/interpolated-copy.js");
 const UI_TEMPLATE_COPY = require("./dicts/ui-template-copy-2.32.1.json");
 const translateUiTemplate = createUiTemplateTranslator(UI_TEMPLATE_COPY);
-const REVIEWED_UI_COPY = require("./dicts/ui-copy-2.41.1.json");
+const REVIEWED_UI_COPY = require("./dicts/ui-copy-2.42.0.json");
 const {
   createReviewedTemplateTranslator, translatePlanChipLabel, translateModelSelectorLabel,
   translateModelEffort, translateOrchestratorPlanner, translateRelativeTimestamp, translateGreeting,
@@ -29,11 +29,14 @@ const priorityUiTemplates = REVIEWED_UI_COPY.templates.filter((frame) => frame.p
 const reviewedUiTemplates = REVIEWED_UI_COPY.templates.filter((frame) => frame.priority !== true);
 const translatePriorityUiTemplate = createReviewedTemplateTranslator(priorityUiTemplates, createUiTemplateTranslator);
 const translateReviewedTemplate = createReviewedTemplateTranslator(reviewedUiTemplates, createUiTemplateTranslator);
+const { createI18nHintsTranslator } = require("./scripts/i18n-hints.js");
+const I18N_HINTS = require("./dicts/i18n-hints-2.42.0.json");
+const translateI18nHint = createI18nHintsTranslator(I18N_HINTS);
 const { sources: UI_FRAGMENT_SOURCES, translateUiFragment } = require("./scripts/ui-fragments.js");
 
 const SCRIPT_DIR = __dirname;
 const ASAR_VERSION = "4.3.2";
-const SUPPORTED_APP_VERSION = "2.41.1";
+const SUPPORTED_APP_VERSION = "2.42.0";
 const START = "/* ANTIGRAVITY_RU_LOCALIZER_START */";
 const END = "/* ANTIGRAVITY_RU_LOCALIZER_END */";
 const MENU_START = "/* ANTIGRAVITY_RU_MENU_START */";
@@ -1068,6 +1071,8 @@ function makePreloadScript(dictionary) {
   const createReviewedTemplateTranslator = ${createReviewedTemplateTranslator.toString()};
   const translatePriorityUiTemplate = createReviewedTemplateTranslator(${JSON.stringify(priorityUiTemplates)}, createUiTemplateTranslator);
   const translateReviewedTemplate = createReviewedTemplateTranslator(${JSON.stringify(reviewedUiTemplates)}, createUiTemplateTranslator);
+  const createI18nHintsTranslator = ${createI18nHintsTranslator.toString()};
+  const translateI18nHint = createI18nHintsTranslator(${JSON.stringify(I18N_HINTS)});
   const translatePlanChipLabel = ${translatePlanChipLabel.toString()};
   const translateModelSelectorLabel = ${translateModelSelectorLabel.toString()};
   const translateModelEffort = ${translateModelEffort.toString()};
@@ -1154,7 +1159,8 @@ function makePreloadScript(dictionary) {
     return (notificationUi && notificationFragments.get(normalized))
       || exact.get(normalized) || lower.get(normalized.toLowerCase())
       || translatePriorityUiTemplate(raw, scoped) || translateScopedUiText(raw, scoped, false)
-      || translateUiTemplate(raw) || translateReviewedTemplate(raw, scoped) || translateScopedUiText(raw, scoped) || null;
+      || translateUiTemplate(raw) || translateReviewedTemplate(raw, scoped)
+      || translateI18nHint(raw, scoped) || translateScopedUiText(raw, scoped) || null;
   };
   const isBlocked = (node, allowFormFieldAttributes = false, allowMarkdownControl = false, queue = null) => {
     const notificationUi = isNotificationUi(node);
@@ -1287,7 +1293,7 @@ function makePreloadScript(dictionary) {
       }
     }
     const activityUi = isActivityTitleUi(element);
-    for (const attribute of ["placeholder", "aria-placeholder", "title", "aria-label", "data-placeholder",
+    for (const attribute of ["placeholder", "aria-placeholder", "title", "aria-label", "aria-description", "data-placeholder", "data-tooltip",
       ...(element.tagName === "IMG" ? ["alt"] : []), ...(activityUi ? ["data-slot-in", "data-slot-out"] : [])]) {
       if (isFormField && attribute !== "placeholder" && attribute !== "aria-placeholder") continue;
       const source = element.getAttribute(attribute);
@@ -1468,7 +1474,7 @@ function makePreloadScript(dictionary) {
   };
   const observe = () => {
     if (refreshCommandMenu) refreshCommandMenu(document.documentElement);
-    new MutationObserver(handleMutations).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["title", "aria-label", "alt", "placeholder", "aria-placeholder", "data-placeholder", "data-slot-in", "data-slot-out"] });
+    new MutationObserver(handleMutations).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["title", "aria-label", "aria-description", "alt", "placeholder", "aria-placeholder", "data-placeholder", "data-tooltip", "data-slot-in", "data-slot-out"] });
     schedule(document.documentElement);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", observe, { once: true });
@@ -1505,16 +1511,70 @@ function patchProjectContextMenu(content, dictionary) {
     if (!dictionary[source]) fail(`Missing project context-menu translation: ${source}`);
     return [`${id}:${source}`, dictionary[source]];
   }));
+  const sharedMenuTranslations = {
+    "copy-link:Copy Link": "Копировать ссылку",
+    "copy-selection:Copy": "Копировать",
+    "copy-selection:Copy Selection": "Копировать выделенное",
+    "open-in-preview:Open in Side Panel": "Открыть на боковой панели",
+    "open-in-builtin-browser:Open in Built-in Browser": "Открыть во встроенном браузере",
+    "open-in-external-browser:Open in External Browser": "Открыть во внешнем браузере",
+    "link-context-menu-open-in:Open In": "Открыть в",
+    "link-context-menu-open-settings:Link Settings": "Настройки ссылок",
+    "link-context-menu-open-settings:Settings": "Настройки",
+    "open-image-in-new-tab:Open Image in New Tab": "Открыть изображение в новой вкладке",
+    "save-image:Save Image": "Сохранить изображение",
+    "copy-image-address:Copy Image Address": "Копировать адрес изображения",
+    "cut:Cut": "Вырезать",
+    "copy:Copy": "Копировать",
+    "paste:Paste": "Вставить",
+    "select-all:Select All": "Выделить все",
+    "comment:Comment": "Комментировать",
+    "quote:Quote": "Цитировать",
+    "back:Back": "Назад",
+    "forward:Forward": "Вперед",
+    "reload:Reload": "Обновить",
+  };
   const injection = `${PROJECT_MENU_START}
     showContextMenu: (items) => {
       // The native menu is rendered by Electron and is outside the DOM localizer.
-      if (Array.isArray(items) && items.some((item) => item?.id === "copy" && item.label === "Copy Project Name")) {
-        const translations = ${JSON.stringify(translations)};
-        items = items.map((item) => {
-          if (item?.type !== "normal" || typeof item.label !== "string") return item;
-          const key = item.id + ":" + item.label;
-          return Object.hasOwn(translations, key) ? { ...item, label: translations[key] } : item;
-        });
+      if (Array.isArray(items)) {
+        const isProjectMenu = items.some((item) => item?.id === "copy" && item.label === "Copy Project Name");
+        const projectMap = ${JSON.stringify(translations)};
+        const sharedMap = ${JSON.stringify(sharedMenuTranslations)};
+        const mapList = (list) => {
+          let changed = false;
+          const mapped = list.map((item) => {
+            if (!item || typeof item !== "object") return item;
+            let next = item;
+            if ((item.type === "normal" || item.type === "submenu" || !item.type) && typeof item.label === "string" && typeof item.id === "string") {
+              const key = item.id + ":" + item.label;
+              const translated = (isProjectMenu && Object.hasOwn(projectMap, key))
+                ? projectMap[key]
+                : (Object.hasOwn(sharedMap, key) ? sharedMap[key] : null);
+              if (translated && translated !== item.label) {
+                next = { ...next, label: translated };
+                changed = true;
+              }
+            }
+            if (Array.isArray(next.items)) {
+              const sub = mapList(next.items);
+              if (sub !== next.items) {
+                next = { ...next, items: sub };
+                changed = true;
+              }
+            }
+            if (Array.isArray(next.submenu)) {
+              const sub = mapList(next.submenu);
+              if (sub !== next.submenu) {
+                next = { ...next, submenu: sub };
+                changed = true;
+              }
+            }
+            return next;
+          });
+          return changed ? mapped : list;
+        };
+        items = mapList(items);
       }
       return electron_1.ipcRenderer.invoke('window:show-context-menu', items);
     },
@@ -1565,6 +1625,8 @@ function patchTray(content) {
     Quit: "Выйти",
     "Connect to WSL": "Подключиться к WSL",
     "Reopen Locally": "Открыть локально",
+    "Review in Hub": "Открыть в Hub",
+    "Stop all desktop agents": "Остановить всех агентов на рабочем столе",
   };
   const createTarget = /function createTray\(actions(?:,\s*onClick)?\) \{/;
   if (createTarget.test(patched)) {
@@ -1602,6 +1664,18 @@ function replaceOptionalFiles(unpacked) {
     ["dist/main.js", "title: 'Confirm Quit',", "title: 'Выход из Antigravity',"],
     ["dist/main.js", "message: 'Are you sure you want to quit?',", "message: 'Выйти из Antigravity?',"],
     ["dist/main.js", "detail: 'There may be agents or background tasks running.',", "detail: 'Агенты и фоновые задачи могут еще выполняться.',"],
+    ["dist/computer/computerTray.js", "'An agent needs your confirmation'", "'Агенту нужно ваше подтверждение'"],
+    ["dist/computer/computerTray.js", "'An agent needs your permission'", "'Агенту нужно ваше разрешение'"],
+    ["dist/computer/desktopTrayController.js", "label: 'Review in Hub'", "label: 'Открыть в Hub'"],
+    ["dist/computer/desktopTrayController.js", "label: 'Stop all desktop agents'", "label: 'Остановить всех агентов на рабочем столе'"],
+    ["dist/webviewBrowser.js", "title: 'Clipboard access',", "title: 'Доступ к буферу обмена',"],
+    ["dist/webviewBrowser.js", "detail: 'Only allow clipboard access if you expect this site to paste text or data.',", "detail: 'Разрешайте доступ к буферу обмена, только если ожидаете вставку текста или данных на этом сайте.',"],
+    ["dist/webviewPopupSecurity.js", "label: 'Connection info…',", "label: 'Сведения о подключении…',"],
+    ["dist/webviewPopupSecurity.js", "title: 'Connection info',", "title: 'Сведения о подключении',"],
+    ["dist/ipcHandlers.js", "message: 'Folder is on the Windows filesystem',", "message: 'Папка находится в файловой системе Windows',"],
+    ["dist/ipcHandlers.js", "title: 'Open workspace',", "title: 'Открыть рабочую область',"],
+    ["dist/ipcHandlers.js", "title: 'Open workspaces',", "title: 'Открыть рабочие области',"],
+    ["dist/ipcHandlers.js", "title: 'Select Download Folder',", "title: 'Выберите папку для загрузок',"],
   ];
   for (const [relativePath, source, replacement] of staticReplacements) {
     const filePath = path.join(unpacked, relativePath);
@@ -2471,6 +2545,7 @@ function explainAuditedUiCopy(value) {
     ["reviewed-template", translatePriorityUiTemplate(raw, true)],
     ["template", translateUiTemplate(raw)],
     ["reviewed-template", translateReviewedTemplate(raw, true)],
+    ["i18n-hint", translateI18nHint(raw, true)],
     ["scoped", translateScopedUiText(raw, true, false)],
     ["generic-prefix", translateScopedUiText(raw)],
   ]) if (translation) return { kind, translation };
