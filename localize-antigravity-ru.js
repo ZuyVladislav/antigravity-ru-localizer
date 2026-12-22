@@ -1054,11 +1054,30 @@ function makePreloadScript(dictionary) {
   ].join(", ");
   const historyButton = "[data-testid='load-older-messages-button']";
   const queueCard = "[data-testid='queued-messages-card']";
+  const queueDragOverlay = "[data-testid='queued-message-drag-overlay']";
+  const queueList = "[data-testid='queued-messages-list']";
+  const queueRow = "div[data-queued-msg-id]";
+  const queueAction = "button[data-queued-action]";
+  const queueDecorators = "[data-testid='queued-decorators']";
+  const queuePlaceholder = "span.text-muted-foreground.line-clamp-2";
   const queueTitle = "[data-testid='queued-messages-title']";
   const queueStatus = "[data-testid='queued-messages-status']";
   const queueToggle = "[data-testid='queued-messages-expand-button']";
   const queueHidden = "span.sr-only[data-find-ignore='true']";
-  const queueControls = [queueCard, queueTitle, queueStatus, queueToggle, queueHidden].join(", ");
+  const queueTextControls = [queueTitle, queueStatus, queueHidden, queuePlaceholder].join(", ");
+  const queueControls = [queueCard, queueTitle, queueStatus, queueToggle, queueHidden, queueRow, queueAction, queuePlaceholder, queueDecorators].join(", ");
+  const messageToolbar = "[data-testid='cascade-system-message-toolbar']";
+  const messageToolbarTime = "span[data-screenshot-volatile='true'][data-tooltip-id]";
+  const messageToolbarLabels = new Map([
+    ["Copy", "Копировать"],
+    ["Copied", "Скопировано"],
+    ["Good response", "Хороший ответ"],
+    ["Bad response", "Плохой ответ"],
+    ["Fork Conversation", "Разветвить диалог"],
+    ["Creating Fork...", "Создание форка..."],
+    ["Insert into main conversation", "Вставить в основной диалог"],
+    ["Unarchive the main conversation to insert", "Верните основной диалог из архива, чтобы вставить"],
+  ]);
 
   const PERMISSION_SCOPES = ${JSON.stringify(PERMISSION_SCOPES)};
   const PERMISSION_PREFIXES = ${JSON.stringify(PERMISSION_PREFIXES)};
@@ -1183,8 +1202,9 @@ function makePreloadScript(dictionary) {
       if (blockedSelectors.some((selector) => {
         if (isTargetFormField && (selector === "input" || selector === "textarea")) return false;
         if (selector === "[data-testid*='message']" && current.matches(historyButton)) return false;
-        // Only the dedicated header pass can ignore these two nodes. Rows still block traversal.
-        if (queue && selector === "[data-testid*='message']" && (current === target || current === queue)) return false;
+        // Only the dedicated protected-control passes can ignore their own known message wrapper nodes.
+        if (queue && selector === "[data-testid*='message']" && (current === target || current === queue ||
+            (queue.matches(queueCard) && current.matches(queueList) && current.closest(queueCard) === queue))) return false;
         return current.matches(selector);
       })) return true;
       const classes = typeof current.className === "string" ? current.className : "";
@@ -1318,10 +1338,68 @@ function makePreloadScript(dictionary) {
     }
   };
   // Never walk the queue as general UI. Its rows contain unsent user input.
+  const translatePrefixedLabel = (value, exactSource, exactRu, prefixSource, prefixRu) => {
+    if (typeof value !== "string") return null;
+    if (value === exactSource) return exactRu;
+    if (prefixSource && value.startsWith(prefixSource)) return prefixRu + value.slice(prefixSource.length);
+    return null;
+  };
+  const translateQueueCancelButton = (button) => {
+    if (!button || button.tagName !== "BUTTON" || button.hasAttribute("data-queued-action")) return;
+    if (!button.closest(queueDecorators)) return;
+    if (button.closest("[translate='no'], [data-ag-localization-skip], [contenteditable='true'], " + markdownRoot + ", [data-message-id], [data-turn-id], .assistant-message, .markdown, .prose, .terminal, .editor-container, pre, code, article")) return;
+    const label = button.getAttribute("aria-label");
+    const translated = translatePrefixedLabel(
+      label, "Cancel Sending Message", "Отменить отправку сообщения",
+      "Cancel sending message: ", "Отменить отправку сообщения: "
+    );
+    if (translated && translated !== label) button.setAttribute("aria-label", translated);
+  };
   const translateQueueControl = (element) => {
+    if (element.matches(queueDecorators)) {
+      for (const button of element.querySelectorAll("button")) translateQueueCancelButton(button);
+    } else if (element.tagName === "BUTTON" && !element.hasAttribute("data-queued-action") && element.closest(queueDecorators)) {
+      translateQueueCancelButton(element);
+      return;
+    }
     const card = element.closest(queueCard);
-    if (!card || card.getAttribute("role") !== "region" || element.closest("[data-queued-msg-id], [data-queued-text-clip]") ||
-        isBlocked(element, false, false, card)) return;
+    const overlay = !card ? element.closest(queueDragOverlay) : null;
+    const queueContainer = card || overlay;
+    if (!queueContainer) return;
+    if (card && card.getAttribute("role") !== "region") return;
+    if (element.closest("[data-queued-text-clip]") || isBlocked(element, false, false, queueContainer)) return;
+    if (element.tagName === "SPAN" && element.matches(queuePlaceholder)) {
+      if (card && !element.closest(queueRow)) return;
+      const node = element.firstChild;
+      if (node?.nodeType === Node.TEXT_NODE && !node.nextSibling) {
+        const value = node.nodeValue;
+        const translated = value === "Empty message" ? exact.get("Empty message") :
+          /^[1-9][0-9]* comments?$/.test(value) ? translationFor(value, false, false, true) : null;
+        if (translated && translated !== value) node.nodeValue = translated;
+      }
+      return;
+    }
+    if (!card) return;
+    if (element.tagName === "DIV" && element.matches(queueRow) && element.closest(queueList)) {
+      const label = element.getAttribute("aria-label");
+      const translated = translatePrefixedLabel(label, "Reorder", "Изменить порядок", "Reorder: ", "Изменить порядок: ");
+      if (translated && translated !== label) element.setAttribute("aria-label", translated);
+      return;
+    }
+    if (element.tagName === "BUTTON" && element.matches(queueAction) && element.closest(queueDecorators) && element.closest(queueRow)) {
+      const action = element.getAttribute("data-queued-action");
+      const label = element.getAttribute("aria-label");
+      const translated = action === "send-now"
+        ? translatePrefixedLabel(label, "Send Now", "Отправить сейчас", "Send now: ", "Отправить сейчас: ")
+        : action === "edit"
+          ? translatePrefixedLabel(label, "Edit", "Изменить", "Edit: ", "Изменить: ")
+          : action === "delete"
+            ? translatePrefixedLabel(label, "Delete", "Удалить", "Delete: ", "Удалить: ")
+            : null;
+      if (translated && translated !== label) element.setAttribute("aria-label", translated);
+      return;
+    }
+    if (element.closest("[data-queued-msg-id]")) return;
     if (element === card || (element.tagName === "BUTTON" && element.matches(queueToggle))) {
       const label = element.getAttribute("aria-label");
       const expected = element === card ? label === "Queued messages" :
@@ -1350,17 +1428,52 @@ function makePreloadScript(dictionary) {
     const translated = tooltip && translate(tooltip);
     if (translated && translated !== tooltip) element.setAttribute("title", translated);
   };
+  const translateMessageToolbarItem = (element, toolbar) => {
+    if (!element || isBlocked(element, false, false, toolbar)) return;
+    if (element.tagName === "SPAN" && element.matches(messageToolbarTime)) {
+      const node = element.firstChild;
+      if (node?.nodeType === Node.TEXT_NODE && !node.nextSibling) {
+        const source = node.nodeValue;
+        const translated = translateRelativeTimestamp(source.trim(), true);
+        if (translated && translated !== source) {
+          node.nodeValue = (source.match(/^\\s*/) || [""])[0] + translated + (source.match(/\\s*$/) || [""])[0];
+        }
+      }
+      return;
+    }
+    if (element.tagName === "BUTTON") {
+      const label = element.getAttribute("aria-label");
+      const translated = messageToolbarLabels.get(label);
+      if (translated && translated !== label) element.setAttribute("aria-label", translated);
+    }
+  };
+  const translateMessageToolbar = (element) => {
+    const toolbar = element.closest(messageToolbar);
+    if (!toolbar) return;
+    if (element === toolbar) {
+      for (const item of toolbar.querySelectorAll("button, " + messageToolbarTime)) {
+        translateMessageToolbarItem(item, toolbar);
+      }
+      return;
+    }
+    translateMessageToolbarItem(element, toolbar);
+  };
   // Translate only known controls embedded in protected content.
   const scanProtectedLabels = (root) => {
-    if (root?.nodeType === Node.TEXT_NODE && root.parentElement?.matches(queueControls)) root = root.parentElement;
+    if (root?.nodeType === Node.TEXT_NODE && root.parentElement?.matches(queueTextControls + ", " + messageToolbarTime)) root = root.parentElement;
     if (!root || root.nodeType !== Node.ELEMENT_NODE || typeof root.querySelectorAll !== "function") return;
     const candidates = [root, ...root.querySelectorAll(
-      "[data-testid='user-message-document-chip'], img[alt], " + markdownTableMenu + ", " + markdownScrollLabel + ", " + sessionControls + ", " + queueControls
+      "[data-testid='user-message-document-chip'], img[alt], " + markdownTableMenu + ", " + markdownScrollLabel + ", " + sessionControls + ", " + queueControls + ", " + messageToolbar + ", " + messageToolbarTime
     )];
     for (const element of candidates) {
       if (!element || element.nodeType !== Node.ELEMENT_NODE) continue;
-      if (element.matches(queueControls)) {
+      if (element.matches(queueControls) || (element.tagName === "BUTTON" && element.closest(queueDecorators))) {
         translateQueueControl(element);
+        continue;
+      }
+      if (element.matches(messageToolbar) || element.matches(messageToolbarTime) ||
+          (element.tagName === "BUTTON" && element.closest(messageToolbar))) {
+        translateMessageToolbar(element);
         continue;
       }
       if (element.matches(sessionControls)) {
@@ -1812,6 +1925,7 @@ function selfTestPreloadDom(injected) {
       parentElement: null, ownerDocument: document,
       get firstChild() { return this.children[0] || null; },
       querySelector(selector) { return this.querySelectorAll(selector)[0] || null; },
+      hasAttribute(name) { return Object.prototype.hasOwnProperty.call(this.attributes, name); },
       getAttribute(name) { return this.attributes[name] ?? null; },
       get textContent() { return this.children.map(child => child.nodeType === Node.TEXT_NODE ? child.nodeValue : child.textContent).join(""); },
       setAttribute(name, value) {
@@ -1838,14 +1952,22 @@ function selfTestPreloadDom(injected) {
       },
       matches(selector) {
         if (selector.includes(",")) return selector.split(",").some(item => this.matches(item.trim()));
-        if (selector === "span.sr-only[data-find-ignore='true']") return this.tagName === "SPAN" &&
-          this.className.split(/\s+/).includes("sr-only") && this.getAttribute("data-find-ignore") === "true";
-        if (!selector.startsWith("[")) return selector === this.tagName.toLowerCase();
-        const match = /^\[([\w-]+)(?:(\*?=)'([^']*)')?\]$/.exec(selector);
-        if (!match) throw new Error("Unsupported DOM fixture selector: " + selector);
-        const actual = this.getAttribute(match[1]);
-        if (!match[2]) return actual !== null;
-        return actual !== null && (match[2] === "*=" ? actual.includes(match[3]) : actual === match[3]);
+        const compound = /^([a-z0-9-]*)((?:\.[a-z0-9_-]+)*)((?:\[[\w-]+(?:(?:\*?=)'[^']*')?\])*)$/i.exec(selector);
+        if (!compound || !selector) throw new Error("Unsupported DOM fixture selector: " + selector);
+        const [, tag, classes, attrs] = compound;
+        if (tag && tag.toLowerCase() !== this.tagName.toLowerCase()) return false;
+        if (classes) {
+          const present = this.className.split(/\s+/);
+          for (const cls of classes.slice(1).split(".")) if (!present.includes(cls)) return false;
+        }
+        if (attrs) {
+          for (const [, name, op, expected] of attrs.matchAll(/\[([\w-]+)(?:(\*?=)'([^']*)')?\]/g)) {
+            const actual = this.getAttribute(name);
+            if (!op) { if (actual === null) return false; }
+            else if (actual === null || (op === "*=" ? !actual.includes(expected) : actual !== expected)) return false;
+          }
+        }
+        return true;
       },
     };
     for (const child of children) child.parentElement = node;
@@ -2063,13 +2185,53 @@ function selfTestPreloadDom(injected) {
   const queueRegion = (children) => element("div", { "data-testid": "queued-messages-card", role: "region", "aria-label": "Queued messages" }, children);
   const queueHidden = text("Sends after agent finishes working");
   const queueOptOut = text("Queued Messages"), queueForeign = text("Queued Messages"), queueNested = text("Queued Messages");
+  const queueEmptyLabel = text("Empty message"), queueCommentsLabel = text("3 comments");
+  const queueRewindText = text("User rewind summary"), queueClipEmpty = text("Empty message"), queueDraftEmpty = text("Empty message");
+  const queueDragEmpty = text("Empty message"), queueDragUser = text("Empty message");
+  const queueSendBtn = element("button", { "data-queued-action": "send-now", "aria-label": "Send now: PRIVATE_msg" });
+  const queueEditBtn = element("button", { "data-queued-action": "edit", "aria-label": "Edit: PRIVATE_msg" });
+  const queueDeleteBtn = element("button", { "data-queued-action": "delete", "aria-label": "Delete" });
+  const queueEmptyRow = element("div", { "data-queued-msg-id": "fixture-empty", role: "group", "aria-label": "Reorder: PRIVATE_msg" }, [
+    element("div", { class: "flex-1 min-w-0 flex flex-row items-center overflow-hidden" }, [
+      element("span", { class: "text-muted-foreground line-clamp-2" }, [queueEmptyLabel]),
+      element("span", { class: "text-muted-foreground line-clamp-2" }, [queueCommentsLabel]),
+      element("span", { class: "text-muted-foreground line-clamp-2" }, [queueRewindText]),
+      element("div", { "data-queued-text-clip": "" }, [element("span", { class: "text-muted-foreground line-clamp-2" }, [queueClipEmpty])]),
+    ]),
+    element("div", { "data-no-drag": "" }, [
+      element("div", { "data-testid": "queued-decorators", "data-no-drag": "" }, [queueSendBtn, queueEditBtn, queueDeleteBtn]),
+    ]),
+  ]);
+  const queueCancelBtn = element("button", { "aria-label": "Cancel sending message: PRIVATE_msg" });
+  const queueCancelStep = element("div", { "data-testid": "user-input-step" }, [
+    element("div", { "data-testid": "queued-decorators" }, [queueCancelBtn]),
+  ]);
+  const queueDragOverlayEl = element("div", { "data-testid": "queued-message-drag-overlay", "aria-hidden": "true" }, [
+    element("div", { class: "flex-1 min-w-0 flex flex-row items-center" }, [
+      element("span", { class: "flex-1 min-w-0 text-muted-foreground line-clamp-2" }, [queueDragEmpty]),
+      element("div", { "data-queued-text-clip": "" }, [element("span", { class: "text-muted-foreground line-clamp-2" }, [queueDragUser])]),
+    ]),
+  ]);
+  const toolbarTime = text("3m ago"), toolbarProtectedTime = text("3m ago");
+  const toolbarCopyBtn = element("button", { "aria-label": "Copy", "data-tooltip-id": "copy-1" });
+  const toolbarGoodBtn = element("button", { "aria-label": "Good response", "data-tooltip-id": "good-1" });
+  const toolbarForkBtn = element("button", { "aria-label": "Fork Conversation", "data-tooltip-id": "fork-1" });
+  const toolbarCustomBtn = element("button", { "aria-label": "PRIVATE_custom_action" });
+  const systemMessageToolbar = element("fieldset", { class: "min-w-0" }, [
+    element("div", { "data-testid": "cascade-system-message-toolbar" }, [
+      toolbarCopyBtn, toolbarGoodBtn, toolbarForkBtn, toolbarCustomBtn,
+      element("span", { "data-screenshot-volatile": "true", "data-tooltip-id": "time-1", class: "text-sm text-muted-foreground select-none px-1 whitespace-nowrap" }, [toolbarTime]),
+      element("span", { "data-screenshot-volatile": "true", "data-tooltip-id": "time-2", translate: "no", class: "text-sm text-muted-foreground select-none px-1 whitespace-nowrap" }, [toolbarProtectedTime]),
+    ]),
+  ]);
   const queueStatusElement = queueSpan("status", queueStatus);
   const queue = queueRegion([
     element("div", {}, [queueSpan("title", queueTitle), queueSpan("count", queueCount), queueStatusElement, queueToggle]),
     queueSpan("title", queueOptOut, { translate: "no" }),
     element("div", { "data-testid": "queued-messages-list" }, [
       element("div", { "data-queued-msg-id": "fixture" }, [queueBody, queueSpan("title", queueNested)]),
-      element("div", { contenteditable: "true" }, [queueDraft]),
+      queueEmptyRow,
+      element("div", { contenteditable: "true" }, [queueDraft, element("span", { class: "text-muted-foreground line-clamp-2" }, [queueDraftEmpty])]),
     ]),
   ]);
   const compactQueue = queueRegion([element("div", {}, [
@@ -2077,7 +2239,7 @@ function selfTestPreloadDom(injected) {
     element("span", { class: "sr-only select-none", "data-find-ignore": "true" }, [queueHidden]),
   ])]);
   const root = element("html", {}, [element("body", {}, [
-    queue, compactQueue, element("div", { "data-message-id": "fixture" }, [queueRegion([queueSpan("title", queueForeign)])]),
+    queue, compactQueue, queueDragOverlayEl, queueCancelStep, systemMessageToolbar, element("div", { "data-message-id": "fixture" }, [queueRegion([queueSpan("title", queueForeign)])]),
     planChip, unrelatedPlanLabel, protectedPlanChip,
     element("div", { "data-testid": "agent-response" }, [chatMarkdown,
       element("div", { "data-testid": "toast-notification" }, [
@@ -2138,6 +2300,34 @@ function selfTestPreloadDom(injected) {
   assert(queueBody.nodeValue === "Sends after agent finishes working" && queueBody.writes === 1 && queueDraft.writes === 0, "queue content changed");
   assert(queueCount.nodeValue === "12" && queueCount.writes === 1, "queue count changed");
   assert([queueOptOut, queueForeign, queueNested].every(node => node.writes === 0), "queue translation escaped header");
+  assert(queueEmptyLabel.nodeValue === "Пустое сообщение" && queueEmptyLabel.writes === 1, "queued empty message placeholder was not translated");
+  assert(queueCommentsLabel.nodeValue === "3 комментария" && queueCommentsLabel.writes === 1, "queued comments placeholder was not translated");
+  assert(queueDragEmpty.nodeValue === "Пустое сообщение" && queueDragEmpty.writes === 1, "queued drag overlay empty placeholder was not translated");
+  assert([queueRewindText, queueClipEmpty, queueDraftEmpty, queueDragUser].every(node => node.writes === 0), "queued placeholder translation changed user text");
+  assert(queueEmptyRow.getAttribute("aria-label") === "Изменить порядок: PRIVATE_msg", "queued row reorder label did not preserve message");
+  assert(queueSendBtn.getAttribute("aria-label") === "Отправить сейчас: PRIVATE_msg", "queued send-now button label failed");
+  assert(queueEditBtn.getAttribute("aria-label") === "Изменить: PRIVATE_msg", "queued edit button label failed");
+  assert(queueDeleteBtn.getAttribute("aria-label") === "Удалить", "queued delete button label failed");
+  assert(queueCancelBtn.getAttribute("aria-label") === "Отменить отправку сообщения: PRIVATE_msg", "queued cancel button label failed");
+  queueEmptyLabel.nodeValue = "Empty message";
+  queueEmptyRow.setAttribute("aria-label", "Reorder");
+  queueEditBtn.setAttribute("aria-label", "Edit");
+  queueDeleteBtn.setAttribute("aria-label", "Delete: PRIVATE_2");
+  queueSendBtn.setAttribute("aria-label", "Send Now");
+  queueCancelBtn.setAttribute("aria-label", "Cancel Sending Message");
+  flush();
+  assert(queueEmptyLabel.nodeValue === "Пустое сообщение", "redrawn queued empty placeholder");
+  assert(queueEmptyRow.getAttribute("aria-label") === "Изменить порядок", "updated queued reorder label");
+  assert(queueEditBtn.getAttribute("aria-label") === "Изменить" && queueDeleteBtn.getAttribute("aria-label") === "Удалить: PRIVATE_2" && queueSendBtn.getAttribute("aria-label") === "Отправить сейчас", "updated queued action labels");
+  assert(queueCancelBtn.getAttribute("aria-label") === "Отменить отправку сообщения", "updated queued cancel label");
+  assert(toolbarTime.nodeValue === "3 мин. назад" && toolbarTime.writes === 1, "system message toolbar relative time was not translated");
+  assert(toolbarProtectedTime.nodeValue === "3m ago" && toolbarProtectedTime.writes === 0, "system message toolbar time bypassed opt-out");
+  assert(toolbarCopyBtn.getAttribute("aria-label") === "Копировать" && toolbarGoodBtn.getAttribute("aria-label") === "Хороший ответ" && toolbarForkBtn.getAttribute("aria-label") === "Разветвить диалог", "system message toolbar buttons were not translated");
+  assert(toolbarCustomBtn.getAttribute("aria-label") === "PRIVATE_custom_action", "system message toolbar touched unknown button");
+  toolbarTime.nodeValue = "just now";
+  toolbarCopyBtn.setAttribute("aria-label", "Copied");
+  flush();
+  assert(toolbarTime.nodeValue === "только что" && toolbarCopyBtn.getAttribute("aria-label") === "Скопировано", "updated system message toolbar state was missed");
   assert(attachmentButton.getAttribute("aria-label") === "Открыть C:\\Private\\report.txt", "generated attachment label was not translated");
   assert(mediaImage.getAttribute("alt") === "Медиафайл пользователя 2", "generated media label was not translated");
   assert(privateMessage.nodeValue === "Open C:\\Private\\report.txt" && attachmentName.nodeValue === "Open C:\\Private\\report.txt", "attachment translation changed user text or file name");
