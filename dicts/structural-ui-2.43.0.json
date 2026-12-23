@@ -1,0 +1,586 @@
+{
+  "appVersion": "2.43.0",
+  "sourceBundleSha256": "3daa6e17dce5426b6ce4672f7603f8bb2d0fb0b1e13eca01ae42e1f5e7710fa7",
+  "literals": [
+    {
+      "sha256": "15d1ef98e5f07d6b3a6daa18fb251b602017b5618961148ce0f61e3ba6e63d3b",
+      "category": "preserved",
+      "reason": "Таблица стилей"
+    },
+    {
+      "sha256": "995cf20a9c45daaf0a2cc31e85c290032ced97aadbac6c9d625595f5ce0ed427",
+      "category": "preserved",
+      "reason": "Значение свойства HTML и CSS в разметке"
+    },
+    {
+      "sha256": "ec6d1399b7bba546ca26759b998ca4e31228b56f3a022af0294ffedc47dbc7b0",
+      "category": "preserved",
+      "reason": "Технический префикс команд antigravity."
+    },
+    {
+      "sha256": "8a8bf59dcb42c37e2be1296d0ad33476893e157a8f9655831c6aeb6875674b8f",
+      "category": "preserved",
+      "reason": "Имя класса оформления"
+    },
+    {
+      "sha256": "4eb6c64565c71e67a13ed8eb420fcbf7c9bf9ddf95da5385e1ca1ac9eb7b6523",
+      "category": "preserved",
+      "reason": "Имя класса оформления"
+    },
+    {
+      "sha256": "51cf67d0185bdc83b844f01cf602a7400f0e1c22e6e4da908b417f68e559f9ac",
+      "category": "preserved",
+      "reason": "Имена классов оформления"
+    },
+    {
+      "sha256": "3ddae5b2270c450497ed3cfb995cb74669784dbef71cfff3f9ec60109c208d96",
+      "category": "preserved",
+      "reason": "Имена классов оформления"
+    },
+    {
+      "sha256": "703f4fe5737666a5b1dff1aa583093362b6b2d7842606b7f468d778ad98d21d9",
+      "category": "preserved",
+      "reason": "Имена классов оформления"
+    },
+    {
+      "sha256": "13b3fff5f17e831039c4a4064bd71480a087e23744b6ba1d5cf284c618b57a90",
+      "category": "preserved",
+      "reason": "Имена классов оформления"
+    },
+    {
+      "sha256": "42fcbae24558b4aab2277c6819099143e25883ce1abd24014fe14e0e1279d474",
+      "category": "preserved",
+      "reason": "Имена классов оформления"
+    },
+    {
+      "sha256": "bc0b102041ec76018f9625ead1e2cfdd439a8e89aaaa12a3899b9b4029b2bf68",
+      "category": "preserved",
+      "reason": "Имя класса оформления"
+    },
+    {
+      "sha256": "af437cf8caed3e5176af028c40a62af1291c7969025a1c14b064c6730e162c1d",
+      "category": "preserved",
+      "reason": "Название продукта VS Code"
+    },
+    {
+      "sha256": "2ba838a9da833ca480019d605a098547cadbe10cae28f58ba0be630a9c337616",
+      "category": "preserved",
+      "reason": "Пример синтаксиса .env"
+    },
+    {
+      "sha256": "7de642d8c390f9387772d1a5a4aabb1f80ba4de375e24b91e4abc5cf3792ab29",
+      "category": "preserved",
+      "reason": "Пример синтаксиса .env"
+    },
+    {
+      "sha256": "7d8251d5215fd62fc2141efb9b4e7518848548d4bb752708d6e9b92ab1fecf5d",
+      "category": "preserved",
+      "reason": "Встроенная таблица стилей"
+    },
+    {
+      "sha256": "3a3d3cc54d3432188c648a15a78d193ec930bbd154d77faab802d7e6f1c3c2eb",
+      "category": "preserved",
+      "reason": "Классы оформления"
+    },
+    {
+      "sha256": "5d537f70f7574a87f280939df2adbe997b771881f834dc0fb673423d70076067",
+      "category": "preserved",
+      "reason": "Классы оформления"
+    },
+    {
+      "sha256": "ac38236779dab3b85a504e65b07e386fb31c20b96645b584b2fb3f626e3f7cbd",
+      "category": "preserved",
+      "reason": "Классы оформления"
+    },
+    {
+      "sha256": "c160a798e2314065b8cbdbd340134d798ce13684dab86add820071ad5b2bbd39",
+      "category": "preserved",
+      "reason": "Классы оформления"
+    },
+    {
+      "sha256": "ed1336700cf2c86d7e1ead15e3ccfb82cdadd4a97584f8702896c32dd4a38253",
+      "category": "preserved",
+      "reason": "Классы оформления"
+    },
+    {
+      "sha256": "c2291b87dc03a58d8d34f3aeaa4bb263abf1d4f796aa41119ce0a10581d79224",
+      "category": "preserved",
+      "reason": "Исходный текст заготовки пользовательского запроса в редакторе."
+    },
+    {
+      "sha256": "aeb67470ef7373b4cf040c4c318e02b8cb6509ce8ec3e0b709c17d73a5a7862c",
+      "category": "preserved",
+      "reason": "Роль элемента ввода"
+    },
+    {
+      "sha256": "61b8943bdec1893b71897e1e1052e29b2483dc96e1e4c4ab232a45b5c83e393f",
+      "category": "preserved",
+      "reason": "Имя файла снимка экрана"
+    },
+    {
+      "sha256": "395c926419c4973be6ef15c0ba0094b5eea71d1d2bf8e2c8e02ad5adef6b97ee",
+      "category": "preserved",
+      "reason": "Служебный адрес Chrome"
+    },
+    {
+      "sha256": "cd399e45793157fc08fc8b341bb22b74d1bbe67c493b783c591db1b0b3701eeb",
+      "category": "preserved",
+      "reason": "Внутренняя инструкция для распознавания речи"
+    },
+    {
+      "sha256": "5a0d30ff2d15d7a9f14764da049c73265eca4fda36d68e74d9934b1bb8fc4bcf",
+      "category": "preserved",
+      "reason": "Название модели"
+    },
+    {
+      "sha256": "e626775c5e16991c85924ebd6251aa48c89a0268a68b58defd4b0317195202ab",
+      "category": "preserved",
+      "reason": "Название модели"
+    },
+    {
+      "sha256": "29a9be0617559d3119b7996474f7cdcf5a07be343d18252b9df87cf2c749dd8d",
+      "category": "preserved",
+      "reason": "Идентификатор инструмента"
+    },
+    {
+      "sha256": "21172ffa6d75e5cb49fa827466a52a49e2ba2d6b7a0c4f0538b81b78df75d1b1",
+      "category": "preserved",
+      "reason": "Пример адреса входа"
+    },
+    {
+      "sha256": "7a930d27a3f5c4643da88c179444484068237d328d99eae2f4cfe1939416d3cf",
+      "category": "preserved",
+      "reason": "Пример адреса сервера MCP"
+    },
+    {
+      "sha256": "c380ca960ec9a8f9e4cd1b021915240a125419360ae218a4e2b59d49daae6a26",
+      "category": "preserved",
+      "reason": "Стили боковой панели"
+    },
+    {
+      "sha256": "19eb4e1eac2c0bbbf1f1b2fad1aa823b90c9d5e90312baaf21471699b0cebf3f",
+      "category": "preserved",
+      "reason": "Название модели"
+    },
+    {
+      "sha256": "0f94d04f9a39bf7939d07bd5824653b7f8b199f57178df765872a076d834d996",
+      "category": "preserved",
+      "reason": "Название модели"
+    },
+    {
+      "sha256": "37b1e91016d3218655d4ff940e481863a0fb8c0ae8534a89bd0c05946ce483d6",
+      "category": "preserved",
+      "reason": "Название модели"
+    },
+    {
+      "sha256": "53ee382cccd9954dbec535a22b4e830fa5b37399310fd81e474f4b8bdb9f2dda",
+      "category": "preserved",
+      "reason": "Служебное сообщение диагностики"
+    },
+    {
+      "sha256": "00881581344bb2becd5e38b88dec49386e57a4796678131cf01d2c51b3cb44df",
+      "category": "preserved",
+      "reason": "CSS-анимация курсора"
+    },
+    {
+      "sha256": "51d02c9c50e057a95b16a4483d7ed7347a6ca09665a5380ec5295fb611e49ef2",
+      "category": "preserved",
+      "reason": "Название продукта Gerrit"
+    },
+    {
+      "sha256": "238120605a13968e258061b69a9cd41bcf4a2e2be5eebb4dc955f745e1781f59",
+      "category": "preserved",
+      "reason": "Обозначение клавиши Tab"
+    },
+    {
+      "sha256": "a56726cde84dae1575d9b7635e29470f03d606e486e96d7baeba00e2738be635",
+      "category": "preserved",
+      "reason": "Маркер блока кода Markdown"
+    },
+    {
+      "sha256": "7bc83557a73f4f2efc466eb3a1947b0a445baa381b8c1d8fcef543123994219e",
+      "category": "preserved",
+      "reason": "External billing URL"
+    },
+    {
+      "sha256": "94fae5d8ff3f60da82a6c956edac23d2177b136bc2d04e41a3aece5fe5ffe3e2",
+      "category": "preserved",
+      "reason": "Technical manifest filename"
+    },
+    {
+      "sha256": "bdb72e6e68b80f9ed3bbdb0ad1d2f8b4fac8ade379eb82182de40a3357a2d3b3",
+      "category": "preserved",
+      "reason": "Repository URL placeholder example"
+    },
+    {
+      "sha256": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
+      "category": "preserved",
+      "reason": "Default Git branch placeholder example"
+    },
+    {
+      "sha256": "d5d541f76baaef3e05416082fc92f0d0f7a94092c2b1262be6bde9f44724a1f2",
+      "category": "preserved",
+      "reason": "Relative plugin path placeholder example"
+    },
+    {
+      "sha256": "2068c41a378308b4c8e98bebe40f6694c6a8a5f2293fb0ecb0ec1f99a713035e",
+      "category": "preserved",
+      "reason": "External localization URL"
+    }
+  ],
+  "templates": [
+    {
+      "sha256": "1c4f2b06371f5e8b42d4f0a25ced2e895b3256d4711275e1ec42fcd4f7878d90",
+      "category": "ui",
+      "sample": "Missing Worker RPC batch result for sample-1 (id=sample-2)",
+      "expected": "Нет результата пакетного вызова RPC для sample-1 (идентификатор sample-2)"
+    },
+    {
+      "sha256": "a8615ce8cae4baa9cfae13eba660ba60bb790b53a3cc48c16761934ae3aaaca0",
+      "category": "ui",
+      "sample": "Waiting for approval to sample-1",
+      "expected": "Ожидается подтверждение: sample-1"
+    },
+    {
+      "sha256": "682f8583974de82e2d1bfe2fa0052dc39289b2b8f0e3756734a01f9c623a59ad",
+      "category": "preserved",
+      "reason": "Фигурные скобки вокруг вставленного значения в отладочном выводе"
+    },
+    {
+      "sha256": "d16690cc96e7abb7616615175698dbbf7a98761673d402295024b46dab29dae0",
+      "category": "preserved",
+      "reason": "Динамические значения таблицы стилей"
+    },
+    {
+      "sha256": "46505177a182fdb45cc56373a2522e0e1fb91e56d51a86b42080d5db71b9ee7d",
+      "category": "preserved",
+      "reason": "Разделитель двух значений без переводимого текста"
+    },
+    {
+      "sha256": "14f25033b0283ec0f9a744d792b1494ea25fd3a922209dbc83df1f562af44413",
+      "category": "ui",
+      "sample": "sample-1 days",
+      "expected": "sample-1 дн."
+    },
+    {
+      "sha256": "fce5b8a826b577a8882bca70aa73fe5e38195252e08d74f7e22cfca59f0fa658",
+      "category": "ui",
+      "sample": "Failed to load page sample-1: sample-2",
+      "expected": "Не удалось загрузить страницу sample-1: sample-2"
+    },
+    {
+      "sha256": "513b980c49d8ecb87fd1fc9642efe13f06d5ea2c080edc01419843b9cba30a22",
+      "category": "ui",
+      "sample": "Permission: sample-1",
+      "expected": "Разрешение: sample-1"
+    },
+    {
+      "sha256": "3acdf476515fd46b9ee1c05aabaea20fed0892fce37208d09a5ea4aaf4b4ac16",
+      "category": "ui",
+      "sample": "sample-1 of sample-2 steps done",
+      "expected": "Шагов выполнено: sample-1 из sample-2"
+    },
+    {
+      "sha256": "cc9989f1dc293acdd00b44daee9353a74bacd94732453503f394602205f1e081",
+      "category": "ui",
+      "sample": "· +sample-1 more",
+      "expected": "· Еще sample-1"
+    },
+    {
+      "sha256": "3b9f3dd8e9ddddebcf50baf32bb876010862961e1af9a1c3449631ced8411bfc",
+      "category": "ui",
+      "sample": "sample-1 agents are working quietly in the background. Anything that needs your input will show up here.",
+      "expected": "Агенты в фоне: sample-1. Здесь появится все, что требует вашего ответа."
+    },
+    {
+      "sha256": "e16e600fd8cfb0f1801755fd15f54a676b949469847daf1a9675266094f9e2c2",
+      "category": "ui",
+      "sample": "sample-1 needing your input",
+      "expected": "Нужен ваш ответ: sample-1"
+    },
+    {
+      "sha256": "65b7b3b573d52c7c1984fb9a818462234a396f8246cc1c32ead0a3739bd7a87a",
+      "category": "preserved",
+      "reason": "Исходный текст заготовки пользовательского запроса в редакторе."
+    },
+    {
+      "sha256": "3e004f2d34cd1d445d067805157d03b73e7ba96190dcecf7608e1c170d7b5f52",
+      "category": "preserved",
+      "reason": "Диагностика HTTP"
+    },
+    {
+      "sha256": "bf060bbcd96c205aed4498267063bb3504448850ff0d310064f71fc1f4cb35b1",
+      "category": "preserved",
+      "reason": "Числовой индикатор"
+    },
+    {
+      "sha256": "7e169b59ab548d3eff310c3cb8f11345916334d2d70a5b8723c97c327e93dfc1",
+      "category": "preserved",
+      "reason": "Сочетание двух готовых подписей"
+    },
+    {
+      "sha256": "06f3a5421a35e75e2f7ce25eaeb86b47cc0a589f87f2f2e1532c76229dba50d0",
+      "category": "ui",
+      "sample": "Imported 3 cookies for 2 sites; couldn't import example.net, other.test.",
+      "expected": "Импортировано файлов cookie: 3. Сайтов: 2. Не удалось импортировать для example.net, other.test."
+    },
+    {
+      "sha256": "7225e9ca90bd68e463b65cd27e50e272257a8c3c8e077073fe30b83d14a66c51",
+      "category": "ui",
+      "sample": "Imported 1 cookie for example.org from Alex. No cookies found for example.net in Chrome.",
+      "expected": "Импортировано файлов cookie: 1. Сайт: example.org. Профиль: Alex. В Chrome нет файлов cookie для example.net."
+    },
+    {
+      "sha256": "2e0ae57aa54ec8c4087e83de9ffe53a460829698efd0123029e8b64f57264676",
+      "category": "ui",
+      "sample": "Couldn't import cookies for example.org. Try again.",
+      "expected": "Не удалось импортировать файлы cookie для example.org. Повторите попытку."
+    },
+    {
+      "sha256": "cebdad67e92881afe5bbdf35a3773515fe175d279c3c5ba7c5fc234a50627892",
+      "category": "ui",
+      "sample": "Show Example in sidebar",
+      "expected": "Показать «Example» в боковой панели"
+    },
+    {
+      "sha256": "de7247bf73d6ba947fe7584f51c89a870dc36bd8366d4908e81af8972c6c4ef4",
+      "category": "ui",
+      "sample": "Hide Example from sidebar",
+      "expected": "Скрыть «Example» в боковой панели"
+    },
+    {
+      "sha256": "3194c7da7a4c4dc5d1cfd3b78f10a7b653ed435168a5a61a38564f247573874a",
+      "category": "ui",
+      "sample": "Updated Example. Paused to review changes.",
+      "expected": "Обновлено: Example. Приостановлено для проверки изменений."
+    },
+    {
+      "sha256": "e8c8dc6f455de8e90457c8e4a9341f4b6e3bbd59583f5d1d75d1ad6ea62e7ccf",
+      "category": "ui",
+      "sample": "Updated Example",
+      "expected": "Обновлено: Example"
+    },
+    {
+      "sha256": "58700082e327c51671f8e282e289210cbad6c6e6736ee29149cb52f84842d3f6",
+      "category": "ui",
+      "sample": "Failed to update Example",
+      "expected": "Не удалось обновить Example"
+    },
+    {
+      "sha256": "e200e16943fb25d27e9a4261b6a0a9e22f78bbd9b01cfc0d225cb0bf9ca91f24",
+      "category": "ui",
+      "sample": "Updating Example",
+      "expected": "Обновление Example"
+    },
+    {
+      "sha256": "264d42f269ac86375b7704f98c40a2e1201b55c9511f192ffc9345d98c76ad19",
+      "category": "ui",
+      "sample": "Update Example",
+      "expected": "Обновить Example"
+    }
+  ],
+  "legacyLiteralExclusions": [
+    {
+      "source": "element",
+      "reason": "Внутреннее имя компонента или поля"
+    },
+    {
+      "source": "inline",
+      "reason": "Внутреннее имя компонента или поля"
+    },
+    {
+      "source": "RoundedIcon",
+      "reason": "Внутреннее имя компонента или поля"
+    },
+    {
+      "source": "MentionBlock",
+      "reason": "Внутреннее имя компонента или поля"
+    },
+    {
+      "source": "ChatComposerDictation",
+      "reason": "Внутреннее имя компонента или поля"
+    },
+    {
+      "source": "InlinePill",
+      "reason": "Внутреннее имя компонента или поля"
+    },
+    {
+      "source": "Kind",
+      "reason": "Внутреннее имя компонента или поля"
+    },
+    {
+      "source": "WorkerId",
+      "reason": "Внутреннее имя компонента или поля"
+    },
+    {
+      "source": "Failed to normalize copied clipboard content:",
+      "reason": "Диагностика плагина редактора"
+    },
+    {
+      "source": "DecoratorPastePlugin: resolve timeout",
+      "reason": "Диагностика плагина редактора"
+    },
+    {
+      "source": "DecoratorPastePlugin: failed to resolve",
+      "reason": "Диагностика плагина редактора"
+    },
+    {
+      "source": "DriveLinkPlugin: resolve timeout",
+      "reason": "Диагностика плагина редактора"
+    },
+    {
+      "source": "Failed to fetch media for revert:",
+      "reason": "Диагностика плагина редактора"
+    },
+    {
+      "source": "text-blue-500",
+      "reason": "Классы CSS"
+    },
+    {
+      "source": "text-purple-500",
+      "reason": "Классы CSS"
+    },
+    {
+      "source": "text-teal-700 dark:text-teal-500",
+      "reason": "Классы CSS"
+    },
+    {
+      "source": "text-green-600 dark:text-green-500",
+      "reason": "Классы CSS"
+    },
+    {
+      "source": "text-amber-700 dark:text-amber-500",
+      "reason": "Классы CSS"
+    },
+    {
+      "source": "text-orange-600 dark:text-orange-500",
+      "reason": "Классы CSS"
+    },
+    {
+      "source": "text-red-600 dark:text-red-500",
+      "reason": "Классы CSS"
+    },
+    {
+      "source": "text-indigo-500",
+      "reason": "Классы CSS"
+    },
+    {
+      "source": "flex flex-col gap-1.5 w-full max-w-[420px] px-1 sm:px-2 min-w-0",
+      "reason": "Классы CSS"
+    },
+    {
+      "source": "font-semibold text-foreground text-sm sm:text-base leading-snug break-words",
+      "reason": "Классы CSS"
+    },
+    {
+      "source": "text-sm text-muted-foreground leading-relaxed break-words",
+      "reason": "Классы CSS"
+    },
+    {
+      "source": "font-medium text-foreground text-sm break-words flex-1 min-w-0",
+      "reason": "Классы CSS"
+    },
+    {
+      "source": "basis-full text-sm text-muted-foreground leading-snug break-words",
+      "reason": "Классы CSS"
+    },
+    {
+      "source": "Alt+Shift+ArrowUp Alt+Shift+ArrowDown",
+      "reason": "Комбинации клавиш"
+    },
+    {
+      "source": "VS Code",
+      "reason": "Название продукта или модели"
+    },
+    {
+      "source": "Gemini Flash Lite",
+      "reason": "Название продукта или модели"
+    },
+    {
+      "source": "Gemini Flash",
+      "reason": "Название продукта или модели"
+    },
+    {
+      "source": "Gemini Pro",
+      "reason": "Название продукта или модели"
+    },
+    {
+      "source": "Bearer",
+      "reason": "Тип авторизации HTTP"
+    },
+    {
+      "source": "LoadMoreButton",
+      "reason": "Внутреннее имя компонента"
+    },
+    {
+      "source": "SetAutoContext only accepts scope items and whitespace text chunks",
+      "reason": "Внутреннее диагностическое сообщение"
+    },
+    {
+      "source": "MenuItem",
+      "reason": "Роль элемента доступности"
+    },
+    {
+      "source": "Menu",
+      "reason": "Роль элемента доступности"
+    },
+    {
+      "source": "NotificationsOffIcon",
+      "reason": "Internal React icon component displayName"
+    },
+    {
+      "source": "ReviewChangesSection",
+      "reason": "Internal React section component displayName"
+    },
+    {
+      "source": "Google",
+      "reason": "Vendor brand name"
+    },
+    {
+      "source": "main",
+      "reason": "Default Git branch placeholder example"
+    },
+    {
+      "source": "plugins/expo",
+      "reason": "Relative plugin path placeholder example"
+    }
+  ],
+  "legacyTemplateSha256": [
+    "0195a836334f000bdd3ad19826338318f1dd32f6c4bdd770087f25f2e400b008",
+    "0f0699cb44fc1c6ca216662ae63985e4b3e0e7d51c38e9732a365d6d5dcdd8fa",
+    "0f3ffc67e921bff8cda4864d90213d045e62ae6476b895e8f81b107676e8a69b",
+    "1de105213170855f5548f4337612265cace36d28c5b0c5015e8b23593df039e2",
+    "273751ddb5f984bbcfadf75dd9948ff070fa066a9ed95f5ceff0499d7a6f3a12",
+    "2f73e2cba76fe2247ac142a3579de81aacadc28a736bd72dcf902c18df357893",
+    "4442aaa40b169c6f3c946f7d38472a1a4632fa7b7fa3a85241cf41f611b816f3",
+    "47f127cd2f67b0bad27f2fa915934da8ea262252c1160ad0deb2d52fb47542da",
+    "4a65c53d0f5484373a03767dde207942fab00e788578d82a0ac841f70d72de2f",
+    "5d4ccf27876759de4e398330a5e4848b1ccc35db12b1e7b6514f2902d6aec605",
+    "5dc703e5f6e5807fd18725493daff293717dcc451c78db89c0d411046492cbe4",
+    "7100795a6c8e09e3cedeca0abff88ea7e1bc2dd218d2c97b13f64811b0247117",
+    "75261d9e27f10b27467f861d02ee11e0c11b980baa6330ce3f53701421a3d8e8",
+    "7564536ac879486970c49b7455b79902d1ae07956a5c6c9b2ba8d4ee168abeac",
+    "79378ebdc9dfb10ce886f997f78a6e7193ad848f25479ebe38f217b1473a9c03",
+    "95f6010eb46bb23c939855a069069ea0ff81f80775b90e5deb644113a58a3221",
+    "9c8f78c1d13ce005f6876be2b0cb0c62656dc712e3ab0274397c5ebfadf43318",
+    "a8635123fba27ef3d82360ce42be5890277053fd55393832b53a7849bf63d437",
+    "b646aef0c5acc062724f99d4bbefd5e3d8d80d2cb43fc4b356bc61fb0629855d",
+    "bb349f8b63ce1abd83b8da61ba167e155d671c1581caea7498db5fed780f3760",
+    "c2ad214a9c4ffaef5f6492797d11064a3a2e7a526e1ec58a7f5f75f5095b95bf",
+    "d4c0b8a035147ff1217b0bab0f7fffbe8ce1c7555aba9d5538455771a65148e1",
+    "dd2169b506c76c599a5fadf45386785f89b69cd46cf77d861d221c4caec9e0b7",
+    "e1eba0cc9f8cf47aa01855f520fae5cc459d70e92577b85e73c428c7178e4d19",
+    "e6e313e8a59b21335f1a90ffdd1cf7a22a565c135a832f8a8172e109d214652b",
+    "f25b41282e6a9cd63e9c2abec1c75f80a6b3eb7ad173c0cd39fa49498b18f30b",
+    "fe739a5ee6ebdc19067726728a7a723c920f9d889c9fed323008e3e6523192c4",
+    "5a949d7e18a97f0d356767929df1bc06736dcfe32321735e808c55f7b7a6685d",
+    "a77170d2c90babaa4f317d754c74f86c70ea136fc73f1a182abcebc574a96bbc",
+    "56c0e1f8549aa42d6e486b031294210d97d13ff5bc05c87a79dd45ac39b5b80b",
+    "368da7a4ba13a2084b276d80d3b790b254e090e5ae49119da50ad0acf71e7db7",
+    "1948cde17512664f8d493ad6de4e83c99d30f90349138a55952693a2b73cf7be",
+    "f26fb96e327f4c35e4b88536b4a569ffac31746cbd895142a4c6739e00c53429",
+    "963e3bb2c6869a960aadedec25936444786d7d2a0769fa163028ffeb6f52253c",
+    "c98d40b44606c8bacf906306768da3a5dc8fa8059b6a113c7500fd035a5ff83e",
+    "4c33b11fcc600b53934a9830850ee4b7ecc9fe6ab87a1fc83557c5f5f890ef72"
+  ]
+}

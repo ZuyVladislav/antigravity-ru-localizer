@@ -6,7 +6,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const { translateAuditedUiCopy: translate } = require("../localize-antigravity-ru.js");
 const { createI18nHintsTranslator } = require("./i18n-hints.js");
-const spec = require("../dicts/i18n-hints-2.42.0.json");
+const spec = require("../dicts/i18n-hints-2.43.0.json");
 
 const hint = createI18nHintsTranslator(spec);
 const serialized = vm.runInNewContext("(" + createI18nHintsTranslator.toString() + ")")(spec);
@@ -64,6 +64,12 @@ const checks = [
   ["Imported 2 cookies from Chrome and reloaded example.org.",
    "Импортировано 2 файла cookie из Chrome, страница example.org обновлена."],
   ["Remote active (3)", "Удаленных устройств: 3"],
+  ["Loading PDF viewer", "Загрузка просмотра PDF"],
+  ["Your Gemini usage limits have been reset!", "Ваши лимиты использования Gemini сброшены!"],
+  ["Imported 1 item.", "Импортирован 1 элемент."],
+  ["Imported 3 items.", "Импортировано 3 элемента."],
+  ["Imported 5 items.", "Импортировано 5 элементов."],
+  ["Plugins (4)", "Плагины (4)"],
 ];
 for (const [source, expected] of checks) {
   assert.equal(translate(source), expected, "Hint check failed for: " + source);
@@ -104,7 +110,7 @@ const ctxFn = vm.runInNewContext(
     const PROJECT_MENU_START = "/* START */";
     const PROJECT_MENU_END = "/* END */";
     const CONTEXT_MENU_BRIDGE = "showContextMenu: (items) => electron_1.ipcRenderer.invoke('window:show-context-menu', items),";
-    const SUPPORTED_APP_VERSION = "2.42.0";
+    const SUPPORTED_APP_VERSION = "2.43.0";
     const fail = (m) => { throw new Error(m); };
     ${helperSrc}
     return patchProjectContextMenu;

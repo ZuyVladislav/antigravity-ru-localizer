@@ -11,7 +11,7 @@ const { translateAuditedUiCopy, explainAuditedUiCopy } = require("../localize-an
 const createTranslator = require("./interpolated-copy.js");
 const { translateUiFragment } = require("./ui-fragments.js");
 const { translatePlanChipLabel, translateModelSelectorLabel } = require("./reviewed-ui.js");
-const versionReview = require("../dicts/structural-ui-2.42.0.json");
+const versionReview = require("../dicts/structural-ui-2.43.0.json");
 const templates = createTranslator(require("../dicts/ui-template-copy-2.32.1.json"));
 const sha = value => crypto.createHash("sha256").update(value).digest("hex");
 const normalize = value => value.replace(/\s+/g, " ").trim();
