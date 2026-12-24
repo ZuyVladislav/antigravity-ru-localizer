@@ -1,6 +1,6 @@
 "use strict";
 
-// Local, static Russian UI localization for Google Antigravity 2.43.0.
+// Local, static Russian UI localization for Google Antigravity 2.43.1.
 // It never sends application content to a translator or any remote service.
 // The sole external tool is the open-source @electron/asar package used to
 // unpack and repack Electron's local app.asar archive.
@@ -19,7 +19,7 @@ const COMMAND_MENU = require("./dicts/command-menu-2.38.0.json");
 const createUiTemplateTranslator = require("./scripts/interpolated-copy.js");
 const UI_TEMPLATE_COPY = require("./dicts/ui-template-copy-2.32.1.json");
 const translateUiTemplate = createUiTemplateTranslator(UI_TEMPLATE_COPY);
-const REVIEWED_UI_COPY = require("./dicts/ui-copy-2.43.0.json");
+const REVIEWED_UI_COPY = require("./dicts/ui-copy-2.43.1.json");
 const {
   createReviewedTemplateTranslator, translatePlanChipLabel, translateModelSelectorLabel,
   translateModelEffort, translateOrchestratorPlanner, translateRelativeTimestamp, translateGreeting,
@@ -30,13 +30,13 @@ const reviewedUiTemplates = REVIEWED_UI_COPY.templates.filter((frame) => frame.p
 const translatePriorityUiTemplate = createReviewedTemplateTranslator(priorityUiTemplates, createUiTemplateTranslator);
 const translateReviewedTemplate = createReviewedTemplateTranslator(reviewedUiTemplates, createUiTemplateTranslator);
 const { createI18nHintsTranslator } = require("./scripts/i18n-hints.js");
-const I18N_HINTS = require("./dicts/i18n-hints-2.43.0.json");
+const I18N_HINTS = require("./dicts/i18n-hints-2.43.1.json");
 const translateI18nHint = createI18nHintsTranslator(I18N_HINTS);
 const { sources: UI_FRAGMENT_SOURCES, translateUiFragment } = require("./scripts/ui-fragments.js");
 
 const SCRIPT_DIR = __dirname;
 const ASAR_VERSION = "4.3.2";
-const SUPPORTED_APP_VERSION = "2.43.0";
+const SUPPORTED_APP_VERSION = "2.43.1";
 const START = "/* ANTIGRAVITY_RU_LOCALIZER_START */";
 const END = "/* ANTIGRAVITY_RU_LOCALIZER_END */";
 const MENU_START = "/* ANTIGRAVITY_RU_MENU_START */";
@@ -508,6 +508,61 @@ function translateDynamicUiText(value) {
     }
     const failed = /^Couldn't import cookies for (.{1,900})\. Try again\.$/.exec(value);
     if (failed) return "Не удалось импортировать файлы cookie для " + failed[1] + ". Повторите попытку.";
+  }
+  const pluralRu = (n, one, few, many) => {
+    const mod100 = n % 100, mod10 = n % 10;
+    if (mod100 >= 11 && mod100 <= 14) return many;
+    if (mod10 === 1) return one;
+    if (mod10 >= 2 && mod10 <= 4) return few;
+    return many;
+  };
+  if (typeof value === "string" && value.startsWith("Waiting on ") && value.length <= 1600 && !/[\r\n]/.test(value)) {
+    const waitMatch = /^Waiting on (?:(\d{1,5}) subagents?(?: and (\d{1,5}) background tasks?: (.+))?|(\d{1,5}) background tasks?: (.+))$/.exec(value);
+    if (waitMatch) {
+      const subN = waitMatch[1] ? Number(waitMatch[1]) : 0;
+      const taskN = waitMatch[2] ? Number(waitMatch[2]) : (waitMatch[4] ? Number(waitMatch[4]) : 0);
+      const rawTail = waitMatch[3] || waitMatch[5] || "";
+      const parts = [];
+      if (subN > 0) parts.push(`${subN} ${pluralRu(subN, "субагент", "субагента", "субагентов")}`);
+      if (taskN > 0) parts.push(`${taskN} ${pluralRu(taskN, "фоновую задачу", "фоновые задачи", "фоновых задач")}`);
+      if (!rawTail) return `Ожидает ${parts.join(" и ")}`;
+      const tail = rawTail.replace(/, \+(\d{1,5}) more$/, ", еще +$1");
+      return `Ожидает ${parts.join(" и ")}: ${tail}`;
+    }
+  }
+  const queuedAttachments = /^([1-9][0-9]{0,4}) attachment\(s\)$/.exec(value);
+  if (queuedAttachments) {
+    const n = Number(queuedAttachments[1]);
+    return `${n} ${pluralRu(n, "вложение", "вложения", "вложений")}`;
+  }
+  if (typeof value === "string" && value.length <= 320 && !/[\r\n]/.test(value) &&
+      /(?:timers|subagents? running|tasks? running|subagents\/tasks running|subagents? blocked|\d+ blocked)$/.test(value)) {
+    const segs = value.split(", ");
+    const mapped = segs.map((seg) => {
+      let m;
+      if ((m = /^Waiting for ([1-9][0-9]{0,4}) timers$/.exec(seg))) {
+        const n = Number(m[1]);
+        return `Ожидает ${n} ${pluralRu(n, "таймер", "таймера", "таймеров")}`;
+      }
+      if ((m = /^([1-9][0-9]{0,4}) (subagents\/tasks|subagents?|tasks?) running$/.exec(seg))) {
+        const n = Number(m[1]);
+        const kind = m[2] === "subagents/tasks"
+          ? "субагентов/задач"
+          : m[2].startsWith("subagent")
+            ? pluralRu(n, "субагент", "субагента", "субагентов")
+            : pluralRu(n, "задача", "задачи", "задач");
+        return `${n} ${kind} в работе`;
+      }
+      if ((m = /^([1-9][0-9]{0,4}) subagents? blocked$/.exec(seg))) {
+        const n = Number(m[1]);
+        return `${n} ${pluralRu(n, "субагент", "субагента", "субагентов")} ожидает ответа`;
+      }
+      if ((m = /^([1-9][0-9]{0,4}) blocked$/.exec(seg))) {
+        return `${m[1]} ожидает ответа`;
+      }
+      return null;
+    });
+    if (mapped.every(Boolean)) return mapped.join(", ");
   }
   const sidebarCount = /^Show in Sidebar \((\d{1,5})\/(\d{1,5})\)$/.exec(value);
   if (sidebarCount) return "Показать на боковой панели (" + sidebarCount[1] + "/" + sidebarCount[2] + ")";
@@ -1374,7 +1429,7 @@ function makePreloadScript(dictionary) {
       if (node?.nodeType === Node.TEXT_NODE && !node.nextSibling) {
         const value = node.nodeValue;
         const translated = value === "Empty message" ? exact.get("Empty message") :
-          /^[1-9][0-9]* comments?$/.test(value) ? translationFor(value, false, false, true) : null;
+          /^[1-9][0-9]* (?:comments?|attachment\(s\))$/.test(value) ? translationFor(value, false, false, true) : null;
         if (translated && translated !== value) node.nodeValue = translated;
       }
       return;
@@ -2297,6 +2352,20 @@ function selfTestPreloadDom(injected) {
   assert(queueToggle.getAttribute("aria-label") === "Развернуть очередь сообщений", "queue expand control");
   assert(queueTitle.nodeValue === "Сообщения в очереди", "redrawn queue title");
   assert(queueStatus.nodeValue === "Ожидает Example $1" && queueStatusElement.getAttribute("title") === queueStatus.nodeValue, "queue blocker identity");
+  queueStatus.nodeValue = "Waiting on 1 background task: Test task";
+  queueStatusElement.setAttribute("title", queueStatus.nodeValue);
+  flush();
+  assert(queueStatus.nodeValue === "Ожидает 1 фоновую задачу: Test task" && queueStatusElement.getAttribute("title") === queueStatus.nodeValue, "queue single background task");
+  queueStatus.nodeValue = "Waiting on 2 subagents and 5 background tasks: Task A, Task B, +3 more";
+  queueStatusElement.setAttribute("title", queueStatus.nodeValue);
+  flush();
+  assert(queueStatus.nodeValue === "Ожидает 2 субагента и 5 фоновых задач: Task A, Task B, еще +3" && queueStatusElement.getAttribute("title") === queueStatus.nodeValue, "queue subagents and background tasks");
+  queueStatus.nodeValue = "Waiting on 1 subagent";
+  queueStatusElement.setAttribute("title", queueStatus.nodeValue);
+  flush();
+  assert(queueStatus.nodeValue === "Ожидает 1 субагент" && queueStatusElement.getAttribute("title") === queueStatus.nodeValue, "queue single subagent");
+  assert(translateDynamicUiText("2 attachment(s)") === "2 вложения", "queued attachments dynamic plural");
+  assert(translateDynamicUiText("Waiting for 2 timers, 3 tasks running, 1 blocked") === "Ожидает 2 таймера, 3 задачи в работе, 1 ожидает ответа", "background activity summary dynamic translation");
   assert(queueBody.nodeValue === "Sends after agent finishes working" && queueBody.writes === 1 && queueDraft.writes === 0, "queue content changed");
   assert(queueCount.nodeValue === "12" && queueCount.writes === 1, "queue count changed");
   assert([queueOptOut, queueForeign, queueNested].every(node => node.writes === 0), "queue translation escaped header");

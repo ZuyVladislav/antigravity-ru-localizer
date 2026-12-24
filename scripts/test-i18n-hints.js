@@ -6,7 +6,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const { translateAuditedUiCopy: translate } = require("../localize-antigravity-ru.js");
 const { createI18nHintsTranslator } = require("./i18n-hints.js");
-const spec = require("../dicts/i18n-hints-2.43.0.json");
+const spec = require("../dicts/i18n-hints-2.43.1.json");
 
 const hint = createI18nHintsTranslator(spec);
 const serialized = vm.runInNewContext("(" + createI18nHintsTranslator.toString() + ")")(spec);
@@ -110,7 +110,7 @@ const ctxFn = vm.runInNewContext(
     const PROJECT_MENU_START = "/* START */";
     const PROJECT_MENU_END = "/* END */";
     const CONTEXT_MENU_BRIDGE = "showContextMenu: (items) => electron_1.ipcRenderer.invoke('window:show-context-menu', items),";
-    const SUPPORTED_APP_VERSION = "2.43.0";
+    const SUPPORTED_APP_VERSION = "2.43.1";
     const fail = (m) => { throw new Error(m); };
     ${helperSrc}
     return patchProjectContextMenu;

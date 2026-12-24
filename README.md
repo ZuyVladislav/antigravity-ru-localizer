@@ -1,4 +1,4 @@
-# Локальный русификатор Google Antigravity 2.43.0 (RU)
+# Локальный русификатор Google Antigravity 2.43.1 (RU)
 
 [![Проверки на Windows, macOS и Linux](https://github.com/ZuyVladislav/antigravity-ru-localizer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ZuyVladislav/antigravity-ru-localizer/actions/workflows/ci.yml?query=branch%3Amain)
 [![Последний выпуск](https://img.shields.io/github/v/release/ZuyVladislav/antigravity-ru-localizer?label=%D0%B2%D1%8B%D0%BF%D1%83%D1%81%D0%BA)](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/latest)
@@ -75,6 +75,16 @@ curl -fsSL https://raw.githubusercontent.com/ZuyVladislav/antigravity-ru-localiz
 
 ---
 
+## Что нового в `v2.43.1-r1`
+
+Русификатор для настольного Antigravity **2.43.1** с расширенным переводом скрытых подсказок.
+
+- Добавлен словарь `dicts/i18n-hints-2.43.1.json` и движок `scripts/i18n-hints.js` с шаблонами и русскими формами склонения.
+- Переведены атрибуты `data-tooltip` (кнопки PDF-вьювера) и `aria-description`, нативные контекстные меню проектов, ссылок и встроенного браузера, а также уведомления и диалоги новых модулей.
+- Добавлены автотест `scripts/test-i18n-hints.js` и оффлайн-аудит `scripts/audit-i18n.js`.
+
+На отдельной копии Antigravity 2.43.1 в Windows проверены установка, повторное применение и точный откат.
+
 ## Что нового в `v2.43.0-r1`
 
 Русификатор для настольного Antigravity **2.43.0** с расширенным переводом скрытых подсказок.
@@ -130,6 +140,7 @@ curl -fsSL https://raw.githubusercontent.com/ZuyVladislav/antigravity-ru-localiz
 
 | Русификатор | Что изменилось |
 | --- | --- |
+| [v2.43.1-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.43.1-r1) | Расширенный перевод скрытых подсказок (словарь i18n-hints), подсказки PDF (data-tooltip), нативные контекстные меню и модули 2.43.1. |
 | [v2.43.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.43.0-r1) | Расширенный перевод скрытых подсказок (словарь i18n-hints), подсказки PDF (data-tooltip), нативные контекстные меню и модули 2.43.0. |
 | [v2.42.0-r2](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.42.0-r2) | Перевод заглушки «Пустое сообщение» и кнопок строк очереди, а также меток времени и кнопок панели под ответами агента. |
 | [v2.42.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.42.0-r1) | Расширенный перевод скрытых подсказок (словарь i18n-hints), подсказки PDF (data-tooltip), нативные контекстные меню и модули 2.42.0. |

@@ -123,7 +123,7 @@ for (const [source, expected] of [
   ["Microphone access for Demo was denied. Quit and reopen the app to be asked again.", "Доступ к микрофону для Demo запрещен. Закройте и снова откройте приложение, чтобы повторно запросить разрешение."],
 ]) assert.equal(translate(source), expected);
 
-const reviewedCopy = require("../dicts/ui-copy-2.43.0.json");
+const reviewedCopy = require("../dicts/ui-copy-2.43.1.json");
 const {
   createReviewedTemplateTranslator, translateModelSelectorLabel, translateModelEffort,
   translateOrchestratorPlanner, translateRelativeTimestamp, translateGreeting,
