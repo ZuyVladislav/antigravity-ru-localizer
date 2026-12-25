@@ -129,7 +129,7 @@ const {
   translateOrchestratorPlanner, translateRelativeTimestamp, translateGreeting,
 } = require("./reviewed-ui.js");
 const reviewedTemplate = createReviewedTemplateTranslator(reviewedCopy.templates, createTemplates);
-assert.equal(Object.keys(reviewedCopy.literals).length, 1211);
+assert.equal(Object.keys(reviewedCopy.literals).length, 1225);
 assert.equal(reviewedCopy.templates.length, 198);
 assert.equal(translate("Show in Sidebar (3/5)"), "Показать на боковой панели (3/5)");
 for (const [source, expected] of Object.entries(reviewedCopy.literals)) assert.equal(translate(source), expected, source);
@@ -168,6 +168,15 @@ assert.equal(translate("Context window about 92% full, compacted since the last 
 assert.equal(translate("Instructions and tools"), "Инструкции и инструменты");
 assert.equal(translate("Context window 36% full"), "Заполнено 36% окна контекста");
 assert.equal(translate("75% used"), "Занято 75%");
+assert.equal(translate("63% left"), "Осталось 63%");
+assert.equal(translate("0% left"), "Осталось 0%");
+assert.equal(translate("2h 15m left"), "Осталось 2 ч. 15 мин.");
+assert.equal(translate("Weekly limit, resets in 1d 4h"), "Недельный лимит, сброс через 1 д. 4 ч.");
+assert.equal(translate("5h limit, resets in 2h 54m"), "Лимит на 5 часов, сброс через 2 ч. 54 мин.");
+assert.equal(
+  translate("(Preview & Quota Heavy) Run a swarm: several agents working in parallel on one task, each in its own conversation, collaborating through a shared message board. Use when the work splits into pieces that can be done at the same time, or when a second pair of eyes should check the first pair's work."),
+  "(Предпросмотр, высокий расход квоты) Запускает несколько агентов параллельно над одной задачей с общей доской сообщений."
+);
 
 assert.equal(translate("Select Chrome profile"),"Выбрать профиль Chrome");
 assert.equal(translate("Gemini quota restored to 100%!"),"Лимит Gemini восстановлен до 100%!");

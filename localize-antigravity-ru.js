@@ -15,7 +15,7 @@ const translateSettingsExtra = require("./scripts/settings-copy.js");
 const translateUiCount = require("./scripts/ui-counts.js");
 const { createCommandMenuLookup, createCommandMenuView } = require("./scripts/command-menu.js");
 const { translateCustomizationBudget, translateSkillDescription } = require("./scripts/customization-copy.js");
-const COMMAND_MENU = require("./dicts/command-menu-2.38.0.json");
+const COMMAND_MENU = require("./dicts/command-menu-2.43.1.json");
 const createUiTemplateTranslator = require("./scripts/interpolated-copy.js");
 const UI_TEMPLATE_COPY = require("./dicts/ui-template-copy-2.32.1.json");
 const translateUiTemplate = createUiTemplateTranslator(UI_TEMPLATE_COPY);
@@ -748,6 +748,37 @@ function translateDynamicUiText(value) {
 
   match = /^(\d{1,3})% used$/.exec(value);
   if (match) return "Занято " + match[1] + "%";
+  match = /^(\d{1,3})% left$/.exec(value);
+  if (match) return "Осталось " + match[1] + "%";
+  match = /^(\d+[dhms](?: \d+[dhms]){0,2}) left$/.exec(value);
+  if (match) {
+    const parts = match[1].split(" ");
+    const order = { d: 0, h: 1, m: 2, s: 3 };
+    const units = { d: "д.", h: "ч.", m: "мин.", s: "с." };
+    let prev = -1;
+    let valid = true;
+    const mapped = parts.map((part) => {
+      const item = /^(\d+)([dhms])$/.exec(part);
+      if (!item || order[item[2]] <= prev) { valid = false; return ""; }
+      prev = order[item[2]];
+      return `${item[1]} ${units[item[2]]}`;
+    });
+    if (valid) return "Осталось " + mapped.join(" ");
+  }
+  match = /^(Weekly limit|Daily limit|(\d+)([dhms]) limit), resets in (.+)$/.exec(value);
+  if (match) {
+    const reset = translateDynamicUiText("Resets in " + match[4]);
+    if (reset) {
+      const prefix = match[1] === "Weekly limit"
+        ? "Недельный лимит"
+        : match[1] === "Daily limit"
+          ? "Дневной лимит"
+          : match[2] === "5" && match[3] === "h"
+            ? "Лимит на 5 часов"
+            : `Лимит на ${match[2]} ${{ d: "д.", h: "ч.", m: "мин.", s: "с." }[match[3]]}`;
+      return `${prefix}, ${reset[0].toLowerCase()}${reset.slice(1)}`;
+    }
+  }
   match = /^(?:Context window (\d{1,3})% full|(\d{1,3})% of the context window used)$/.exec(value);
   if (match) return "Заполнено " + (match[1] || match[2]) + "% окна контекста";
   match = /^Context window about (\d{1,3})% full, compacted since the last response$/.exec(value);
@@ -2353,8 +2384,17 @@ function selfTestPreloadDom(injected) {
     queueSpan("title", text("Queued Messages")), queueSpan("count", text("3")),
     element("span", { class: "sr-only select-none", "data-find-ignore": "true" }, [queueHidden]),
   ])]);
+  const quotaPanelPercent = text("63% left");
+  const quotaPanelWeekly = text("Weekly limit, resets in 1d 4h");
+  const quotaPanelFiveHour = text("5h limit, resets in 2h 54m");
+  const quotaProtectedPercent = text("63% left");
+  const modelQuotaPanel = element("div", { "data-testid": "model-quota-panel" }, [
+    element("span", {}, [quotaPanelPercent]),
+    element("span", {}, [quotaPanelWeekly]),
+    element("span", {}, [quotaPanelFiveHour]),
+  ]);
   const root = element("html", {}, [element("body", {}, [
-    queue, compactQueue, queueDragOverlayEl, queueCancelStep, systemMessageToolbar, userMessageStep, boostTooltipNode, element("div", { "data-message-id": "fixture" }, [queueRegion([queueSpan("title", queueForeign)])]),
+    queue, compactQueue, queueDragOverlayEl, queueCancelStep, systemMessageToolbar, userMessageStep, boostTooltipNode, modelQuotaPanel, element("div", { class: "user-message" }, [quotaProtectedPercent]), element("div", { "data-message-id": "fixture" }, [queueRegion([queueSpan("title", queueForeign)])]),
     planChip, unrelatedPlanLabel, protectedPlanChip,
     element("div", { "data-testid": "agent-response" }, [chatMarkdown,
       element("div", { "data-testid": "toast-notification" }, [
@@ -2468,6 +2508,10 @@ function selfTestPreloadDom(injected) {
   flush();
   assert(userToolbarTime.nodeValue === "2 мин. назад" && userToolbarRevertBtn.getAttribute("aria-label") === "Нельзя отменить сообщение, отправленное во время работы агента", "updated user message toolbar state was missed");
   assert(boostCommandTooltip.nodeValue === "Подключает Boost для совместной работы нескольких агентов над сложной задачей.", "built-in slash command tooltip was not translated");
+  assert(quotaPanelPercent.nodeValue === "Осталось 63%", "model quota panel percent left was not translated");
+  assert(quotaPanelWeekly.nodeValue === "Недельный лимит, сброс через 1 д. 4 ч.", "model quota panel weekly reset was not translated");
+  assert(quotaPanelFiveHour.nodeValue === "Лимит на 5 часов, сброс через 2 ч. 54 мин.", "model quota panel 5h reset was not translated");
+  assert(quotaProtectedPercent.nodeValue === "63% left" && quotaProtectedPercent.writes === 0, "quota percent translation touched user message");
   assert(attachmentButton.getAttribute("aria-label") === "Открыть C:\\Private\\report.txt", "generated attachment label was not translated");
   assert(mediaImage.getAttribute("alt") === "Медиафайл пользователя 2", "generated media label was not translated");
   assert(privateMessage.nodeValue === "Open C:\\Private\\report.txt" && attachmentName.nodeValue === "Open C:\\Private\\report.txt", "attachment translation changed user text or file name");
@@ -2704,6 +2748,20 @@ function selfTest() {
     ["Resets in 57m", "Сброс через 57 мин."],
     ["Resets in 1d 2h", "Сброс через 1 д. 2 ч."],
     ["Resets in <1m", "Сброс менее чем через 1 мин."],
+    ["63% left", "Осталось 63%"],
+    ["0% left", "Осталось 0%"],
+    ["100% left", "Осталось 100%"],
+    ["45s left", "Осталось 45 с."],
+    ["12m left", "Осталось 12 мин."],
+    ["2h left", "Осталось 2 ч."],
+    ["2h 15m left", "Осталось 2 ч. 15 мин."],
+    ["1d 4h 20m left", "Осталось 1 д. 4 ч. 20 мин."],
+    ["2m 1h left", null],
+    ["Weekly limit, resets in 1d 4h", "Недельный лимит, сброс через 1 д. 4 ч."],
+    ["Daily limit, resets in 5h 12m", "Дневной лимит, сброс через 5 ч. 12 мин."],
+    ["5h limit, resets in 2h 54m", "Лимит на 5 часов, сброс через 2 ч. 54 мин."],
+    ["24h limit, resets in <1m", "Лимит на 24 ч., сброс менее чем через 1 мин."],
+    ["My note: 63% left", null],
     ["You have used some of your weekly limit, it will fully refresh in 4 days, 19 hours.", "Вы использовали часть недельного лимита. Он полностью восстановится через 4 дня, 19 часов."],
     ["You have used some of your weekly limit, it will fully refresh in 1 day, 1 hour.", "Вы использовали часть недельного лимита. Он полностью восстановится через 1 день, 1 час."],
     ["You have used some of your weekly limit, it will fully refresh in 2 days, 3 hours.", "Вы использовали часть недельного лимита. Он полностью восстановится через 2 дня, 3 часа."],

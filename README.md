@@ -75,6 +75,15 @@ curl -fsSL https://raw.githubusercontent.com/ZuyVladislav/antigravity-ru-localiz
 
 ---
 
+## Что нового в `v2.43.1-r4`
+
+Доработан перевод выпадающего меню slash-команд (`/`) и панели использования лимитов для Antigravity **2.43.1**.
+
+- В выпадающем меню `/` (`dicts/command-menu-2.43.1.json`) переведены новые системные команды (`/goal`, `/compact`, `/schedule`) и все 14 встроенных системных навыков, включая `/swarm` (`Рой агентов`), `/theme`, `/plugin`, `/automation`, `/memory`, `/run-workflow`, `/generative_ui`, `/mcp-app-development` и др., а также их всплывающие подсказки при наведении на плашку команды.
+- В панели «Использование» и таймерах переведены остатки квоты в процентах (`63% left` -> «Осталось 63%»), составные подписи сброса (`Weekly limit, resets in 1d 4h`, `5h limit, resets in 2h 54m`) и обратный отсчет таймеров (`2h 15m left` -> «Осталось 2 ч. 15 мин.»).
+
+На отдельной копии Antigravity 2.43.1 в Windows проверены установка, повторное применение и точный откат.
+
 ## Что нового в `v2.43.1-r3`
 
 Исправлен перевод составных уведомлений о лимитах модели и перерасходе AI-кредитов для Antigravity **2.43.1**.
@@ -157,6 +166,7 @@ curl -fsSL https://raw.githubusercontent.com/ZuyVladislav/antigravity-ru-localiz
 
 | Русификатор | Что изменилось |
 | --- | --- |
+| [v2.43.1-r4](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.43.1-r4) | Перевод меню `/` для `/swarm`, `/goal`, `/compact`, `/schedule` и 14 встроенных навыков, а также остатков квоты (`63% left` -> «Осталось 63%») и таймеров. |
 | [v2.43.1-r3](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.43.1-r3) | Перевод составных уведомлений об исчерпании квоты модели с предложением включить перерасход AI-кредитов (`enable AI Credit overages`) или докупить кредиты. |
 | [v2.43.1-r2](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.43.1-r2) | Перевод всплывающих подсказок всех 9 встроенных slash-команд (`/boost`, `/plan`, `/goal` и др.), а также меток времени (`1m ago` -> «1 мин. назад») и кнопок под сообщениями пользователя. |
 | [v2.43.1-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.43.1-r1) | Расширенный перевод скрытых подсказок (словарь i18n-hints), подсказки PDF (data-tooltip), нативные контекстные меню и модули 2.43.1. |
