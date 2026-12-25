@@ -129,7 +129,7 @@ const {
   translateOrchestratorPlanner, translateRelativeTimestamp, translateGreeting,
 } = require("./reviewed-ui.js");
 const reviewedTemplate = createReviewedTemplateTranslator(reviewedCopy.templates, createTemplates);
-assert.equal(Object.keys(reviewedCopy.literals).length, 1202);
+assert.equal(Object.keys(reviewedCopy.literals).length, 1211);
 assert.equal(reviewedCopy.templates.length, 198);
 assert.equal(translate("Show in Sidebar (3/5)"), "Показать на боковой панели (3/5)");
 for (const [source, expected] of Object.entries(reviewedCopy.literals)) assert.equal(translate(source), expected, source);

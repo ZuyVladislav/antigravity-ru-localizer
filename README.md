@@ -75,6 +75,15 @@ curl -fsSL https://raw.githubusercontent.com/ZuyVladislav/antigravity-ru-localiz
 
 ---
 
+## Что нового в `v2.43.1-r2`
+
+Доработан перевод всплывающих подсказок встроенных slash-команд и панели действий под сообщениями пользователя для Antigravity **2.43.1**.
+
+- Переведены всплывающие подсказки при наведении на плашки всех 9 встроенных slash-команд (`/boost`, `/browser`, `/plan`, `/grill-me`, `/teamwork`, `/learn`, `/compact`, `/schedule`, `/goal`), включая `Invoke the Boost multi-agent orchestrator for complex tasks.`.
+- В нижней панели под сообщениями пользователя (`user-message-actions`) переведены относительные метки времени (`just now`, `1m ago`, `3h ago` -> «только что», «1 мин. назад», «3 ч. назад») и подписи кнопок копирования и отката (`Копировать`, `Скопировано`, `Отменить до этого момента` и причины блокировки отката) без вмешательства в сам текст сообщений пользователя.
+
+На отдельной копии Antigravity 2.43.1 в Windows проверены установка, повторное применение и точный откат.
+
 ## Что нового в `v2.43.1-r1`
 
 Русификатор для настольного Antigravity **2.43.1** с расширенным переводом скрытых подсказок.
@@ -140,6 +149,7 @@ curl -fsSL https://raw.githubusercontent.com/ZuyVladislav/antigravity-ru-localiz
 
 | Русификатор | Что изменилось |
 | --- | --- |
+| [v2.43.1-r2](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.43.1-r2) | Перевод всплывающих подсказок всех 9 встроенных slash-команд (`/boost`, `/plan`, `/goal` и др.), а также меток времени (`1m ago` -> «1 мин. назад») и кнопок под сообщениями пользователя. |
 | [v2.43.1-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.43.1-r1) | Расширенный перевод скрытых подсказок (словарь i18n-hints), подсказки PDF (data-tooltip), нативные контекстные меню и модули 2.43.1. |
 | [v2.43.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.43.0-r1) | Расширенный перевод скрытых подсказок (словарь i18n-hints), подсказки PDF (data-tooltip), нативные контекстные меню и модули 2.43.0. |
 | [v2.42.0-r2](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.42.0-r2) | Перевод заглушки «Пустое сообщение» и кнопок строк очереди, а также меток времени и кнопок панели под ответами агента. |

@@ -1121,7 +1121,8 @@ function makePreloadScript(dictionary) {
   const queueHidden = "span.sr-only[data-find-ignore='true']";
   const queueTextControls = [queueTitle, queueStatus, queueHidden, queuePlaceholder].join(", ");
   const queueControls = [queueCard, queueTitle, queueStatus, queueToggle, queueHidden, queueRow, queueAction, queuePlaceholder, queueDecorators].join(", ");
-  const messageToolbar = "[data-testid='cascade-system-message-toolbar']";
+  const userMessageToolbar = "[data-testid='user-message-actions']";
+  const messageToolbar = "[data-testid='cascade-system-message-toolbar'], " + userMessageToolbar;
   const messageToolbarTime = "span[data-screenshot-volatile='true'][data-tooltip-id]";
   const messageToolbarLabels = new Map([
     ["Copy", "Копировать"],
@@ -1132,6 +1133,16 @@ function makePreloadScript(dictionary) {
     ["Creating Fork...", "Создание форка..."],
     ["Insert into main conversation", "Вставить в основной диалог"],
     ["Unarchive the main conversation to insert", "Верните основной диалог из архива, чтобы вставить"],
+    ["Undo to this point", "Отменить до этого момента"],
+    ["Cannot revert this message", "Невозможно откатить это сообщение"],
+    ["Cannot revert a message that is still being sent", "Нельзя отменить сообщение, которое еще отправляется"],
+    ["Cannot revert to a message that was cleared to save space", "Нельзя отменить изменения до сообщения, которое было очищено для экономии места"],
+    ["Cannot revert a message sent while the agent was running", "Нельзя отменить сообщение, отправленное во время работы агента"],
+    ["Cannot revert messages before or at the point where Best of N mode was triggered", "Невозможно откатить сообщения до или в момент запуска режима Best of N"],
+    ["Cannot revert messages from before this conversation was forked", "Нельзя отменить сообщения, отправленные до ответвления этого разговора"],
+    ["Cannot revert messages with artifact comments", "Невозможно откатить сообщения с комментариями к артефактам"],
+    ["Cannot revert messages with file diff comments", "Невозможно откатить сообщения с комментариями к диффам файлов"],
+    ["Cannot revert messages with file comments", "Невозможно откатить сообщения с комментариями к файлам"],
   ]);
 
   const PERMISSION_SCOPES = ${JSON.stringify(PERMISSION_SCOPES)};
@@ -1240,6 +1251,11 @@ function makePreloadScript(dictionary) {
     const notificationUi = isNotificationUi(node);
     const target = node && (node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement);
     let current = target;
+    const isAncestor = (ancestor, descendant) => {
+      for (let p = descendant?.parentElement; p; p = p.parentElement) if (p === ancestor) return true;
+      return false;
+    };
+    const isUserToolbar = Boolean(queue && queue.matches(userMessageToolbar));
     while (current) {
       if (current.nodeType !== Node.ELEMENT_NODE) return true;
       const isTargetFormField = allowFormFieldAttributes && current === target && /^(INPUT|TEXTAREA)$/.test(current.tagName);
@@ -1260,6 +1276,7 @@ function makePreloadScript(dictionary) {
         // Only the dedicated protected-control passes can ignore their own known message wrapper nodes.
         if (queue && selector === "[data-testid*='message']" && (current === target || current === queue ||
             (queue.matches(queueCard) && current.matches(queueList) && current.closest(queueCard) === queue))) return false;
+        if (isUserToolbar && selector === "[data-testid='user-input-step']" && isAncestor(current, queue)) return false;
         return current.matches(selector);
       })) return true;
       const classes = typeof current.className === "string" ? current.className : "";
@@ -1268,7 +1285,10 @@ function makePreloadScript(dictionary) {
           if (owner.getAttribute("data-testid") === "run-command-step") return true;
         }
       }
-      if (blockedClasses.some((className) => classes.includes(className) && !(notificationUi && (className === "markdown" || className === "prose")))) return true;
+      const inUserMessageToolbar = isUserToolbar && (current === queue || isAncestor(current, queue) || isAncestor(queue, current));
+      if (blockedClasses.some((className) => classes.includes(className) &&
+          !(notificationUi && (className === "markdown" || className === "prose")) &&
+          !(inUserMessageToolbar && className === "user-message"))) return true;
       current = current.parentElement;
     }
     return false;
@@ -2279,6 +2299,20 @@ function selfTestPreloadDom(injected) {
       element("span", { "data-screenshot-volatile": "true", "data-tooltip-id": "time-2", translate: "no", class: "text-sm text-muted-foreground select-none px-1 whitespace-nowrap" }, [toolbarProtectedTime]),
     ]),
   ]);
+  const userToolbarTime = text("1m ago"), userBubbleTime = text("1m ago");
+  const userToolbarCopyBtn = element("button", { "aria-label": "Copy", "data-tooltip-id": "copy-user-1" });
+  const userToolbarRevertBtn = element("button", { "data-testid": "revert-button", "aria-label": "Undo to this point", "data-tooltip-id": "undo-1" });
+  const userMessageStep = element("div", { "data-testid": "user-input-step", class: "flex flex-col w-full group/user-input-step" }, [
+    element("div", { class: "flex items-center justify-end gap-1.5 w-full @container/user-message" }, [
+      element("div", { "data-testid": "user-message-bubble" }, [element("span", {}, [userBubbleTime])]),
+      element("div", { "data-testid": "user-message-actions", class: "flex flex-row items-center can-hover:@max-[660px]/user-message:items-end" }, [
+        element("span", { "data-screenshot-volatile": "true", "data-tooltip-id": "timestamp-user-1", class: "text-sm text-muted-foreground select-none px-1 me-1 self-center whitespace-nowrap" }, [userToolbarTime]),
+        element("div", { class: "flex flex-row items-center gap-0.5" }, [userToolbarCopyBtn, userToolbarRevertBtn]),
+      ]),
+    ]),
+  ]);
+  const boostCommandTooltip = text("Invoke the Boost multi-agent orchestrator for complex tasks.");
+  const boostTooltipNode = element("div", { role: "tooltip", class: "compact-tooltip" }, [boostCommandTooltip]);
   const queueStatusElement = queueSpan("status", queueStatus);
   const queue = queueRegion([
     element("div", {}, [queueSpan("title", queueTitle), queueSpan("count", queueCount), queueStatusElement, queueToggle]),
@@ -2294,7 +2328,7 @@ function selfTestPreloadDom(injected) {
     element("span", { class: "sr-only select-none", "data-find-ignore": "true" }, [queueHidden]),
   ])]);
   const root = element("html", {}, [element("body", {}, [
-    queue, compactQueue, queueDragOverlayEl, queueCancelStep, systemMessageToolbar, element("div", { "data-message-id": "fixture" }, [queueRegion([queueSpan("title", queueForeign)])]),
+    queue, compactQueue, queueDragOverlayEl, queueCancelStep, systemMessageToolbar, userMessageStep, boostTooltipNode, element("div", { "data-message-id": "fixture" }, [queueRegion([queueSpan("title", queueForeign)])]),
     planChip, unrelatedPlanLabel, protectedPlanChip,
     element("div", { "data-testid": "agent-response" }, [chatMarkdown,
       element("div", { "data-testid": "toast-notification" }, [
@@ -2397,6 +2431,14 @@ function selfTestPreloadDom(injected) {
   toolbarCopyBtn.setAttribute("aria-label", "Copied");
   flush();
   assert(toolbarTime.nodeValue === "только что" && toolbarCopyBtn.getAttribute("aria-label") === "Скопировано", "updated system message toolbar state was missed");
+  assert(userToolbarTime.nodeValue === "1 мин. назад" && userToolbarTime.writes === 1, "user message toolbar relative time was not translated");
+  assert(userBubbleTime.nodeValue === "1m ago" && userBubbleTime.writes === 0, "user message bubble text was unexpectedly translated");
+  assert(userToolbarCopyBtn.getAttribute("aria-label") === "Копировать" && userToolbarRevertBtn.getAttribute("aria-label") === "Отменить до этого момента", "user message toolbar buttons were not translated");
+  userToolbarTime.nodeValue = "2m ago";
+  userToolbarRevertBtn.setAttribute("aria-label", "Cannot revert a message sent while the agent was running");
+  flush();
+  assert(userToolbarTime.nodeValue === "2 мин. назад" && userToolbarRevertBtn.getAttribute("aria-label") === "Нельзя отменить сообщение, отправленное во время работы агента", "updated user message toolbar state was missed");
+  assert(boostCommandTooltip.nodeValue === "Подключает Boost для совместной работы нескольких агентов над сложной задачей.", "built-in slash command tooltip was not translated");
   assert(attachmentButton.getAttribute("aria-label") === "Открыть C:\\Private\\report.txt", "generated attachment label was not translated");
   assert(mediaImage.getAttribute("alt") === "Медиафайл пользователя 2", "generated media label was not translated");
   assert(privateMessage.nodeValue === "Open C:\\Private\\report.txt" && attachmentName.nodeValue === "Open C:\\Private\\report.txt", "attachment translation changed user text or file name");
