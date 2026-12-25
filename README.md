@@ -75,6 +75,14 @@ curl -fsSL https://raw.githubusercontent.com/ZuyVladislav/antigravity-ru-localiz
 
 ---
 
+## Что нового в `v2.43.1-r3`
+
+Исправлен перевод составных уведомлений о лимитах модели и перерасходе AI-кредитов для Antigravity **2.43.1**.
+
+- Переведены составные баннеры исчерпания квоты, где дата обновления квоты склеена с предложением о перерасходе или покупке кредитов (`Your plan's baseline quota will refresh on … To continue using this model now, enable AI Credit overages.`, 5-часовой лимит + перерасход, нехватка AI-кредитов + базовая квота).
+
+На отдельной копии Antigravity 2.43.1 в Windows проверены установка, повторное применение и точный откат.
+
 ## Что нового в `v2.43.1-r2`
 
 Доработан перевод всплывающих подсказок встроенных slash-команд и панели действий под сообщениями пользователя для Antigravity **2.43.1**.
@@ -149,6 +157,7 @@ curl -fsSL https://raw.githubusercontent.com/ZuyVladislav/antigravity-ru-localiz
 
 | Русификатор | Что изменилось |
 | --- | --- |
+| [v2.43.1-r3](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.43.1-r3) | Перевод составных уведомлений об исчерпании квоты модели с предложением включить перерасход AI-кредитов (`enable AI Credit overages`) или докупить кредиты. |
 | [v2.43.1-r2](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.43.1-r2) | Перевод всплывающих подсказок всех 9 встроенных slash-команд (`/boost`, `/plan`, `/goal` и др.), а также меток времени (`1m ago` -> «1 мин. назад») и кнопок под сообщениями пользователя. |
 | [v2.43.1-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.43.1-r1) | Расширенный перевод скрытых подсказок (словарь i18n-hints), подсказки PDF (data-tooltip), нативные контекстные меню и модули 2.43.1. |
 | [v2.43.0-r1](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/tag/v2.43.0-r1) | Расширенный перевод скрытых подсказок (словарь i18n-hints), подсказки PDF (data-tooltip), нативные контекстные меню и модули 2.43.0. |

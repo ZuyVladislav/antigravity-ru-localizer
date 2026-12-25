@@ -535,6 +535,32 @@ function translateDynamicUiText(value) {
     const n = Number(queuedAttachments[1]);
     return `${n} ${pluralRu(n, "вложение", "вложения", "вложений")}`;
   }
+  if (typeof value === "string" && value.length <= 640 && !/[\r\n]/.test(value) &&
+      /(?:AI Credit overages\.|AI Credits\. Your (?:5-hour usage limit|plan's baseline quota))/.test(value)) {
+    let rest = value;
+    const parts = [];
+    let qm;
+    if ((qm = /^You need (?:at least ([0-9., ]+) |more )AI Credits to send messages\. To continue using (.{1,120}?) now, purchase more AI Credits\.(?: |$)/.exec(rest))) {
+      const p1 = qm[1]
+        ? `Для отправки сообщений требуется не менее ${qm[1].trim()} ИИ-бонусов.`
+        : "Для отправки сообщений требуется больше ИИ-бонусов.";
+      const target = qm[2] === "this model" ? "эту модель" : `модель ${qm[2]}`;
+      parts.push(`${p1} Чтобы продолжить использовать ${target} сейчас, приобретите больше ИИ-бонусов.`);
+      rest = rest.slice(qm[0].length);
+    }
+    if ((qm = /^Your 5-hour usage limit has been reached\.(?: It will refresh on (.{3,80}?)\.(?= To continue using this model now, enable AI Credit overages\.$|$))?(?: |$)/.exec(rest))) {
+      parts.push(qm[1] ? `Достигнут 5-часовой лимит использования. Он обновится ${qm[1]}.` : "Достигнут 5-часовой лимит использования.");
+      rest = rest.slice(qm[0].length);
+    } else if ((qm = /^Your plan's baseline quota will refresh on (.{3,80}?)\.(?= To continue using this model now, enable AI Credit overages\.$|$)(?: |$)/.exec(rest))) {
+      parts.push(`Базовая квота вашего тарифа обновится ${qm[1]}.`);
+      rest = rest.slice(qm[0].length);
+    }
+    if (rest === "To continue using this model now, enable AI Credit overages.") {
+      parts.push("Чтобы продолжить использовать эту модель сейчас, включите расход AI-кредитов сверх лимита.");
+      rest = "";
+    }
+    if (parts.length >= 2 && !rest) return parts.join(" ");
+  }
   if (typeof value === "string" && value.length <= 320 && !/[\r\n]/.test(value) &&
       /(?:timers|subagents? running|tasks? running|subagents\/tasks running|subagents? blocked|\d+ blocked)$/.test(value)) {
     const segs = value.split(", ");
@@ -2400,6 +2426,9 @@ function selfTestPreloadDom(injected) {
   assert(queueStatus.nodeValue === "Ожидает 1 субагент" && queueStatusElement.getAttribute("title") === queueStatus.nodeValue, "queue single subagent");
   assert(translateDynamicUiText("2 attachment(s)") === "2 вложения", "queued attachments dynamic plural");
   assert(translateDynamicUiText("Waiting for 2 timers, 3 tasks running, 1 blocked") === "Ожидает 2 таймера, 3 задачи в работе, 1 ожидает ответа", "background activity summary dynamic translation");
+  assert(translateDynamicUiText("Your plan's baseline quota will refresh on 27.12.2026, 20:11:38. To continue using this model now, enable AI Credit overages.") === "Базовая квота вашего тарифа обновится 27.12.2026, 20:11:38. Чтобы продолжить использовать эту модель сейчас, включите расход AI-кредитов сверх лимита.", "composite baseline quota overages banner");
+  assert(translateDynamicUiText("Your 5-hour usage limit has been reached. It will refresh on 27.12.2026, 20:11:38. To continue using this model now, enable AI Credit overages.") === "Достигнут 5-часовой лимит использования. Он обновится 27.12.2026, 20:11:38. Чтобы продолжить использовать эту модель сейчас, включите расход AI-кредитов сверх лимита.", "composite 5h quota overages banner");
+  assert(translateDynamicUiText("You need at least 50 AI Credits to send messages. To continue using Claude Sonnet 5.5 now, purchase more AI Credits. Your plan's baseline quota will refresh on 27.12.2026, 20:11:38.") === "Для отправки сообщений требуется не менее 50 ИИ-бонусов. Чтобы продолжить использовать модель Claude Sonnet 5.5 сейчас, приобретите больше ИИ-бонусов. Базовая квота вашего тарифа обновится 27.12.2026, 20:11:38.", "composite low credits plus baseline quota banner");
   assert(queueBody.nodeValue === "Sends after agent finishes working" && queueBody.writes === 1 && queueDraft.writes === 0, "queue content changed");
   assert(queueCount.nodeValue === "12" && queueCount.writes === 1, "queue count changed");
   assert([queueOptOut, queueForeign, queueNested].every(node => node.writes === 0), "queue translation escaped header");
