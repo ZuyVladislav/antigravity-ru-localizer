@@ -1,4 +1,10 @@
-# Локальный русификатор Google Antigravity 2.43.1 (RU)
+# Локальный русификатор Google Antigravity (архив, RU)
+
+> **Важное обновление (декабрь 2026):** в **Google Antigravity 2.43.1+** появилась **официальная встроенная поддержка русского языка** (`Настройки → Внешний вид → Язык` / `antigravity.google/i18n`, встроенный каталог `i18n/ru.json` — **7 462 переведённых ключа из 7 577**).
+>
+> На актуальных версиях **ставить этот патч не нужно**: он может конфликтовать с нативной локализацией (вызывать двойной перевод в уведомлениях и ошибках), а изменение `app.asar` несёт лишний риск блокировки со стороны Google. Если патч уже был установлен, выполните откат (`-Action restore` в PowerShell или `bash -s -- restore` на macOS/Linux).
+>
+> Репозиторий сохранён как архив для старых версий (`<= 2.43.0`) и для тех, кому интересна история локализации пунктов вне нативного `i18n` (описания встроенных slash-команд в меню `/` и часть строк оболочки Electron).
 
 [![Проверки на Windows, macOS и Linux](https://github.com/ZuyVladislav/antigravity-ru-localizer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ZuyVladislav/antigravity-ru-localizer/actions/workflows/ci.yml?query=branch%3Amain)
 [![Последний выпуск](https://img.shields.io/github/v/release/ZuyVladislav/antigravity-ru-localizer?label=%D0%B2%D1%8B%D0%BF%D1%83%D1%81%D0%BA)](https://github.com/ZuyVladislav/antigravity-ru-localizer/releases/latest)
